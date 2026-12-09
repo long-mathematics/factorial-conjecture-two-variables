@@ -1,0 +1,495 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Partial Repair of the Nonflat Factorial Argument},pdfauthor={Christopher D. Long}}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Qb}{\overline{\mathbb Q}}
+\newcommand{\Lfac}{\mathcal L}\newcommand{\CC}{\mathcal C}
+\newcommand{\HH}{\widehat G}\newcommand{\dd}{\,d}
+\DeclareMathOperator{\Span}{span}
+\title{A Partial Repair of the Nonflat Factorial Argument:\\
+Leading Poles, Genuine Leaf Variations, and Common-Kernel Descent}
+\author{Christopher D. Long}
+\date{6 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We replace the failed artificial-arm argument by local analysis at genuine
+leaves of a polynomial inverse-image tree. The exact $E_{D,2}$ kernel has
+residue $\exp(A_1/(DA))$ along $w=A(t)$, but its logarithmic remainder cannot
+be discarded in global continuation. An explicit linear polynomial shows
+this failure. Retaining the remainder proves nonflat exclusion for arbitrary
+lower layers when the projective leading polynomial has distinct nonzero
+critical values, without a Morse assumption. A second proof covers arbitrary
+nonconstant projective leading polynomials when every lower projective layer
+belongs to $\C[A]$. We also obtain an algebraic collision-packet obstruction.
+The unrestricted branch-dependent collision and zero-critical-value cases
+are not resolved here. Paper V is used only as a guide to actual-cycle
+observability, not as an unverified theorem about the present irregular
+period. No repository changes are part of this note.
+\end{abstract}
+\paragraph{Provenance and status.}
+The source comparison is pinned to EIT commit \texttt{d5ae8f9}, including Papers II and V. The full commit identifier is
+\begin{center}\small\texttt{d5ae8f9081c7bc34d1622316bd8463482f244395}.\end{center}
+Ongoing changes to V in another context are not inputs to the proofs below.
+These arguments were developed in this research pass; no claim of independent
+refereeing, formal verification, or literature novelty is made. In particular,
+this note is not a proof of unrestricted FC(2).
+
+\section{The exact kernel and its singularities}
+Let $0\ne f\in\C[x,y]$ have total degree $D\ge1$, and write
+\[
+ P(t,r)=f(rt,r(1-t))=\sum_{j=0}^D A_j(t)r^{D-j},\qquad A=A_0.
+\]
+Thus $\deg A_j\le D-j$. Put $\Lfac(x^a y^b)=a!b!$ and
+\begin{align}
+ M_n&=\frac{\Lfac(f^n)}{\Gamma(Dn+2)},&
+ G(s)&=\sum_{n\ge0}M_ns^n,&
+ \HH(w)&=\frac1wG(w^{-1}),\label{eq:GF}\\
+ \CC(w,t)&=\frac1w\int_0^\infty e^{-r}r\,
+ E_{D,2}\left(\frac{P(t,r)}w\right)\dd r,&
+ E_{D,2}(z)&=\sum_{n\ge0}\frac{z^n}{\Gamma(Dn+2)}.\label{eq:C}
+\end{align}
+For large $|w|$, normal convergence gives
+\begin{equation}\label{eq:Gintegral}
+ \HH(w)=\int_0^1\CC(w,t)\dd t.
+\end{equation}
+The all-moment hypothesis is exactly $\HH(w)=1/w$ as a germ at infinity.
+The integral representation and its normal convergence are the same exact
+radial encoding as in FC2-v6, with $E_{D,2}$ rather than $E_{D,3}$.
+
+\begin{lemma}[Universal leading pole]\label{lem:pole}
+Fix $t_0$ with $A(t_0)\ne0$. On a sufficiently small slit neighborhood of
+$(w,t)=(A(t_0),t_0)$, the continued kernel satisfies
+\begin{equation}\label{eq:pole}
+ \CC(w,t)=\frac{E(t)}{w-A(t)}
+       +B(w,t)\log(w-A(t))+H(w,t),\qquad
+ E(t)=\exp\left(\frac{A_1(t)}{DA(t)}\right),
+\end{equation}
+where $B,H$ are jointly holomorphic. The residue is the displayed $E(t)$,
+with no extra constant factor. It is unchanged on continued branches.
+For fixed $t$, the kernel admits continuation away from $w=0,A(t)$;
+these statements are locally uniform in $t$ where $A\ne0$.
+\end{lemma}
+\begin{proof}
+Set $\omega=e^{2\pi i/D}$. The root filter is
+\[
+ E_{D,2}(X^D)=\frac1{DX}\sum_{k=0}^{D-1}\omega^{-k}e^{\omega^kX}
+              -C_{D,1}(X),
+\]
+where $C_{D,1}=0$ for $D\ge2$ and $C_{1,1}(X)=X^{-1}$.
+Use it only after splitting the radial integral at a large $R$. The compact
+part stays in its entire Mittag--Leffler form.
+
+Choose
+\[
+ \Phi_t(r)=\left(P(t,r)/A(t)\right)^{1/D}
+       =r+p_1(t)+O(r^{-1}),\qquad p_1=\frac{A_1}{DA},
+\]
+and its convergent exterior inverse
+$\chi(t,Y)=Y-p_1(t)+O(Y^{-1})$. Put
+$\lambda=(A(t)/w)^{1/D}$, with $\lambda$ near $1$. The potentially singular
+root-filter summand is
+\[
+ \frac{\lambda^{D-1}}{DA(t)}
+ \int_{\Phi_t([R,\infty))}e^{-(1-\lambda)Y}F(t,Y)\dd Y,
+ \qquad
+ F=e^{Y-\chi}\frac{\chi}{Y}\,\partial_Y\chi.
+\]
+Here $F=E(t)+O(Y^{-1})$, with a convergent Laurent series at infinity.
+The image ray can be replaced by a common exterior ray: for
+$\Re(1-\lambda)>0$ the far connector tends to zero exponentially, even
+though $F=O(1)$, and the finite connector is entire in $\lambda$.
+For $\eta=1-\lambda$, termwise Laplace transformation gives
+\[
+ \int e^{-\eta Y}F(t,Y)\dd Y
+   =\frac{E(t)}\eta+\widetilde B(t,\eta)\log\eta
+                         +\widetilde H(t,\eta),
+\]
+with holomorphic coefficients near $\eta=0$. Since
+$\eta=(w-A)/(DA)+O((w-A)^2)$, the pole coefficient is exactly $E(t)$.
+The other root-filter summands and the low-degree correction are holomorphic
+near this nonzero diagonal point.
+
+For completeness, the same Laurent calculation provides continuation, not
+just asymptotics. If $F=\sum_{m\ge0}c_mY^{-m}$ converges for $|Y|>R_0$,
+choose a common ray starting at $R_1>R_0$. The Laplace transforms of
+$Y^{-m}$ continue on the universal cover of $\eta\ne0$. For $m\ge1$ their
+logarithmic coefficients are
+$(-1)^m\eta^{m-1}/(m-1)!$. The remaining terms are entire in $\eta$;
+the recurrence obtained by integration by parts bounds their series on
+compact $\eta$-sets by a geometric series in $R_0/R_1$, plus a factorially
+convergent series. Thus the Laurent sum continues normally on compact
+subsets of that cover. In root-filter coordinates the only finite
+exceptional values are $\lambda=\omega^{-k}$ (and the explicit prefactors
+at $\lambda=0$); in $w$ they give only $w=A(t)$ and $w=0$.
+Changing logarithm branches adds functions holomorphic at the diagonal.
+Permuting the root-filter terms leaves the pole coefficient unchanged.
+\end{proof}
+
+\begin{remark}[The first logarithmic coefficient]
+For $D\ge2$, set
+\[
+ p_2=\frac{A_2}{DA}-\frac{D-1}{2D^2}\frac{A_1^2}{A^2}.
+\]
+The reversion gives
+$F=E[1+(p_2-p_1)Y^{-1}+O(Y^{-2})]$. Consequently
+\[
+ B(A(t),t)=-\frac{E(t)}{DA(t)}(p_2(t)-p_1(t)).
+\]
+For $D=1$ take $p_2=0$. Thus the next layer $A_2$ already changes the
+logarithmic coefficient while leaving the leading pole unchanged.
+\end{remark}
+
+\begin{lemma}[Uniformity at zeros of $A$]\label{lem:zeroA}
+For $w$ in a compact set disjoint from zero and $t$ sufficiently close to a
+zero of $A$, the original integral \eqref{eq:C} converges normally and is
+holomorphic in $(w,t)$.
+\end{lemma}
+\begin{proof}
+On such a set,
+\[
+ |P(t,r)/w|^{1/D}\le |A(t)/w|^{1/D}r+C(1+r)^{1-1/D}
+\]
+for $D>1$; for $D=1$ the second term is bounded. The elementary root-filter
+growth bound for $E_{D,2}$, applied separately on bounded and unbounded
+arguments, is a polynomial factor times $\exp(|P/w|^{1/D})$.
+Make $|A(t)/w|^{1/D}<1/2$. The factor $e^{-r}$ then dominates the
+sublinear exponential term and all polynomial factors. The same majorant
+holds on smaller complex parameter neighborhoods. Normal convergence proves
+the assertion. In particular, the origin of the phase tree creates no
+hidden nonzero-$w$ singularity in integrals over its incident edges.
+\end{proof}
+
+\section{Why the logarithmic remainder cannot be projected away}
+Consider the genuine factorial polynomial $f=3x+2y+1$. Here $D=1$ and
+$A(t)=2+t$, so its leading-pole density is $E(t)=e^{1/(2+t)}$.
+Since
+\[
+ \sum_{n\ge0}\frac{\Lfac(f^n)}{n!}z^n
+     =\frac{e^z}{(1-3z)(1-2z)},
+\]
+we have the exact identities
+\[
+ \HH(w)=\int_0^{1/w}\frac{e^z}{(1-3z)(1-2z)}\dd z,
+ \qquad
+ \HH'(w)=-\frac{e^{1/w}}{(w-3)(w-2)}.
+\]
+Counterclockwise continuation around $3$ therefore gives
+\begin{equation}\label{eq:actualjump}
+ \Delta_3\HH=-2\pi i e^{1/3}.
+\end{equation}
+On the other hand, the integral of the pole term alone is
+\[
+ C_0(w)=\int_2^3\frac{e^{1/u}}{w-u}\dd u,
+ \qquad \Delta_3C_0=-2\pi i e^{1/w}.
+\]
+Thus
+\begin{equation}\label{eq:tailjump}
+ \Delta_3(\HH-C_0)=2\pi i(e^{1/w}-e^{1/3})\not\equiv0.
+\end{equation}
+This is not an FC counterexample. It disproves the assertion that the
+continued jump of the full transform is the continued Cauchy density alone.
+The remainder is one local singular order softer, but it changes the whole
+analytic jump germ. It cancels every nonconstant Taylor coefficient of the
+Cauchy jump in this example. A proof that uses only its smaller pointwise
+singular order to extract a global density identity is therefore invalid.
+
+\section{The local leaf calculation}
+\begin{lemma}[A Cauchy pole at a genuine leaf]\label{lem:leaf}
+Let $v\ne0$ be an endpoint of one edge of a finite analytic tree. Suppose
+on that edge, oriented outward from $v$, a density has a convergent Puiseux
+expansion
+\[
+ h(u)=c(u-v)^\alpha+\text{terms of strictly larger exponent},
+ \qquad c\ne0,\quad\alpha\in\Q,\quad\alpha>-1.
+\]
+Let
+\[
+ K(w,u)=\frac{e(u)}{w-u}+b(w,u)\log(w-u)+h_0(w,u),
+ \qquad e(v)\ne0,
+\]
+with holomorphic coefficients near $(v,v)$. The integral of $K(w,u)h(u)$
+over an initial segment has a nonzero first nonmeromorphic term of order
+$(w-v)^\alpha$ if $\alpha\notin\mathbb Z$, or
+$(w-v)^\alpha\log(w-v)$ if $\alpha\in\mathbb Z_{\ge0}$.
+The logarithmic-kernel contribution starts one power later and cannot cancel
+this first term. Reversing orientation changes only a nonzero scalar factor.
+\end{lemma}
+\begin{proof}
+Choose the edge straight near its endpoint, and scale $z=w-v$, $x=u-v$.
+The pole reduces at first order to
+$ce(v)\int_0^\epsilon x^\alpha/(z-x)\dd x$.
+For nonintegral $\alpha$, subtracting its finite analytic Taylor part
+leaves a nonzero multiple of $(-z)^\alpha$, with coefficient proportional
+to $\pi/\sin(\pi\alpha)$. For nonnegative integral $\alpha$, polynomial
+division leaves a nonzero multiple of $z^\alpha\log z$.
+Convergent Puiseux expansion treats all later terms. Replacing the Cauchy
+kernel by a logarithm integrates once more in $z$, up to holomorphic terms,
+so its first possible nonmeromorphic order is $\alpha+1$.
+A holomorphic kernel integrates to a holomorphic function by local
+integrability of $h$. The calculation extends to analytic arcs by a local
+analytic parametrization, or by deforming the short edge to a straight one.
+\end{proof}
+
+\paragraph{Global continuation convention.}
+Choose a finite embedded analytic tree $T$ containing $0$, all finite critical
+values of $A$, and $A(0),A(1)$, with a regular central vertex distinct from
+these values. Its inverse image is a tree. Let $\mu$ be the unique oriented
+path from $0$ to $1$ in $A^{-1}(T)$. For initially large $w$, deforming the
+interval to $\mu$ is legitimate because $\CC(w,t)$ is holomorphic on a
+bounded neighborhood of the deformation. On an edge $e$ of $T$ this gives
+\begin{equation}\label{eq:tree}
+ \HH(w)=\sum_e\int_e\sum_i n_{e,i}
+       \frac{\CC(w,t_i(u))}{A'(t_i(u))}\dd u,
+ \qquad n_{e,i}\in\{0,1,-1\}.
+\end{equation}
+This is the inverse-tree construction used in Paper II and in
+Pakovich--Muzychuk, but the full kernel is retained. Lemmas
+\ref{lem:pole}--\ref{lem:zeroA} continue the expression to the complement
+of $T$. Near a genuine leaf $v\ne0$, all edges away from that leaf are
+holomorphic in $w$ on the chosen continuation. We do not identify two
+globally transported branches at an artificial common center. For an edge
+ending at the leaf, all inverse branches over that same leaf must be
+included in the local calculation.
+
+\section{Nonflat exclusion with separated nonzero critical values}
+\begin{theorem}\label{thm:separated}
+Let $f\in\C[x,y]$ have exact degree $D\ge1$, and let
+$A(t)=f_D(t,1-t)$ be nonconstant. Suppose
+\begin{align*}
+ A(c)&\ne0 &&\text{whenever }A'(c)=0,\\
+ A(c)&\ne A(c') &&\text{for distinct critical points }c,c'.
+\end{align*}
+Then $\HH$ is not rational. In particular, $\Lfac(f^n)\ne0$ for infinitely
+many $n$. There is no restriction on the lower homogeneous layers and no
+Morse assumption on the critical points.
+\end{theorem}
+\begin{proof}
+Use the tree and simple path $\mu$ of \eqref{eq:tree}. Suppose first that
+$\mu$ meets a critical point $c$. Put $v=A(c)\ne0$. By hypothesis $c$ is
+the only critical point over $v$. Write
+\[
+ A(t)=v+a(t-c)^k+O((t-c)^{k+1}),\qquad k\ge2,\quad a\ne0.
+\]
+The branches at $c$ have the expansions
+\[
+ t_j(u)=c+\alpha\zeta_j(u-v)^{1/k}+O((u-v)^{2/k}),
+ \quad \alpha^k=a^{-1},\quad\zeta_j^k=1,
+\]
+so
+\[
+ \frac{E(t_j(u))}{A'(t_j(u))}
+  =\frac{\alpha E(c)}k\zeta_j(u-v)^{1/k-1}
+          +O((u-v)^{2/k-1}).
+\]
+If $c$ is an interior vertex of $\mu$, the path uses exactly two different
+incident branches, with opposite signs. Their leading coefficient is a
+nonzero multiple of $\zeta_i-\zeta_j$. If $c$ is an endpoint of $\mu$,
+there is a single nonzero branch coefficient. In both cases $E(c)\ne0$.
+No other critical point lies over $v$. Unramified active branches can occur
+there only at the actual endpoints, and contribute at most logarithmic
+singularities. The logarithmic remainders near $c$ start at power $1/k$,
+whereas the displayed Cauchy contribution has power $1/k-1<0$.
+Lemma~\ref{lem:leaf} therefore gives a nonzero fractional singularity at
+$v$, inconsistent with rationality.
+
+Suppose instead that $\mu$ meets no critical point, including at its
+endpoints. It then lies in a single lifted star: transition between
+lifted stars would require a ramification vertex. Its distinct endpoints
+lie over distinct leaves, so $A(0)\ne A(1)$. At least one of these values,
+say $v=A(p)$, is nonzero. Only the unramified endpoint branch $p$ is used
+by $\mu$ over this leaf. The pole density there has nonzero constant term
+$\pm E(p)/A'(p)$. Its integral has a nonzero logarithmic term, while the
+logarithmic remainder contributes only at order $(w-v)\log(w-v)$.
+Again $\HH$ is not rational.
+
+If only finitely many positive moments were nonzero, $G$ would be a
+polynomial and $\HH$ rational, a contradiction.
+\end{proof}
+
+\begin{remark}
+The conditions on $A$ hold on a nonempty Zariski-open subset of each
+fixed positive projective degree (one may take simple critical points with
+distinct nonzero critical values). This does not prove the exceptional cases by deformation:
+all-moment vanishing need not persist under perturbation, and a hypothetical
+counterexample could lie entirely on the discriminant or collision locus.
+\end{remark}
+
+\section{A collision-packet obstruction over algebraic coefficients}
+The same calculation retains information when distinct critical points
+share a nonzero critical value.
+\begin{proposition}\label{prop:packet}
+Assume $f\in\Qb[x,y]$ and $\HH=1/w$. Fix a nonzero leaf value $v$ and
+consider the critical points over $v$ used by $\mu$. Suppose this set is
+nonempty, and let $k$ be its largest ramification index. For the active
+points $c_j$ of index $k$, let $\beta_j\in\Qb^\times$ be their oriented
+first Puiseux coefficients, including the difference of the two root-of-unity
+factors when the path goes through the point. Then
+\begin{equation}\label{eq:packet}
+ \sum_j\beta_j\exp\left(\frac{A_1(c_j)}{Dv}\right)=0.
+\end{equation}
+Consequently, for each value $b$ among the algebraic numbers $A_1(c_j)/(Dv)$,
+\begin{equation}\label{eq:packetgroup}
+ \sum_{j:A_1(c_j)/(Dv)=b}\beta_j=0.
+\end{equation}
+In particular, an exponent occurring at only one such active point is
+impossible.
+\end{proposition}
+\begin{proof}
+The most singular exponent at $v$ is $1/k-1$. Smaller ramification indices
+and all logarithmic-kernel terms are less singular. All points of index
+$k$ have the same nonzero universal Cauchy integration factor; their
+coefficients therefore give \eqref{eq:packet}. The $\beta_j$ are algebraic
+because the critical points, Taylor coefficients, and chosen roots of unity
+are algebraic. Lindemann--Weierstrass applied after grouping equal exponents
+gives \eqref{eq:packetgroup}.
+\end{proof}
+This is a necessary obstruction, not a complete description. In particular,
+vanishing of this first packet does not permit one to discard the lower
+layers in subsequent orders.
+
+\section{Full tree pruning for a common radial kernel}
+\begin{theorem}[Branch-compatible lower layers]\label{thm:common}
+Let $f\in\C[x,y]$ have degree $D$, with $A=A_0$ nonconstant. Suppose
+\begin{equation}\label{eq:common}
+ A_j\in\C[A]\qquad(1\le j\le D).
+\end{equation}
+Then $\HH$ is not rational. In particular, the factorial moments of $f$
+are nonzero infinitely often. No hypothesis on collisions or zero critical
+values of $A$ is needed.
+\end{theorem}
+\begin{proof}
+Write $A_j(t)=b_j(A(t))$ and set
+\[
+ Q(u,r)=u r^D+\sum_{j=1}^D b_j(u)r^{D-j},\qquad
+ K(w,u)=\frac1w\int_0^\infty e^{-r}r E_{D,2}(Q(u,r)/w)\dd r.
+\]
+The complete radial kernel, not just its residue, now agrees on every
+inverse branch of $A$. Thus \eqref{eq:tree} factors exactly as
+\begin{equation}\label{eq:factor}
+ \HH(w)=\sum_e\int_e K(w,u)h_e(u)\dd u,
+ \qquad h_e(u)=\sum_i\frac{n_{e,i}}{A'(t_i(u))}.
+\end{equation}
+The densities $h_e$ are algebraic. At every finite endpoint their convergent
+Puiseux expansions have valuation greater than $-1$ unless they vanish
+identically. The local kernel has the form in Lemma~\ref{lem:leaf}, with
+\[
+ e(u)=\exp\left(\frac{b_1(u)}{Du}\right)\ne0\quad(u\ne0),
+\]
+and coefficients holomorphic at each nonzero diagonal point.
+Lemma~\ref{lem:zeroA}, applied with $u$ as parameter, gives uniform
+holomorphy near the root $u=0$ for $w$ away from zero.
+
+Root $T$ at $0$, and take any other leaf $v$. All other edge contributions
+are holomorphic near $v$ on the chosen continuation. If the density on
+its incident edge is nonzero, choose its first nonzero Puiseux term.
+Lemma~\ref{lem:leaf} gives a nonmeromorphic term at $v$, contradicting
+rationality. Hence that density vanishes as a germ and therefore identically
+along its edge. Since the factorization is exact, the entire edge integral
+vanishes and can be removed. Prune successively. At a vertex which becomes
+a new leaf, previously removed integrals are identically zero, not merely
+locally holomorphic on separately chosen sheets. This distinction is what
+avoids the old arm-isolation error. Every edge is eventually removed.
+
+However, change of variables on the same lifted path, now applied to the
+constant form $dt$, gives
+\[
+ 1=\int_\mu dt=\sum_e\int_e h_e(u)\dd u.
+\]
+This contradicts the vanishing of all densities. Therefore $\HH$ cannot be
+rational. The claim about infinitely many moments follows as before.
+\end{proof}
+
+\paragraph{Examples.}
+The theorem includes every
+\[
+ f(x,y)=H_D(x,y)+Q(x+y),\qquad \deg Q<D,
+\]
+with $H_D$ homogeneous and $H_D(t,1-t)$ nonconstant. It also includes the
+nonradial lower-layer family
+\[
+ f=x^2(x+y)+\alpha x^2+\beta(x+y)^2+\gamma(x+y)+\delta,
+\]
+for arbitrary complex parameters: here $D=3$, $A=t^2$, and
+$A_1=\alpha A+\beta$, $A_2=\gamma$, $A_3=\delta$.
+If $\deg A=1$, condition \eqref{eq:common} is automatic.
+
+\section{What remains for an unrestricted application of Papers II and V}
+For general layers, an edge has the form
+\[
+ \sum_i n_{e,i}\frac{\CC(w,t_i(u))}{A'(t_i(u))},
+\]
+not a common kernel times one algebraic density. The pole density is
+$\sum_i n_{e,i}E(t_i(u))/A'(t_i(u))$, while the subsequent logarithmic
+densities involve $A_2(t_i(u))$, then further layers. Vanishing of a pole
+density does not make the complete edge integral vanish. Higher Puiseux
+terms of the pole can also resonate with the first terms of a logarithmic
+density, as the exact example in Section 2 illustrates at a regular endpoint.
+
+Paper II supplies a genuine common-tree criterion for its prescribed
+compact polynomial-line systems. Its constant-projector theorem uses the
+specific semisimple systems $U'=(C+D/z)U$ and their residue-spectrum bounds.
+Those hypotheses have not been established for this radial Mittag--Leffler
+direct image. Its theorem cannot simply be applied to the leading density
+while deleting the branch-dependent remainder.
+
+Paper V proves that, for actual Picard--Lefschetz generators
+$T_i-I=\nu_i\otimes\ell_i$, the variation orbit of a class is precisely the
+span of reachable vanishing cycles. The abstract proof is valid, but it
+does not by itself identify the present irregular relative period with that
+local system, nor identify its leading-pole projection with the permutation
+module of $A^{-1}$. A root-filter realization lives on the algebraic cover
+$z^D=f(x,y)$ and has exponential phases $-x-y+\lambda\omega^kz$;
+its boundary and infinity contributions must be retained. It is not the
+compact affine-plane Lefschetz datum already verified in V.
+
+\paragraph{Precise remaining task.}
+Construct the full branch-family relative variation representation, prove
+its compatibility with the radical/lower-layer filtration, and establish
+nonvanishing of the interval class in its actual period quotient. Equivalently,
+one needs a version of the common-kernel pruning argument for the complete
+branch-dependent vector of Cauchy and logarithmic densities, modulo actual
+pullback and twisted-Stokes relations. A statement about the bare pole alone
+requires a separately proved compatibility theorem; it is not a consequence
+of its local singular order.
+
+After algebraic specialization, a surviving counterexample must therefore
+lie outside both Theorems~\ref{thm:separated} and \ref{thm:common}, and must
+satisfy the collision constraints of Proposition~\ref{prop:packet} wherever
+they apply. The unresolved cases have zero critical values or collisions
+with genuine lower-layer branch dependence. The flat-top argument using
+EIT I remains separate and is not reopened by these limitations.
+
+\begin{thebibliography}{9}
+\bibitem{PM} F. Pakovich and M. Muzychuk,
+\emph{Solution of the polynomial moment problem}, Proc. London Math. Soc.
+(3) \textbf{99} (2009), 633--657, especially Section 2.1.
+\href{https://arxiv.org/abs/0710.4085}{arXiv:0710.4085v2}.
+\bibitem{FC} C. D. Long, \emph{Diagonal Mittag--Leffler Constellations and
+Flat-Top Reductions for the Two-Variable Factorial Conjecture}, version 6,
+31 July 2026. The nonflat arm-isolation proof in this source is not accepted
+as an input here; only its exact radial identities are used.
+\bibitem{II} C. D. Long and A.-A. Le Blanc,
+\emph{A Linear Kontsevich--Zagier Theorem for Compact Exponential Periods
+on the Affine Line}, EIT Paper II, repository source pinned to commit
+\texttt{d5ae8f9}, especially the direct-sum rigidity and common-tree arguments.
+\bibitem{V} C. D. Long and A.-A. Le Blanc,
+\emph{Relative Exponential Periods on Polynomial Flags: Polynomial Boundary
+Systems and an Elliptic Comparison Theorem}, EIT Paper V, repository source
+pinned to commit \texttt{d5ae8f9}, Section 5 and the fixed-base observability
+hypotheses in Section 6.
+\bibitem{BP} M. Berghoff and E. Panzer,
+\emph{Hierarchies in relative Picard--Lefschetz theory},
+\href{https://arxiv.org/abs/2212.06661}{arXiv:2212.06661}.
+\end{thebibliography}
+\end{document}

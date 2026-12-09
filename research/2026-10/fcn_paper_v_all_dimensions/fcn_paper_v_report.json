@@ -1,0 +1,442 @@
+{
+  "status": "all exact assertions passed",
+  "paper_v_commit": "22d98c4f27e606b5b25fa673c33f9c56c53cc86b",
+  "paper_v_blob": "8dc24031d025452d7410a9eb42f2d6fe20cdf094",
+  "sympy_version": "1.14.0",
+  "elliptic_frobenius_matrix_mod_5": [
+    [
+      "h - 1",
+      "2*h**2 + 2"
+    ],
+    [
+      "2",
+      "-h - 1"
+    ]
+  ],
+  "elliptic_frobenius_determinant_mod_5": 2,
+  "elliptic_seed_count": 5,
+  "direct_normal_form_recurrence_checks": 11,
+  "twisted_image_monomial_checks": 72,
+  "fifth_power_recurrence_checks": 96,
+  "elliptic_coprimality_range": [
+    0,
+    100
+  ],
+  "parameter_unrestricted_structured_dimension_range": [
+    3,
+    103
+  ],
+  "rank_six_frobenius_determinant_mod_5": 1,
+  "rank_six_seed_count": 5,
+  "coprimality_results": [
+    {
+      "k": 0,
+      "gcd": "1"
+    },
+    {
+      "k": 1,
+      "gcd": "1"
+    },
+    {
+      "k": 2,
+      "gcd": "1"
+    },
+    {
+      "k": 3,
+      "gcd": "1"
+    },
+    {
+      "k": 4,
+      "gcd": "1"
+    },
+    {
+      "k": 5,
+      "gcd": "1"
+    },
+    {
+      "k": 6,
+      "gcd": "1"
+    },
+    {
+      "k": 7,
+      "gcd": "1"
+    },
+    {
+      "k": 8,
+      "gcd": "1"
+    },
+    {
+      "k": 9,
+      "gcd": "1"
+    },
+    {
+      "k": 10,
+      "gcd": "1"
+    },
+    {
+      "k": 11,
+      "gcd": "1"
+    },
+    {
+      "k": 12,
+      "gcd": "1"
+    },
+    {
+      "k": 13,
+      "gcd": "1"
+    },
+    {
+      "k": 14,
+      "gcd": "1"
+    },
+    {
+      "k": 15,
+      "gcd": "1"
+    },
+    {
+      "k": 16,
+      "gcd": "1"
+    },
+    {
+      "k": 17,
+      "gcd": "1"
+    },
+    {
+      "k": 18,
+      "gcd": "1"
+    },
+    {
+      "k": 19,
+      "gcd": "1"
+    },
+    {
+      "k": 20,
+      "gcd": "1"
+    },
+    {
+      "k": 21,
+      "gcd": "1"
+    },
+    {
+      "k": 22,
+      "gcd": "1"
+    },
+    {
+      "k": 23,
+      "gcd": "1"
+    },
+    {
+      "k": 24,
+      "gcd": "1"
+    },
+    {
+      "k": 25,
+      "gcd": "1"
+    },
+    {
+      "k": 26,
+      "gcd": "1"
+    },
+    {
+      "k": 27,
+      "gcd": "1"
+    },
+    {
+      "k": 28,
+      "gcd": "1"
+    },
+    {
+      "k": 29,
+      "gcd": "1"
+    },
+    {
+      "k": 30,
+      "gcd": "1"
+    },
+    {
+      "k": 31,
+      "gcd": "1"
+    },
+    {
+      "k": 32,
+      "gcd": "1"
+    },
+    {
+      "k": 33,
+      "gcd": "1"
+    },
+    {
+      "k": 34,
+      "gcd": "1"
+    },
+    {
+      "k": 35,
+      "gcd": "1"
+    },
+    {
+      "k": 36,
+      "gcd": "1"
+    },
+    {
+      "k": 37,
+      "gcd": "1"
+    },
+    {
+      "k": 38,
+      "gcd": "1"
+    },
+    {
+      "k": 39,
+      "gcd": "1"
+    },
+    {
+      "k": 40,
+      "gcd": "1"
+    },
+    {
+      "k": 41,
+      "gcd": "1"
+    },
+    {
+      "k": 42,
+      "gcd": "1"
+    },
+    {
+      "k": 43,
+      "gcd": "1"
+    },
+    {
+      "k": 44,
+      "gcd": "1"
+    },
+    {
+      "k": 45,
+      "gcd": "1"
+    },
+    {
+      "k": 46,
+      "gcd": "1"
+    },
+    {
+      "k": 47,
+      "gcd": "1"
+    },
+    {
+      "k": 48,
+      "gcd": "1"
+    },
+    {
+      "k": 49,
+      "gcd": "1"
+    },
+    {
+      "k": 50,
+      "gcd": "1"
+    },
+    {
+      "k": 51,
+      "gcd": "1"
+    },
+    {
+      "k": 52,
+      "gcd": "1"
+    },
+    {
+      "k": 53,
+      "gcd": "1"
+    },
+    {
+      "k": 54,
+      "gcd": "1"
+    },
+    {
+      "k": 55,
+      "gcd": "1"
+    },
+    {
+      "k": 56,
+      "gcd": "1"
+    },
+    {
+      "k": 57,
+      "gcd": "1"
+    },
+    {
+      "k": 58,
+      "gcd": "1"
+    },
+    {
+      "k": 59,
+      "gcd": "1"
+    },
+    {
+      "k": 60,
+      "gcd": "1"
+    },
+    {
+      "k": 61,
+      "gcd": "1"
+    },
+    {
+      "k": 62,
+      "gcd": "1"
+    },
+    {
+      "k": 63,
+      "gcd": "1"
+    },
+    {
+      "k": 64,
+      "gcd": "1"
+    },
+    {
+      "k": 65,
+      "gcd": "1"
+    },
+    {
+      "k": 66,
+      "gcd": "1"
+    },
+    {
+      "k": 67,
+      "gcd": "1"
+    },
+    {
+      "k": 68,
+      "gcd": "1"
+    },
+    {
+      "k": 69,
+      "gcd": "1"
+    },
+    {
+      "k": 70,
+      "gcd": "1"
+    },
+    {
+      "k": 71,
+      "gcd": "1"
+    },
+    {
+      "k": 72,
+      "gcd": "1"
+    },
+    {
+      "k": 73,
+      "gcd": "1"
+    },
+    {
+      "k": 74,
+      "gcd": "1"
+    },
+    {
+      "k": 75,
+      "gcd": "1"
+    },
+    {
+      "k": 76,
+      "gcd": "1"
+    },
+    {
+      "k": 77,
+      "gcd": "1"
+    },
+    {
+      "k": 78,
+      "gcd": "1"
+    },
+    {
+      "k": 79,
+      "gcd": "1"
+    },
+    {
+      "k": 80,
+      "gcd": "1"
+    },
+    {
+      "k": 81,
+      "gcd": "1"
+    },
+    {
+      "k": 82,
+      "gcd": "1"
+    },
+    {
+      "k": 83,
+      "gcd": "1"
+    },
+    {
+      "k": 84,
+      "gcd": "1"
+    },
+    {
+      "k": 85,
+      "gcd": "1"
+    },
+    {
+      "k": 86,
+      "gcd": "1"
+    },
+    {
+      "k": 87,
+      "gcd": "1"
+    },
+    {
+      "k": 88,
+      "gcd": "1"
+    },
+    {
+      "k": 89,
+      "gcd": "1"
+    },
+    {
+      "k": 90,
+      "gcd": "1"
+    },
+    {
+      "k": 91,
+      "gcd": "1"
+    },
+    {
+      "k": 92,
+      "gcd": "1"
+    },
+    {
+      "k": 93,
+      "gcd": "1"
+    },
+    {
+      "k": 94,
+      "gcd": "1"
+    },
+    {
+      "k": 95,
+      "gcd": "1"
+    },
+    {
+      "k": 96,
+      "gcd": "1"
+    },
+    {
+      "k": 97,
+      "gcd": "1"
+    },
+    {
+      "k": 98,
+      "gcd": "1"
+    },
+    {
+      "k": 99,
+      "gcd": "1"
+    },
+    {
+      "k": 100,
+      "gcd": "1"
+    }
+  ],
+  "limitations": [
+    "The all-k conclusion uses the Frobenius proof in the companion note, not extrapolation from a finite scan.",
+    "Parameter-unrestricted coprimality is checked only through the reported max_k.",
+    "This does not verify Paper V or the unrestricted Factorial Conjecture."
+  ]
+}

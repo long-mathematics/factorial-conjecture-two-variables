@@ -1,0 +1,32 @@
+Exact verification record, 7 October 2026
+
+fc2_support_principal_parts_check.py
+PASS: sparse derivative formula, support Wronskians, sharp ramification family,
+      failure of linear residue detection, and universal quadratic witness.
+
+fc2_insertion_extension_check.py
+PASS: 39 exact graded coefficient-jet identities (orders 1--3).
+PASS: 96 exact root-filter subtractions; 96 rho prefactors.
+PASS: 140 exact shifted Mittag--Leffler series identities.
+PASS: 35 exact graded Laurent/logarithmic fixtures.
+PASS: constant translation preserves A, A1, and E/A' at formula level.
+Analytic continuation and full-history claims are established by proof,
+not by these finite algebraic checks.
+
+fc2_critical_fiber_completion_check.py
+PASS: simultaneous critical-fiber algebra, Euler coordinate identity,
+      endpoint nilpotents, conjugate normalization, degree-18 support product,
+      positive residues 1/12+1/12, and the generic-fiber specialization caveat.
+
+fc2_polynomial_trace_projector_check.py
+PASS: trace projections for T_6=T_2 o T_3=T_3 o T_2 are idempotent,
+      commute, preserve degree, are C[A]-linear, and remove all block traces.
+
+fc2_finite_bridge_checks.py
+PASS: nonflat adjoint-certificate counterexample with a nonzero first moment;
+      Euler quadratic and coordinate-face identities; Artin nonclosure;
+      exact vanishing exponential period with a nonnegative weight.
+
+Proof source: latexmk completed with no warnings, undefined references,
+or overfull/underfull boxes. The final 19-page PDF was rendered and visually
+inspected. These checks do not establish the unresolved SFC contact bound.

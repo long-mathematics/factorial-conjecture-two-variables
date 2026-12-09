@@ -1,0 +1,145 @@
+INDEPENDENT ADVERSARIAL AUDIT: MODULE, ARITHMETIC, AND SPECIALIZATION
+
+Scope and verdict
+-----------------
+Freshly read monodromy.tex, analytic.tex, closure.tex, and fc2_proof.tex;
+independently opened Pakovich–Muzychuk arXiv:0710.4085v2. No previous
+audit conclusion was used. No mathematical defect or counterexample was
+found in the module-to-arithmetic chain, algebraic specialization, pure-
+power endpoint argument, or radial limit. The nonflat conclusion still
+requires the exact kernel and full transport assertions. I checked the
+transport interface below; this note does not replace the separate full
+analytic audit. The flat conclusion remains conditional on EIT I.
+
+Primary source: https://arxiv.org/html/0710.4085v2
+The line references below refer to the browser's HTML line numbering.
+
+1. Exact match with Pakovich–Muzychuk
+-----------------------------------
+Source Section 2.1, equation (17), HTML lines 148–179 constructs the
+inverse tree, supplements the critical values by regular endpoint values,
+and defines its signs. The candidate's leaf-to-center convention gives
+n_v = -f_s. This changes no orbit module. Section 2.2, lines 195–208
+defines precisely the rational span of all group translates used here.
+
+Lemma 3.1 and Theorem 3.1, lines 323–340 use a group containing a full
+cycle, rational vector spaces, and k-periodic spaces. The polynomial
+monodromy group has that full cycle. Section 4.1, lines 546–555 defines
+W as the intersection of orthogonal complements for every proper member
+of D(G), and Proposition 4.1 states M contains W. Lines 560–568 handle
+both equal and unequal endpoint values. No unramified-endpoint condition
+is imposed. The warning against complex irreducibility is at 540–542.
+
+Candidate pins: analytic.tex 165–203; monodromy.tex 37–75. The cited
+proposition applies to the actual endpoints 0 and 1, even when ramified
+or lying over zero. No moment-problem solution Q is needed to define or
+apply the purely geometric module containment.
+
+2. Zero leaf and simultaneous block traces
+-----------------------------------------
+monodromy.tex 13–35: each visited center has one entering and one leaving
+edge, with opposite signs in the same coordinate. Neither actual endpoint
+is a center. Thus sum_v n_v=0 and n_0=-sum_(v!=0) n_v before taking group
+orbits. This uses no analytic assertion at zero. An extra regular,
+non-endpoint zero leaf contributes only dangling inverse-tree edges,
+which the actual path cannot use.
+
+monodromy.tex 81–123: V_k corresponds to k blocks of size d/k; therefore
+deg(P)=k and deg(R)=d/k in A=P o R are correct. Every regular block is a
+simple fiber of R, and P'(xi) is nonzero. The partial-fraction coefficient
+at infinity proves sum 1/R'(c)=0 for its size at least two. k=1 is included.
+The same vector u=(1/A'(t_i)) therefore annihilates every proper block
+space in the same coordinates. Incomparable decompositions cause no
+exception. Constant rational relations pass coefficientwise to Puiseux
+series and survive all branch permutations.
+
+3. Why full Volterra expressions need no action of G_A
+-----------------------------------------------------
+analytic.tex 324–376 retains each original lower endpoint, traversed
+t-path, and root parameter on the finite cover. Its integral can depend
+on the complete fundamental-group loop, not merely on its permutation
+of inverse branches. No claim that the whole expression factors through
+G_A is needed.
+
+For each g in G_A choose one loop realizing g, continue the zero leaf
+identity along that loop, and then along the fixed terminal path. At a
+nonzero terminal critical value lambda, a fixed compact history lies in
+V and its finite-cover integrand is holomorphic in w near lambda. The
+short moving terminal integral is evaluated by a jointly holomorphic
+primitive and has only nonnegative Puiseux exponents. Thus its negative
+coefficients vanish, irrespective of which loop realizing g was chosen.
+The pole term's continuation depends only on the branch permutation g.
+Extracting its negative coefficient gives Phi(g n_v)=0. Repeating this
+for all g proves orbit-span annihilation without a G_A-action on the
+uncut Volterra histories.
+
+This reasoning depends essentially on the asserted global holomorphy of
+B_0 on the finite cover (analytic.tex 21–35, 343–362). A moving equality
+A(t)=w inside an old history causes no singularity for that B_0. Without
+this holomorphy, the inference would not follow.
+
+The local extraction sign and multiplier check also passed: analytic.tex
+252–297 has the correct integration-by-parts plus sign, integer-shift
+recurrence, and fractional/logarithmic coefficient combination. All
+exponents are greater than -1; a rational function cannot contain the
+fractional or logarithmic terms being extracted.
+
+4. Arithmetic coefficient and conjugation
+----------------------------------------
+monodromy.tex 125–191: maximal local degree K isolates alpha=1/K-1.
+Smaller-degree branches start at a strictly larger exponent. The
+nonzero vector beta has algebraic entries b_c zeta_i/K and lies in U_d^C.
+The exponential is holomorphic at lambda!=0, so the weighted coefficient
+is exactly beta_i exp(A_1(c_i)/(D lambda)).
+
+U_d is rational and hence stable under coordinatewise conjugation. This
+does not require A, A_1, or lambda to be real, or beta-bar to arise from
+a conjugated path. Complex-linear annihilation applies directly to
+beta-bar. The resulting coefficients |beta_i|^2 are positive algebraic
+numbers. Grouping equal algebraic exponents preserves nonzero positive
+coefficients, and Lindemann–Weierstrass excludes the relation. No absolute
+irreducibility or positivity of the oriented path is assumed. The
+alternative grouped coefficient at lines 185–189 has the correct factor
+1/K. Algebraic local coefficients do not gain transcendental scalars
+from transport: the coordinate is the fixed w-lambda and root choices
+differ only by roots of unity.
+
+5. Specialization, pure powers, and limits
+-----------------------------------------
+fc2_proof.tex 108–131: the infinite moment equations generate a proper
+ideal in finitely many coefficient variables; an algebraic point exists.
+Inverting the coefficient of the prescribed exact projective degree
+preserves both that degree and total degree D. Neither monodromy nor
+critical multiplicities need be preserved. For the flat case, scaling
+to A=1 preserves vanishing and exact total degree; A_1 may become constant
+and is separately treated.
+
+closure.tex 4–65: the derivative-root count correctly forces a pure power.
+At a nonzero regular leaf only the actual endpoints can be active.
+Distinct endpoint values leave a nonzero logarithmic coefficient. Equal
+values give an algebraic exponential ratio; Hermite–Lindemann forces equal
+exponent arguments and then equal derivatives, contradicting the displayed
+derivative formulas. The degree-one case is covered.
+
+closure.tex 90–150: the multinomial/gamma coefficient is correct. Its
+smallest K denominator factors dominate the numerator falling factorial,
+giving 0<=C_(n,k)<=1. The fixed-index limit is D^(-J)n^(K-J); only J=K
+survives. The displayed factorial-product bound is summable uniformly on
+compact sets where A is nonzero. Uniform dominated convergence therefore
+justifies the limit and the final t-integral. The remaining EIT invocation
+has q=A_1, endpoints 0 and 1, and xi=1/D; its validity is assigned to the
+separate dependency audit.
+
+Actual problems versus clarifications
+-------------------------------------
+Actual mathematical defects found in this scope: none.
+
+Optional clarification at monodromy.tex 54–56: write n_v=-f_s explicitly.
+Optional clarification at 37–63: explain that intersecting over all
+proper periodic spaces equals intersecting over the maximal proper ones,
+because the smaller spaces are contained in maximal ones. The primary
+source's line 550 loosely says n covers every proper element, despite its
+stricter definition of covers at line 333; this is a harmless source typo,
+not a defect of the candidate's all-proper definition.
+
+The candidate was not edited.

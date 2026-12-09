@@ -1,0 +1,494 @@
+--- a/fc_arithmetic_audit_joint_fc3.tex
++++ b/fc_arithmetic_revision2.tex
+@@ -9,12 +9,12 @@
+ \usepackage[hidelinks]{hyperref}
+ \hypersetup{pdftitle={Arithmetic obstructions to vanishing factorial moments},
+  pdfauthor={Christopher D. Long},
+- pdfsubject={Truncated exponentials, weighted initial forms, and a first joint FC(3) obstruction}}
++ pdfsubject={Truncated exponentials, transverse certificates, and homogeneous FC(3)}}
+ \usepackage{fancyhdr}
+ \setlength{\headheight}{14pt}
+ \pagestyle{fancy}\fancyhf{}
+ \fancyhead[L]{\small Arithmetic factorial moments}
+-\fancyhead[R]{\small Working draft, 8 October 2026}
++\fancyhead[R]{\small Working draft v2, 8 October 2026}
+ \fancyfoot[C]{\thepage}
+ \setlength{\parskip}{3pt}
+ \setlist{nosep,leftmargin=1.6em}
+@@ -48,9 +48,9 @@
+ \newcommand{\dd}{\,d}
+ \newcommand{\status}[1]{\noindent\textbf{Status: #1.}\ }
+ \title{Arithmetic obstructions to vanishing factorial moments\\
+-\large Truncated exponentials, weighted initial forms, and a first joint FC(3) obstruction}
++\large Truncated exponentials, transverse certificates, and homogeneous FC(3)}
+ \author{Christopher D. Long}
+-\date{8 October 2026}
++\date{8 October 2026; revised after the second audit}
+ \begin{document}
+ \maketitle
+ \begin{abstract}
+@@ -59,12 +59,14 @@
+ coordinate-functorial exponential in the Frobenius-truncated local algebra. It makes
+ sense at divided-power indices beyond the characteristic and yields a weighted
+ socle criterion with unrestricted strictly higher-weight terms. Applications include
+-large linear support, nonsingular quadratic lowest forms in every dimension,
+-weighted normal forms (including ADE examples), and smooth or nodal ternary cubic
+-lowest forms. We then combine the arithmetic criterion with an exact coordinate-face
+-identity. This proves a common-null-direction transfer theorem, with applications
+-to rank-two quadratic and concurrent-line cubic lowest forms. An elementary
+-triangle Cauchy-transform argument completes an independent proof for every
++linear support with a transverse socle certificate, nonsingular quadratic lowest
++forms in every dimension, weighted normal forms (including ADE examples), and
++smooth or nodal ternary cubic lowest forms. A Wilson-complement identity gives a
++purely arithmetic codimension-one transfer theorem in every dimension: the
++lower-dimensional forms must be independent of the linear exponent of the
++product-exponential density. The exact coordinate-face identity is retained for
++derivative-insertion defects. An elementary triangle Cauchy-transform argument,
++combined with the arithmetic cases, proves nonvanishing for every nonzero
+ homogeneous ternary quadratic. The FC(2) smooth-square investigation is preserved,
+ but suspended, in an appendix. General FC(3), general nonisolated germs, and a
+ descent based only on the bottom and top forms remain unresolved.
+@@ -91,12 +93,16 @@
+ conclusion that $M_n(f)\neq0$ for infinitely many $n$. We make no bound on gaps
+ between successive nonzero moments.
+ 
+-The main arithmetic results are Theorems~\ref{thm:linear}, \ref{thm:exp},
++The main arithmetic results are Theorems~\ref{thm:linear-general}, \ref{thm:exp},
+ \ref{thm:weighted}, \ref{thm:quadratic}, and~\ref{thm:cubic}.
+-The first joint result is Theorem~\ref{thm:transfer}: a binary socle obstruction
+-transfers to three variables through an exact face identity, provided the extra
+-direction is transverse to the exponential density. Theorem~\ref{thm:allquad}
+-settles the homogeneous ternary quadratic test, including the degenerate forms.
++Theorem~\ref{thm:linear-general} combines any nonempty active linear support with a
++socle certificate for the restriction to the complementary coordinate subspace.
++Theorem~\ref{thm:transfer} is a purely arithmetic transfer from $m-1$ variables to
++$m$ variables; its determinant is formed from the lower-dimensional linear forms
++and the density exponent $\Rsum=\sum_i x_i$. No leading-form asymptotic enters its
++proof. Theorem~\ref{thm:allquad} is where the arithmetic and triangle arguments
++meet: together they settle the homogeneous ternary quadratic test, including
++degenerate forms.
+ 
+ \subsection{What is already in the literature}
+ Van den Essen, Wright, and Zhao introduced FC and proved the monomial-times-unit,
+@@ -110,7 +116,7 @@
+ 
+ The present candidates for a distinct contribution are the functorial truncated
+ exponential presentation, its higher-weight stability, the uniform all-dimensional
+-quadratic-lowest-form consequence, and the boundary-transfer formulation.
++quadratic-lowest-form consequence, the transverse linear-support criterion, and the density-completion transfer formulation.
+ \emph{Novelty of these precise formulations remains unestablished.} The literature
+ check was selective, not exhaustive; the Rocks abstract and Liu--Sun bibliographic
+ record were checked, but their full proofs were not re-audited in preparing this draft.
+@@ -263,46 +269,118 @@
+ \end{equation}
+ This equality is in the formal power-series ring, and its right side is rational.
+ 
+-\begin{theorem}[At least $m-1$ active linear coefficients]\label{thm:linear}
++In particular, $C_f(0)=1$. At a good prime preserving all nonzero
++$\alpha_i$, $Q_p$ has degree $rp$ and unit leading coefficient, where
++$r=\#\{i:\alpha_i\neq0\}$. These facts are needed in every degree comparison.
++We use the truncated exponential $\Ecal_h$ constructed independently in
++Theorem~\ref{thm:exp} below; a nonzero socle coefficient is automatically its last
++coefficient, as the proof below makes explicit.
++
++\begin{theorem}[Linear support with a transverse socle certificate]
++\label{thm:linear-general}
++Let $f(0)=0$ and split the factorial coordinates into active variables
++$x=(x_1,\ldots,x_r)$, with linear coefficients $\alpha_i\neq0$, and the remaining
++variables $z=(z_1,\ldots,z_s)$, where $r\geq1$ and $r+s=m$.
++Put $h(z)=f(0,z)$, so $h$ has order at least two unless it is zero.
++If $h=0$, then $f$ has infinitely many nonzero factorial moments.
++Otherwise, work over a number field and suppose that at arbitrarily large good
++primes there are indices $n_p\to\infty$ such that
++\begin{equation}\label{eq:transverse-certificate}
++ E_{\bar h,n_p}=\lambda_p S_s\quad\hbox{in }A_{s,p},\qquad
++ S_s=(z_1\cdots z_s)^{p-1},\qquad\lambda_p\neq0.
++\end{equation}
++Then $f$ has infinitely many nonzero factorial moments. More precisely,
++\begin{align}
++ \deg P_p&=r(p-1)+n_p,\label{eq:transverse-degree}\\
++ [T^{r(p-1)+n_p}]P_p
++   &=(-1)^s\lambda_p\prod_{i=1}^r(-\alpha_i)^{p-1}\neq0.
++   \label{eq:transverse-top}
++\end{align}
++All terms of $f$ involving an active variable are unrestricted. For a
++$\QQ$-constructible finite-parameter family, the same nonvanishing conclusion
++holds over $\CC$ if every algebraic member satisfies one of these two alternatives.
++\end{theorem}
++\begin{proof}
++Work at a good prime, in $A_Z=k[z_1,\ldots,z_s]/(z_1^p,\ldots,z_s^p)$.
++For $s=0$ interpret $A_Z=k$ and $\Lfac_0$ as the identity; this is only needed
++in the case $h=0$. Write, uniquely by active degree,
++\[
++ f=h(z)+\sum_{i=1}^r\beta_i(z)x_i+H(x,z),\qquad
++ \beta_i=\alpha_i+g_i(z),\quad g_i(0)=0,
++ \quad H=\sum_\nu b_\nu(z)x^{e_\nu},\quad |e_\nu|\geq2.
++\]
++In $A_Z$, $\beta_i^p=\alpha_i^p$, and each $\beta_i$ is a unit.
++Resum the active-degree-one terms, and apply the active-variable version of
++\eqref{eq:linear-exact} to $H$. For $a=\sum_\nu\kappa_\nu e_\nu$ this gives
++\begin{equation}\label{eq:active-B}
++ B_p(T,z)=\sum_{a_i<p}\frac{a!}{\kappa!}b(z)^\kappa T^{|\kappa|}
++                   \prod_{i=1}^r(1-\beta_i(z)T)^{p-1-a_i}
++ \quad\hbox{in }A_Z[T].
++\end{equation}
++Every included $\kappa_\nu<p$. Lemma~\ref{lem:ratio} removes the excluded
++active exponents. In the remaining $z$ calculation the same lemma removes
++terms of the pure-$z$ exponential outside the Frobenius box: multiplication by
++another $z$-monomial can only increase its factorial valuation. The other factors
++have $p$-integral coefficients, since their denominators are powers of
++$1-\alpha_i T$. Consequently the exact reduced numerator is
++\begin{equation}\label{eq:transverse-factorization}
++ P_p(T)=\Lfac_s\bigl(\Ecal_{\bar h}(T)B_p(T,z)\bigr).
++\end{equation}
++One can equivalently obtain this identity by expanding in all monomial
++multiplicities in characteristic zero, discarding the terms just described, and
++using $(1-\beta_i T)^p=1-\alpha_i^pT^p$ in $A_Z[T]$.
++
++Every summand of $B_p$ has degree at most
++$r(p-1)+|\kappa|-|a|\leq r(p-1)-|\kappa|$.
++Hence
++\begin{equation}\label{eq:B-leading}
++ \deg B_p\leq r(p-1),\qquad
++ [T^{r(p-1)}]B_p=\prod_i(-\beta_i)^{p-1}
++ =\prod_i(-\alpha_i)^{p-1}\prod_i\frac{\alpha_i}{\alpha_i+g_i}.
++\end{equation}
++The final product is a unit of $A_Z$ with constant term $1$.
++
++If \eqref{eq:transverse-certificate} holds, its coefficient is terminal.
++Indeed, coefficient comparison in $d\Ecal_{\bar h}=T\Ecal_{\bar h}\,d\bar h$ gives
++\[
++ dE_{\bar h,n_p+1}=E_{\bar h,n_p}\,d\bar h
++                 =\lambda_p S_s\,d\bar h=0,
++\]
++since $d\bar h$ has coefficients in the maximal ideal. The common kernel of the
++partial derivatives on $A_Z$ is $k$, and every positive-index coefficient is zero
++at the origin. Thus $E_{\bar h,n_p+1}=0$, and induction gives
++$E_{\bar h,j}=0$ for every $j>n_p$. Combining
++\eqref{eq:transverse-factorization}--\eqref{eq:B-leading}, the socle kills every
++nonconstant coefficient of the unit and Wilson gives
++$\Lfac_s(S_s)=(-1)^s$. This proves \eqref{eq:transverse-degree} and
++\eqref{eq:transverse-top}.
++
++If the moments of $f$ were eventually zero, $C_f$ would be a polynomial of
++some degree $M$ in characteristic zero. Its reduction is nonzero, with constant
++term $1$, and has degree at most $M$. Thus $P_p=Q_pC_f$ has degree at least $rp$
++and at most $rp+M$. When $h=0$, \eqref{eq:transverse-factorization} instead gives
++$\deg P_p\leq r(p-1)<rp$. When a certificate exists, take $n_p>r+M$ in
++\eqref{eq:transverse-degree} to obtain the opposite contradiction.
++Lemma~\ref{lem:specialize} gives the stated complex-family conclusion. It does
++not preserve an arbitrarily specified infinite pattern of prime certificates.
++\end{proof}
++
++\begin{corollary}[At least $m-1$ active linear coefficients]\label{thm:linear}
+ A nonzero polynomial whose linear part has at least $m-1$ nonzero coefficients
+-has infinitely many nonzero factorial moments. The assertion includes arbitrary
+-higher homogeneous terms.
+-\end{theorem}
+-\begin{proof}
+-The constant-term case is already settled, so take $f(0)=0$. Work first over a
+-number field and suppose that $C_f$ is a polynomial of degree $M$, which is
+-exactly eventual moment vanishing.
+-
+-If all $m$ coefficients are nonzero, a term in $P_p$ has degree at most
+-$m(p-1)+|\kappa|-|a|\leq m(p-1)$. This is less than $\deg Q_p=mp$,
+-contradicting $P_p=Q_pC_f$.
+-
+-Suppose exactly $r=m-1$ coefficients are nonzero; call the missing coordinate
+-$z$. Let $a_{\rm act}$ be the total exponent in the active coordinates. Each
+-summand has degree at most
+-\[
+- r(p-1)+|\kappa|-a_{\rm act}.
+-\]
+-If $f(0,\ldots,0,z)=0$, every nonlinear monomial uses an active coordinate,
+-so $|\kappa|\leq a_{\rm act}$ and $\deg P_p\leq r(p-1)<rp$ (the
+-nonzero-polynomial case here has $r>0$). This is again impossible.
+-
+-Otherwise write the restriction as $\gamma z^b+O(z^{b+1})$, with
+-$\gamma\neq0$ and $b\geq2$. Choose arbitrarily large good primes
+-$p\equiv1\pmod b$ and put $K=(p-1)/b$. The number of pure-$z$ factors is
+-at most $K$, and all other factors contribute at most zero to
+-$|\kappa|-a_{\rm act}$. The unique term attaining degree
+-$r(p-1)+K$ consists of $K$ copies of $\gamma z^b$. To see uniqueness,
+-these copies exhaust the $z$-budget; any additional degree-one-active monomial
+-would also use $z$, and any monomial of active degree at least two lowers the
+-claimed degree. Its leading coefficient is
+-\[
+- \frac{(p-1)!}{K!}\gamma^K
+- \prod_{\alpha_i\neq0}(-\alpha_i)^{p-1},
+-\]
+-a unit. For $K>r+M$, this degree exceeds $rp+M$, contradicting
+-$P_p=Q_pC_f$. When $m=1,r=0$, the same last argument proves the assertion
+-for order at least two. Specialization by Lemma~\ref{lem:specialize} finishes.
++has infinitely many nonzero factorial moments, with arbitrary higher terms.
++\end{corollary}
++\begin{proof}
++Use Proposition~\ref{prop:constant} if $f(0)\neq0$. With all variables active,
++the complementary restriction is zero, so Theorem~\ref{thm:linear-general}
++applies. With exactly $r=m-1\geq1$ active variables, either the same is true or
++$h(z)=\gamma z^b+O(z^{b+1})$, where $\gamma\neq0$ and $b\geq2$.
++For large good $p\equiv1\pmod b$, put $K=(p-1)/b$. The one-variable truncated
++exponential has $E_{h,K}=\gamma^Kz^{p-1}/K!$, since higher terms cannot reach
++that coefficient inside the box. This is the required unbounded socle
++certificate. For $m=1$ with no active variable, every nonzero polynomial is a
++monomial times a unit, so Proposition~\ref{prop:monunit} applies. The hypotheses
++in all these cases define the finite constructible charts needed for complex
++specialization.
+ \end{proof}
+ 
+ \section{The intrinsic truncated exponential and weighted initial forms}
+@@ -407,7 +485,8 @@
+ \end{proof}
+ 
+ \begin{corollary}[Invertible exponent matrix]\label{cor:invertible}
+-In Theorem~\ref{thm:weighted}, suppose
++In Theorem~\ref{thm:weighted}, suppose that $q$ is weighted-homogeneous
++for positive rational weights and has the form
+ $q=\sum_{j=1}^m b_j y^{e_j}$, with $b_j\neq0$, and the matrix $E$ with columns
+ $e_j$ is invertible over $\QQ$. Suppose
+ \[
+@@ -598,11 +677,84 @@
+ Here $n!$ is a unit. In each case the total-degree wall removes higher terms.
+ \end{proof}
+ 
+-\section{A joint obstruction from the actual coordinate faces}
++\begin{corollary}[One active linear coordinate in FC(3)]\label{cor:one-active}
++Let $f\in\CC[x,y,z]$ have constant term zero and linear part $\alpha x$,
++where $\alpha\neq0$, and put $h(y,z)=f(0,y,z)$. Then $f$ has infinitely many
++nonzero factorial moments if $h=0$, or if $h$ has a nonsingular quadratic,
++squarefree cubic, or squarefree quartic lowest homogeneous form. The same holds
++when, in a finite formal-coordinate chart in $(y,z)$, $h$ has an invertible
++weighted initial form as in Corollary~\ref{cor:invertible}, with all other terms
++of strictly higher weight. Terms of $f$ containing $x$ are arbitrary.
++\end{corollary}
++\begin{proof}
++Apply Theorem~\ref{thm:linear-general} to the certificates of
++Proposition~\ref{prop:binary} or Corollary~\ref{cor:invertible}.
++Socle covariance returns a certificate in the original transverse coordinates.
++Use the stated finite-parameter specialization for complex coefficients.
++\end{proof}
++
++\section{Arithmetic transfer and the homogeneous quadratic test}
+ \label{sec:joint}
+-Set $\Rsum=x+y+z$. We retain the original factorial coordinates throughout.
+-A change of the phase without the associated face system is not allowed.
+-
++Set $\Rsum=x_1+\cdots+x_m$, the linear exponent of the product-exponential
++density. The first transfer theorem in this section is purely arithmetic.
++The coordinate-face identity is subsequently retained for its derivative defect;
++the triangle analysis is used only in the tangent homogeneous case.
++
++\begin{lemma}[Wilson complement]\label{lem:wilson-complement}
++Let $G$ be homogeneous of degree $m(p-1)-j$ over a field of characteristic $p$,
++where $0\leq j\leq p-1$. Then
++\begin{equation}\label{eq:wilson-complement}
++ \Lfac_m(G)=\frac{(-1)^{m+j}}{j!}[S_m]\bigl(G\Rsum^j\bigr).
++\end{equation}
++\end{lemma}
++\begin{proof}
++For $E_p(-x_i)=\sum_{a=0}^{p-1}(-x_i)^a/a!$, Wilson's theorem gives
++$\Lfac_m(G)=(-1)^m[S_m]G\prod_i E_p(-x_i)$.
++Only the homogeneous degree-$j$ part of the product contributes. Since $j<p$,
++that part is $(-1)^j\Rsum^j/j!$, proving the formula.
++\end{proof}
++
++\begin{theorem}[Codimension-one socle transfer in every dimension]\label{thm:transfer}
++Let $m\geq2$, let $U_1,\ldots,U_{m-1}$ be linear forms in $m$ variables, and
++let $B$ be the matrix with rows their coefficient vectors followed by $\one$.
++Let $f=h(U_1,\ldots,U_{m-1})$, where $h(0)=dh(0)=0$.
++Suppose that at a good odd prime
++\[
++ E_{\bar h,n}=\lambda_p(u_1\cdots u_{m-1})^{p-1}
++ \quad\hbox{in }A_{m-1,p}.
++\]
++Then
++\begin{equation}\label{eq:transfer}
++ c_n(f)\equiv(-1)^{m-1}\lambda_p(\det B)^{p-1}\pmod\pp.
++\end{equation}
++In particular this is nonzero if $\lambda_p\neq0$ and $\det B\neq0$ at the
++prime. Certificates at unbounded indices therefore transfer to $f$ when
++$(U_1,\ldots,U_{m-1},\Rsum)$ is a coordinate system. The complex-coefficient
++conclusion holds on finite constructible charts for which every algebraic member
++has such certificates.
++\end{theorem}
++\begin{proof}
++Functoriality gives $E_{\bar f,n}=\lambda_p(U_1\cdots U_{m-1})^{p-1}$ in
++$A_{m,p}$, represented by a homogeneous polynomial of degree $(m-1)(p-1)$.
++Apply Lemma~\ref{lem:wilson-complement} with $j=p-1$, then Lemma~\ref{lem:socle}:
++\[
++ c_n(f)=\Lfac_m(E_{\bar f,n})
++ =(-1)^{m-1}\lambda_p[S_m](U_1\cdots U_{m-1}\Rsum)^{p-1}
++ =(-1)^{m-1}\lambda_p(\det B)^{p-1}.
++\]
++Here Wilson gives $1/(p-1)!=-1$. The formula is valid even when $B$ is singular;
++only its nonvanishing conclusion requires invertibility. Specialization is as in
++Theorem~\ref{thm:weighted}.
++\end{proof}
++
++For $m=3$, write $U=a\cdot x$, $V=b\cdot x$, $v=a\times b$, and
++$\sigma=\sum_i v_i=\det(a,b,\one)$. Formula~\eqref{eq:transfer} becomes
++$c_n(h(U,V))\equiv\lambda_p\sigma^{p-1}$, with a positive sign. This is the
++original three-variable transfer, now proved without faces or leading-form
++asymptotics. The direction condition is literally independence from the density
++exponent $\Rsum$.
++
++\subsection{Actual coordinate faces and the insertion defect}
+ \begin{lemma}[Exact face identity]\label{lem:face}
+ For any polynomial $H$ in $m$ variables,
+ \[
+@@ -620,38 +772,6 @@
+ Apply it to $H=f^n$ and use the chain rule. Equivalently, this is integration
+ by parts against $e^{-\Rsum}$ on the positive orthant; the algebraic proof also
+ justifies arbitrary complex coefficients.
+-\end{proof}
+-
+-\begin{theorem}[Codimension-one socle transfer]\label{thm:transfer}
+-Let $U=a\cdot x$ and $V=b\cdot x$ be independent linear forms in three
+-variables, put $v=a\times b$, and suppose
+-\[
+- \sigma=v_1+v_2+v_3\neq0.
+-\]
+-Let $f(x)=h(U,V)$, where $h(0)=dh(0)=0$. Suppose that at a good odd prime
+-\[
+- E_{h,n}=\lambda_p(uv)^{p-1}\quad\text{in }A_{2,p},\qquad\lambda_p\neq0.
+-\]
+-Then
+-\begin{equation}\label{eq:transfer}
+- c_n(f)\equiv\lambda_p\sigma^{p-1}\neq0\pmod\pp.
+-\end{equation}
+-Thus any binary family with infinitely many such socle certificates transfers to
+-this three-variable family. Complex coefficients are allowed for the finite-chart
+-families considered above.
+-\end{theorem}
+-\begin{proof}
+-We have $\partial_v f=0$. On the face $x_i=0$, the linear map from the two
+-remaining coordinates to $(U,V)$ has determinant $(-1)^{i+1}v_i$. By
+-Theorem~\ref{thm:exp} and Lemma~\ref{lem:socle}, its $n$th exponential
+-coefficient is $\lambda_p v_i^{p-1}S_2$, including when $v_i=0$.
+-Its divided factorial moment is therefore $\lambda_pv_i^{p-1}$.
+-Divide \eqref{eq:defect} by $n!$; the derivative term is identically zero. This
+-is an equality of integral coefficient expressions even if $n\geq p$. Reducing,
+-\[
+- \sigma c_n(f)=\lambda_p\sum_i v_i^p=\lambda_p\sigma^p.
+-\]
+-Invert $\sigma$. The finite parameterizations $h,U,V$ allow specialization.
+ \end{proof}
+ 
+ \begin{corollary}[Rank-two quadratic lowest form with a common null direction]
+@@ -689,11 +809,13 @@
+ binary weighted socle certificate.
+ \end{proof}
+ 
+-This is a genuine joint compatibility result: the lowest form supplies the
+-arithmetic certificate, while the \emph{entire} polynomial, including its leading
+-form, must preserve the same direction. It is not a theorem using only the two
+-endpoint forms while ignoring intermediate layers. The transversality condition
+-is equivalently $\det(a,b,\one)\neq0$.
++The all-layer common-direction hypothesis is essential in these consequences:
++$\partial_v f=0$ means that the entire polynomial is a polynomial in the displayed
++linear forms, not merely that its lowest and highest layers are so. Nevertheless,
++these are arithmetic transfer results, not a coupling of two independent
++lowest-form and leading-form obstructions. The leading form never enters the
++Wilson proof. The exact face identity remains useful when the common-direction
++hypothesis is dropped, as \eqref{eq:forced-defect} records.
+ 
+ \subsection{The homogeneous quadratic test: the tangent case}
+ For homogeneous $F$ of degree $D$, direct radial integration gives
+@@ -804,7 +926,7 @@
+ Apply \eqref{eq:radial-lift} to $Q^n$ and $j=(D-2)n$.
+ \end{proof}
+ 
+-\section{What the joint test proves, and what it does not}\label{sec:limits}
++\section{Scope, remaining loci, and the next joint target}\label{sec:limits}
+ \subsection{A concrete remaining defect, not a second corner at the top}
+ Suppose the quadratic part of $f$ has rank two, with null vector $v$ and
+ $\sigma=\sum_i v_i\neq0$. Put
+@@ -854,13 +976,31 @@
+ assume a counterexample is not a proper power. All exclusion theorems above
+ remain stated for arbitrary polynomials.
+ 
++\subsection{The surviving FC(3) locus after transverse transfer}
++A hypothetical FC(3) counterexample has zero constant term. If it has a linear
++term, its linear support can have only one active coordinate, after a permutation
++of the original factorial coordinates. Writing that part as $\alpha x$, its
++restriction $f(0,y,z)$ must be nonzero and must lack the unbounded socle
++certificates used in Theorem~\ref{thm:linear-general}. In particular the quadratic,
++squarefree cubic, squarefree quartic, and weighted-invertible transverse families
++in Corollary~\ref{cor:one-active} are excluded. No arbitrary linear change of the
++original factorial coordinates is licensed by this statement.
++
++With no linear term, a nonsingular quadratic lowest form is excluded; a
++rank-two quadratic with isolated critical point is excluded; and the common-null
++and weighted criteria remove additional nonisolated families. The cubic and
++higher-weight exclusions of Section~\ref{sec:applications} continue to apply.
++This is not a classification by ``isolated'' versus ``nonisolated'', nor by
++``simple'' versus ``has moduli'': both broad categories contain families already
++covered by socle certificates.
++
+ \subsection{The precise surviving homogeneous test families}
+ The quadratic test is complete by Theorem~\ref{thm:allquad}. The ternary cubic
+ situation is not. Smooth, nodal, triangle, and transverse line--conic lowest forms
+ are handled in Theorem~\ref{thm:cubic}. Concurrent squarefree cubic cones are
+ handled by Corollary~\ref{cor:concurrent} when their null direction is transverse
+-to $\Rsum$. Powers of a single linear form are known. The present joint argument
+-does not complete the arbitrary complex-coordinate cuspidal, tangent conic--line,
++to $\Rsum$. Powers of a single linear form are known. The present arithmetic and triangle arguments
++do not complete the arbitrary complex-coordinate cuspidal, tangent conic--line,
+ repeated-line, or tangent-null concurrent-line families.
+ 
+ The next structured questions are whether a suitable analogue of
+@@ -1060,15 +1200,20 @@
+ \item Proper powers are not removed from the counterexample search without a
+ separate root-descent theorem. The precise redundant moment test is
+ \eqref{eq:powers}.
+-\item The new boundary transfer keeps all actual coordinate faces and displays
+-the insertion defect when the common-direction hypothesis is dropped.
++\item The general linear-support theorem includes arbitrary active-variable
++terms, using a transverse socle certificate. Terminality follows from the
++$x$-differential equation, without an additional weighted hypothesis.
++\item The codimension-one transfer is proved arithmetically by the Wilson
++complement in every dimension, with sign $(-1)^{m-1}$. The exact face identity
++is retained separately for the insertion defect; the title and abstract no longer
++present transfer as a bottom/top coupling.
+ \item The suspended smooth-square correspondence retains $\alpha^p$ and only the
+ primitive-character consequence. Its all-orders assertion is not a premise.
+ \end{enumerate}
+ 
+ \subsection{Exact checks performed}
+ The accompanying script \texttt{checks/audit\_checks.py} uses integer polynomial
+-arithmetic and SymPy, with fixed seed $20261008$. It passed $1896$ assertions.
++arithmetic and SymPy, with fixed seed $20261008$. The original suite was rerun successfully and passed $1896$ assertions.
+ These include $705$ factorial-ratio divisibility checks, $604$ prime-power corner
+ checks, $76$ comparisons of truncated-exponential coefficients with exact
+ characteristic-zero factorial sums, and $25$ determinant-formula checks in
+@@ -1076,11 +1221,16 @@
+ normal forms (including indices at least $p$), exact boundary identities, the
+ common-null quadratic and concurrent-cubic transfers, and distinct/repeated-knot
+ triangle moment formulas. Forty direct finite-field point-count comparisons
+-check the cubic and quartic Hasse-coefficient congruences. The JSON report supplies the complete counts.
++check the cubic and quartic Hasse-coefficient congruences. The JSON report supplies the complete counts. A separate revision suite,
++\texttt{checks/revision\_checks.py}, tests socle terminality, the transverse
++numerator factorization and its leading coefficient, Wilson complements, and
++transfer in dimensions two through four, including coefficients over $\FF_{25}$.
++It passed $335$ additional assertions, for $2231$ assertions across the two suites.
+ 
+ These are regression tests of the stated formulas, not a proof for all inputs.
+-The mathematical proof is the text above. No external independent reviewer or
+-proof assistant has certified the draft. In particular the numerical checks do
++The mathematical proof is the text above. Claude reports a line-by-line check of the original main text and supplied the
++transverse extension and Wilson simplification. This is not independent human
++refereeing or proof-assistant certification of either version. In particular the numerical checks do
+ not independently certify the all-orders assertion in the suspended appendix.
+ 
+ \subsection{Provenance and continuation boundary}
+@@ -1089,7 +1239,9 @@
+ unchanged; its SHA-256 hash is in the accompanying audit memorandum. The merged
+ context's labels describe prior manuscripts and are not upgraded here by citation.
+ The arithmetic main text and the homogeneous quadratic argument were reconstructed
+-for this draft. The next general target is the nonzero forced insertion
++for the original draft. This revision incorporates the subsequent review,
++completes the transverse-certificate proof, and replaces the transfer proof.
++The suspended smooth-square appendix is unchanged. The next general target is the nonzero forced insertion
+ \eqref{eq:forced-defect}; merely observing that its order is high is insufficient.
+ 
+ \begin{thebibliography}{99}

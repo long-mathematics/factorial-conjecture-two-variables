@@ -1,0 +1,226 @@
+INDEPENDENT ADVERSARIAL AUDIT: EXACT KERNEL AND VOLTERRA TRANSPORT
+7 October 2026
+
+Scope: current output/fc2_proof_source/analytic.tex, with definitions in
+fc2_proof.tex and the final closure/monodromy statements consulted for context.
+No earlier favorable audit notes were read. The candidate was not edited.
+
+VERDICT
+
+No critical or major error was found in this analytic subsystem. The checks
+below independently resolve the principal sign, normalization, full-Puiseux,
+root-change, and history concerns. This is not a proof-wide endorsement or
+independent verification of the external inputs. One minor clarification is
+recommended at analytic.tex:123-129: a canonical logarithmic coefficient at
+a diagonal must be distinguished from the analytic continuation of the
+initial distinguished coefficient away from that diagonal. The latter can
+return on a different root sheet. The text is potentially ambiguous, not
+demonstrably false, because it explicitly selects rho=1 at the diagonal and
+uses the finite cover throughout the transport.
+
+1. ROOT FILTER AND GLOBAL COEFFICIENT (analytic.tex:39-129)
+
+Expanding (D X)^(-1) sum_k omega^(-k) exp(omega^k X) selects precisely
+m congruent to 1 modulo D and produces X^(m-1)/m!. For D>=2 this is
+sum_{n>=0} X^(Dn)/(Dn+1)!. For D=1 there is exactly the extra 1/X.
+Thus both the filter and its D=1 subtraction have the claimed normalization.
+
+For the kth summand, P/w=(rho Y)^D and the original measure is r dr/w.
+The prefactor after substitution is
+
+  omega^(-k)/(D w rho) = omega^(-k) rho^(D-1)/(D A).
+
+Writing F=exp(Y-chi) chi chi_Y/Y leaves exp(-(1-omega^k rho)Y) F.
+Since chi=Y-p1+O(Y^-1), F0=exp(p1), p1=A1/(D A).
+
+For J_m(eta)=integral_R^infinity exp(-eta Y)Y^(-m)dY, integration by
+parts gives J_(m+1)=(exp(-eta R)R^(-m)-eta J_m)/m. Starting from
+J_1=-log eta+an entire function gives the logarithmic coefficient
+(-1)^m eta^(m-1)/(m-1)!. This verifies the sign and every factorial
+in (global-B). The exterior coefficient bound and R>R0 imply normal
+convergence; the recurrence yields, on each compact eta-set, the claimed
+bound by a constant times R^(1-m)+L^(m-1)/(m-1)! for the entire part.
+The geometric and factorial estimates suffice also locally uniformly in t.
+
+Finally, w=A/(1-eta)^D gives w-A=D A eta+O(eta^2). Consequently the
+residue is exactly F0=exp(A1/(D A)); there is no missing D, A, or sign.
+The summands have no other finite singular parameters than
+1-omega^k rho=0, hence no other finite nonzero w-singularity than A(t).
+
+2. AN INDEPENDENT ALL-ORDERS D=2 TEST
+
+First take P=A r^2+c with c!=0 for the nontrivial branch test. The formulas
+also hold for c=0. Summing the exact factorial coefficients, rather
+than assuming the proposed Laplace formula, gives the following identity
+for sufficiently large w. Put
+
+  S1(z)=sum_{j>=0} z^j/[j!(j+1)!].
+
+Writing n=m+k and using the duplication formula, the coefficient is
+
+  binom(m+k,k) Gamma(2m+2)/Gamma(2m+2k+2)
+  =4^(-k) Gamma(m+3/2)/[k! Gamma(m+k+3/2)].
+
+For k>=1 apply the beta integral to the gamma ratio and sum over m:
+
+  C(w,t)=1/(w-A)
+    + integral_0^1 u^(1/2)/(w-Au)
+        * sum_{k>=1} (c/(4w))^k (1-u)^(k-1)/[k!(k-1)!] du.
+
+The ordinary Cauchy endpoint coefficient at u=1 is therefore
+
+  B0(w,t,rho)=-c rho/(4 A^2)
+                 * S1(c(rho^2-1)/(4A)),   rho^2=A/w,
+
+with rho=1 at the initial diagonal. This independently determines every
+order, not just the leading logarithm, and agrees with (global-B).
+In particular B0(A,t,1)=-c/(4A^2).
+
+The general shifted-square calculation is also explicit. For
+
+  P=A r^2+B r+C=A[(r+p)^2+q],
+  p=B/(2A), q=C/A-p^2,
+
+the exterior inverse is chi=sqrt(Y^2-q)-p, and exactly
+
+  F=e^p exp(Y-sqrt(Y^2-q)) [1-p/sqrt(Y^2-q)].
+
+Let S0(z)=sum_{j>=0} z^j/(j!)^2 and z=q(rho^2-1)/4. Differentiating
+the previous q-case, using
+  F=e^p(1-2p partial_q) exp(Y-sqrt(Y^2-q)),
+gives the full coefficient
+
+  B0= rho e^p/(2A) [p S0(z)-(q/2)S1(z)].
+
+It specializes to the preceding independently obtained formula when
+p=0, and to rho p e^p/(2A) for the perfect shifted square q=0.
+At the diagonal it is e^p[p-q/2]/(2A), matching the direct Laurent
+coefficient F1=e^p(q/2-p).
+
+This family makes the wording issue at lines 123-129 concrete: the
+continued distinguished B0 is odd in rho, so a fixed-t loop once around
+w=0 changes its sign. The canonical local logarithmic coefficient of the
+full kernel at w=A is nevertheless unchanged: after the loop it is the
+other root-filter summand that becomes singular at the diagonal. The
+manuscript's identity omega^(-k)rho^(D-1)=(omega^k rho)^(D-1) verifies
+this canonical invariance. It must not be read as saying that continued
+B0 is single-valued in w. The stated finite cover and later root-history
+construction already accommodate this distinction.
+
+3. FULL PUISEUX EXTRACTION (analytic.tex:224-297)
+
+The Cauchy/log ratio has the claimed PLUS sign. For the branch with
+arg z=pi on the upper side of the negative real axis, and nonintegral
+alpha, the singular multiplier for I_alpha is
+
+  C_alpha=pi exp(-i pi alpha)/sin(pi alpha).
+
+This is unchanged under every integral shift of alpha. For integral
+m>=0, the singular term is +z^m log z. Integration by parts gives
+
+  integral_0^epsilon x^beta log(z-x)dx
+  =epsilon^(beta+1)log(z-epsilon)/(beta+1)
+     +I_(beta+1)(z)/(beta+1).
+
+Thus the ratio contributing to the matching exponent is exactly
++1/(beta+1), including after multiplication by z^p. No hidden phase
+or factor (-1)^p is missing in (triangular).
+
+There is a particularly direct rigorous way to remove any concern about
+the coefficientwise integration in lines 281-287. Define
+
+  q(z,x)=integral_0^x b0(z,s)ds.
+
+Its lower endpoint is zero because every beta>-1. Integration by parts
+reduces the nonholomorphic part of the entire local integral to
+
+  integral_0^epsilon [a(x)+q(z,x)]/(z-x)dx.
+
+Split the convergent density into its finitely many fractional classes:
+
+  a(x)+q(z,x)=sum_delta x^delta h_delta(z,x),
+
+where -1<delta<=0 are distinct modulo integers and h_delta is jointly
+holomorphic in the ordinary variables z,x. For each class write
+
+  h_delta(z,x)=h_delta(z,z)+(x-z)k_delta(z,x).
+
+The integral of -x^delta k_delta(z,x) is holomorphic in z by normal
+convergence, leaving exactly h_delta(z,z) I_delta(z). For delta<0 the
+multiplier is nonzero and the resulting fractional class is distinct;
+for delta=0 one obtains h_0(z,z)log z. A rational function has none of
+these terms. Therefore each h_delta(z,z)=0, and hence
+
+  a(z)+q(z,z)=a(z)+integral_0^z b0(z,x)dx=0.
+
+This proves the asserted complete corrected germ directly, with a finite
+decomposition and no delicate infinite interchange of singular parts.
+The manuscript's convergent-series argument reaches the same conclusion.
+
+4. ALL ROOT CHANGES AND RETAINED HISTORIES (analytic.tex:319-376)
+
+On a small w-disk avoiding zero, select a local Dth root s(w) of w.
+The root-cover family can be identified with the product of that disk
+and the fixed curve
+
+  S={(t,sigma): A(t)ne0, sigma^D=A(t)},   rho=sigma/s(w).
+
+Since sigma is nonzero, S is locally parametrized by t even at a
+critical point of A. The continued differential is holomorphic on this
+product. A previously traversed compact lifted path therefore gives a
+holomorphic function of w. At a moving upper endpoint rho=1 means
+sigma=s(w), and the endpoint section follows the continued inverse
+branch. Its short terminal integral is a holomorphic primitive evaluated
+at that endpoint. This supplies a direct local product proof of the
+analytic continuation asserted in lines 334-341.
+
+If the w-path winds ell times around zero, the fixed lower rho changes
+by exp(-2 pi i ell/D). The appended endpoint path projects under A to
+the w-path and supplies the compensating winding needed to keep the
+moving upper rho equal to 1. No lower-root reset is legitimate, and
+the manuscript does not reset it.
+
+Near a terminal critical value lambda!=0, choose the above product
+trivialization on a disk about lambda and split the history at a fixed
+nearby endpoint. The fixed compact path gives a holomorphic w-function,
+regardless of crossings A(t)=w. The remaining primitive is holomorphic
+in w,t; its endpoint t_i(w)=c+O((w-lambda)^(1/k)) gives only nonnegative
+Puiseux exponents. A different lower root or additional finite loops
+changes this holomorphic history, not that conclusion. Therefore the
+negative coefficient after a loop depends only on the permuted pole
+term, as asserted. This resolves rather than exposes a history defect.
+
+The restriction lambda!=0 is essential: none of this establishes
+holomorphy of histories at zero. The proof uses that restriction.
+For the kernel itself near A=0, lines 149-159 are adequate: every fixed
+finite w-continuation path away from zero has a positive minimum |w|;
+shrinking the t-neighborhood makes the original radial integral
+uniformly convergent along the entire path. This prevents a hidden
+continued-kernel contribution from the zero leaf in local extraction.
+
+5. PERFECT-POWER HISTORY STRESS TEST
+
+Take P=(L(t)r+c)^D, L(t)=a t+b, a!=0, and a lower endpoint p with
+L(p)!=0. This is an admissible radial polynomial, arising from the
+polynomial [a x+b(x+y)+c]^D. Put s=L(t_i(w)), so s^D=w. Then
+
+  Phi=r+c/L, chi=Y-c/L,
+  F=e^(c/L)(1-c/(L Y)), rho=L/s,
+  B0 dt= -d_t(e^(c/L))/(D a s^(D-1)).
+
+Consequently the individual full corrected germ is exactly
+
+  E(t_i(w))t_i'(w)+integral_p^t_i(w) B0 dt
+  = e^(c/L(p))/(D a s^(D-1)).
+
+This verifies the proposed formula. Once around w=0, s goes to omega s,
+the lower rho goes to omega^(-1)rho, and the corrected germ is multiplied
+by omega. For c!=0 and D>=2, the Volterra term cancels the nonconstant
+exponential e^(c/s) in the pole term exactly; deleting that term or
+resetting the lower root would give the wrong continued germ. For D=1
+the corrected germ is constant e^(c/L(p))/a. This family has only zero
+critical values, so it is a branch/history stress test, not by itself a
+test of approach to a nonzero critical value; that step is justified by
+the local product and primitive argument above.
+
+END OF AUDIT

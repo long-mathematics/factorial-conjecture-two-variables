@@ -1,0 +1,8 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "sympy": "1.14.0",
+  "commands": [
+    "python checks/audit_checks.py --output checks/audit_results.json",
+    "python checks/revision_checks.py --output checks/revision_results.json"
+  ]
+}
