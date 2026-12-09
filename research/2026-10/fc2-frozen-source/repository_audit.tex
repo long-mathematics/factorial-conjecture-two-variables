@@ -1,0 +1,209 @@
+\section{What the new repository contributes}
+\label{sec:repository}
+
+This section records the targeted source audit at the pinned
+\texttt{openai/math} commit. These results are useful for organizing
+certificates and for diagnosing invalid shortcuts. The nonflat proof
+above rests on the analytic and trace lemmas already proved, rather
+than on an unstated strengthening of any of these source theorems.
+
+\subsection{Etale jets do not make a sheet sum injective}
+
+In \texttt{EtaleAnalytic.lean}~\cite{etale}, the theorem
+\texttt{etale\_tangent\_separates} fixes a single rational point of an
+etale algebra over \(\C[X_0,X_1]\). It assumes a tangent annihilates
+both base coordinates and concludes that it annihilates all algebra
+elements. A cancellation of contributions from different inverse
+branches supplies neither hypothesis. The accompanying analytic
+inverse theorem assumes elements already giving local coordinates.
+
+In \texttt{FormalEtale.lean}, \texttt{quotientBaseMap\_pow\_bijective}
+assumes bijectivity modulo an ideal and propagates it to powers of
+that ideal. The local jet theorem works at a selected local point
+under its residue-field and formal-etaleness hypotheses.
+It gives no injectivity assertion for a trace over several points.
+
+The obstruction has the exact FC leading-pole shape.
+For \(f=xy+c(x+y)\),
+\[
+ A(t)=t(1-t),\quad A_1(t)=c,\quad
+ t_\pm(w)=\frac{1\pm\sqrt{1-4w}}2.
+\]
+On an ordinary domain avoiding \(0,1/4\), the cover is etale, yet
+\[
+ \frac{e^{c/(2w)}}{A'(t_+(w))}
+   +\frac{e^{c/(2w)}}{A'(t_-(w))}=0
+\]
+identically, since \(A'(t_\pm)=\mp\sqrt{1-4w}\).
+Both branches are nonconstant and all jets of their sum vanish.
+This is not an FC counterexample: the actual interval uses opposite
+orientations on the two branches. The distinction is exactly what
+the actual signed vectors \(n_v\) retain.
+
+\subsection{Moura's multiplicity estimate gives an effective jet bound}
+
+The usable quantitative result is Family 116's multiplicity theorem,
+credited there to Moura~\cite{moura}. Its Lean statement is
+\texttt{OAI.NCHitting.system\_multiplicity}.
+For an invertible \(m\times m\) formal fundamental matrix \(G\) in
+characteristic zero satisfying
+\[
+ qG'=PG,\qquad q\ne0,\qquad
+ \deg q\le n,\qquad\deg P_{ij}\le n-1,\quad n\ge1,
+\]
+a \emph{nonzero} constant scalar output \(uGv\) has vanishing order
+at most
+\begin{equation}\label{eq:moura}
+ (n-1)\binom m2+m-1.
+\end{equation}
+The hypothesis that the output is nonzero is essential.
+The source and Lean statement were read; the repository's Lean
+build was not rerun for this note.
+
+Here is an exact application to the FC pole density.
+For \(B=A_1\), define a matrix on an ordinary disk by
+\[
+ \Psi_{ji}(w)=\frac{t_i(w)^j
+              \exp(B(t_i(w))/(Dw))}{A'(t_i(w))},
+ \qquad 0\le j<d.
+\]
+Its determinant is a Vandermonde times nonzero column factors,
+so \(\Psi\) is invertible. In
+\(\C(w)[t]/(A(t)-w)\), reduce
+\begin{equation}\label{eq:connection-row}
+ \frac{jt^{j-1}}{A'}-\frac{t^jA''}{(A')^2}
+  +\frac{t^jB'}{DwA'}-\frac{t^jB}{Dw^2}
+       =\sum_{k=0}^{d-1}R_{jk}(w)t^k.
+\end{equation}
+Differentiation gives the exact connection \(\Psi'=R\Psi\).
+
+Let \(\Delta(w)=\Res_t(A(t)-w,A'(t))\).
+The resultant Bezout identity gives a representative of \(1/A'\)
+with denominator \(\Delta\). Thus
+\[
+ q(w)=D w^2\Delta(w)^2,\qquad P(w)=q(w)R(w)
+\]
+has polynomial entries. With
+\[
+ n=\max\{1,\deg q,1+\max_{P_{ij}\ne0}\deg P_{ij}\},\qquad
+ J=(n-1)\binom d2+d-1,
+\]
+Moura's theorem implies, for a constant coefficient vector \(c\)
+and a nonzero ordinary point \(w_0\),
+\[
+ h(w)=\sum_i c_i\frac{e^{B(t_i(w))/(Dw)}}{A'(t_i(w))}
+ \equiv0
+ \quad\Longleftrightarrow\quad
+ h^{(j)}(w_0)=0\quad(0\le j\le J).
+\]
+Normalize the fundamental matrix by
+\(G(w)=\Psi(w)\Psi(w_0)^{-1}\) to apply the theorem.
+This is a finite test for a germ identity. It does not say that
+\(c=0\) whenever the germ vanishes.
+
+For example, with \(A=t^2+1\), \(B=t\), \(D=2\),
+\[
+ R(w)=
+ \begin{pmatrix}
+ -1/(2(w-1))&(2-w)/(4w^2(w-1))\\
+ (2-w)/(4w^2)&0
+ \end{pmatrix}.
+\]
+One may take \(q=4w^2(w-1)\), giving \(J=3\).
+The first two observation rows have determinant
+\((2-w)/(4w^2(w-1))\); away from its zero, they already detect
+every nonzero initial state.
+For \(B=0\), in contrast, the second coordinate is invisible and
+the full two-sheet trace vanishes. The estimate bounds the order
+of a nonzero germ; it supplies no universal trace injectivity.
+
+\subsection{Why the billiard continuation theorem is not a replacement}
+
+Family 147's theorem \texttt{thm:no-patch}~\cite{billiards} is a
+continuation theorem for its billiard geometry. It uses line and
+impact reflections, even glancing behavior, and a specific
+commutator of the corresponding involutions, with selected far
+jets fixed. Those hypotheses do not describe an arbitrary
+polynomial inverse cover or the radial relative integral here.
+Its useful methodological lesson is to identify the actual
+continued object and its boundary data. Theorem~\ref{thm:transport}
+does so directly for the present kernel.
+
+\subsection{The full logarithmic remainder changes the jump}
+
+The genuine polynomial \(f=3x+2y+1\) gives
+\[
+ \HH(w)=\int_0^{1/w}\frac{e^z}{(1-3z)(1-2z)}\dd z,
+ \qquad
+ \HH'(w)=-\frac{e^{1/w}}{(w-3)(w-2)}.
+\]
+Its counterclockwise jump around \(3\) is
+\[
+ \Delta_3\HH=-2\pi i e^{1/3}.
+\]
+The pole term alone is
+\[
+ C_0(w)=\int_2^3\frac{e^{1/u}}{w-u}\dd u,\qquad
+ \Delta_3C_0=-2\pi i e^{1/w}.
+\]
+Thus the logarithmic remainder changes the entire analytic jump
+germ, even though it starts one local order later.
+
+The new Volterra identity passes this exact test.
+Here \(B_0(w,t)=e^{1/A(t)}/A(t)^2\), so the regular endpoint
+germ at value \(v\) is
+\[
+ e^{1/w}+\int_v^w\frac{e^{1/u}}{u^2}\dd u=e^{1/v}.
+\]
+It retains precisely the correction needed to recover the true jump.
+
+More generally, even all singular coefficients can cancel with
+nonzero individual densities:
+\[
+ -\frac{\sqrt x}{z-x}+\frac1{2\sqrt x}\log(z-x)
+       =\frac{d}{dx}\bigl(\sqrt x\log(z-x)\bigr).
+\]
+Its Volterra combination is \(-\sqrt z+\int_0^z
+(2\sqrt x)^{-1}\dd x=0\). This example validates the need to use
+the full combination in Lemma~\ref{lem:local-extraction}.
+
+\subsection{An alternative exact-system certificate}
+
+If an exact finite relative system \(y'=My\) is constructed for
+the complete factorial transform, a scalar output
+\(h=\ell_0y=\HH-1/w\) has derivatives
+\[
+ h^{(j)}=\ell_jy,\qquad
+ \ell_{j+1}=\ell_j'+\ell_jM.
+\]
+Over \(\C(w)\), the first dependence among these rows occurs
+within the rank of \(M\). Their stabilized span is preserved by
+\(\ell\mapsto\ell'+\ell M\).
+If it contains a row selecting a known nonzero coordinate of \(y\),
+then \(h\) cannot vanish identically. This follows immediately
+by expressing that row as a rational combination of the \(\ell_j\).
+
+For an exact worked instance, \(f=ax+by+c\), \((a,b)\ne(0,0)\),
+has a rank-three state \(y=(\HH,e^{c/w},1)^{\mathsf T}\).
+Put \(q=(w-a)(w-b)\). Then
+\[
+ M=\begin{pmatrix}0&-1/q&0\\0&-c/w^2&0\\0&0&0\end{pmatrix},
+ \quad
+ \ell_0=(1,0,-1/w),\quad
+ \ell_1=(0,-1/q,1/w^2),
+\]
+\[
+ \ell_2=(0,q'/q^2+c/(w^2q),-2/w^3).
+\]
+Their determinant is
+\[
+ \frac{-(a+b+c)w^2+(2ab+c(a+b))w-cab}{q^2w^4}.
+\]
+It vanishes identically only if \(a=b=c=0\):
+with \(u=a+b\), \(v=ab\), the numerator equations give
+\(c=-u\), \(2v=u^2\), \(uv=0\), hence \(u=v=c=0\).
+Thus the full system observes its constant coordinate and certifies
+the linear case including the logarithmic tail.
+This alternative certificate is not needed in the uniform proof
+above; it remains useful for independent symbolic implementations.
+

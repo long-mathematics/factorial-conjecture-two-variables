@@ -1,0 +1,202 @@
+\section{The actual path module and trace orthogonality}
+\label{sec:monodromy}
+
+Use the same star, branch labels, and signed vectors \(n_v\) as in
+Section~\ref{sec:transport}. All vector spaces in this section are
+initially over \(\Q\). Orthogonality refers to the bilinear form
+\[
+ \langle x,y\rangle=\sum_{i=1}^d x_i y_i,
+\]
+extended complex linearly when needed.
+
+\Needspace{11\baselineskip}
+\begin{lemma}[The zero leaf adds no module information]
+\label{lem:zero-leaf}
+One has
+\[
+ \sum_v n_v=0
+\]
+coordinatewise. In particular, with
+\[
+ M=\sum_{\text{all leaves }v}\Q[G_A]n_v,\qquad
+ M_{\ne0}=\sum_{v\ne0}\Q[G_A]n_v,
+\]
+one has \(M_{\ne0}=M\).
+\end{lemma}
+\begin{proof}
+Every visited center vertex of the actual path has exactly one
+entering and one leaving edge. These contribute opposite signs
+to the same coordinate of the displayed sum. The center was
+chosen different from both actual endpoint values, so there is
+no endpoint exception. Thus \(n_0=-\sum_{v\ne0}n_v\); applying
+all monodromy elements proves the equality of modules.
+This argument makes no assertion about analytic continuation at
+the singular value \(w=0\).
+\end{proof}
+
+Number the sheets so that monodromy around infinity is
+\((1\;2\;\cdots\;d)\). For \(k\mid d\), let \(V_k\subset\Q^d\) be
+the space of \(k\)-periodic vectors, and put
+\[
+ \mathcal D(G_A)=\{k\mid d:V_k\text{ is }G_A\text{-invariant}\},
+ \qquad
+ U_d=\bigcap_{\substack{k\in\mathcal D(G_A)\\k<d}}V_k^\perp.
+\]
+Write \(\UC=U_d\otimes_\Q\C\).
+
+\begin{theorem}[Published polynomial path-module input]
+\label{thm:PM}
+For a complex polynomial \(A\) of degree \(d\ge2\) and any two
+distinct actual endpoints, the module \(M\) of their inverse-tree
+path contains \(U_d\).
+\end{theorem}
+
+This is precisely Pakovich--Muzychuk
+\cite[Proposition 4.1]{PM}; the definition of \(M\) is their
+Section 2.2 and equation (17) of Section 2.1.
+Their Lemma 3.1 and Theorem 3.1 identify \(U_d\) as the top rational
+irreducible component. The proposition includes ramified endpoints,
+equal endpoint values, and zero endpoint values.
+Adding \(0\) as an extra regular, non-endpoint leaf changes no signed
+vector: its preimages are degree-one vertices that cannot lie in
+the interior of the actual path.
+No absolute irreducibility over \(\C\) is assumed.
+
+\begin{corollary}[Negative coefficients annihilate the top component]
+\label{cor:negative-top}
+If \(\HH\) is rational, every functional
+\(\Phi_{\lambda,\alpha}\) in \eqref{eq:negative-functional}, with
+\(\lambda\ne0\) and \(\alpha<0\), annihilates \(U_d\), and hence
+its complexification \(\UC\).
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:transport} gives annihilation of \(M_{\ne0}\).
+Lemma~\ref{lem:zero-leaf} and Theorem~\ref{thm:PM} give
+\(U_d\subset M=M_{\ne0}\).
+\end{proof}
+
+The following trace identity is the decisive extra observation.
+It applies to every decomposition simultaneously.
+
+\begin{lemma}[The inverse derivative belongs to the top component]
+\label{lem:inverse-top}
+For every regular value \(w\), in any continued branch ordering,
+\begin{equation}\label{eq:unweighted-top}
+ u(w)=\left(\frac1{A'(t_1(w))},\ldots,
+                \frac1{A'(t_d(w))}\right)\in\UC.
+\end{equation}
+Every vector of coefficients in any local Puiseux expansion of
+\(u(w)\) also belongs to \(\UC\).
+\end{lemma}
+\begin{proof}
+Fix a proper \(k\in\mathcal D(G_A)\).
+The associated block system comes from a polynomial factorization
+\[
+ A=P\circ R,\qquad \deg P=k,\quad r=\deg R=d/k\ge2.
+\]
+Indeed, the block--intermediate-field correspondence followed by
+L\"uroth's theorem supplies a rational intermediate generator.
+The unique point over infinity permits choosing it with its only
+pole at infinity, hence as a polynomial \(R\); then \(P\) is
+polynomial as well. The block size is \(\deg R\).
+This is the standard polynomial decomposition correspondence used
+in \cite[Section 2.2]{PM}.
+
+A block over a regular value \(w\) is the fiber \(R^{-1}(\xi)\) of
+one inverse value \(P(\xi)=w\). Its \(r\) points are distinct,
+and \(P'(\xi)\ne0\). Consequently
+\begin{equation}\label{eq:block-trace}
+ \sum_{i\text{ in the block}}\frac1{A'(t_i(w))}
+ =\frac1{P'(\xi)}\sum_{R(c)=\xi}\frac1{R'(c)}=0.
+\end{equation}
+For the last identity, the partial fraction expansion
+\[
+ \frac1{R(t)-\xi}
+   =\sum_{R(c)=\xi}\frac1{R'(c)(t-c)}
+\]
+has zero coefficient of \(t^{-1}\) at infinity because \(r\ge2\).
+The block indicators span \(V_k\), so \(u(w)\perp V_k\).
+Intersect over every proper \(k\) to obtain
+\eqref{eq:unweighted-top}. These are constant rational linear
+relations. They therefore hold coefficientwise in every continued
+Puiseux expansion.
+\end{proof}
+
+\begin{proposition}[Arithmetic obstruction at every nonzero critical value]
+\label{prop:critical-contradiction}
+Suppose \(A,A_1\in\Qb[t]\), \(\deg A=d\ge2\), and the negative
+coefficient functionals of the weighted inverse derivatives
+annihilate \(U_d\). Then \(A\) has no nonzero critical value.
+\end{proposition}
+\begin{proof}
+Suppose \(\lambda\ne0\) is a critical value. Let \(K\ge2\) be the
+largest local degree of \(A\) among the points over \(\lambda\),
+and set \(\alpha=1/K-1\). At a point \(c\) of local degree \(K\),
+write
+\[
+ A(c+s)=\lambda+a_c s^K+O(s^{K+1}),\qquad a_c\ne0.
+\]
+The \(K\) local inverse branches have leading coefficients
+\[
+ t_i(w)=c+b_c\zeta_i(w-\lambda)^{1/K}
+                 +O((w-\lambda)^{2/K}),
+ \quad b_c^K=a_c^{-1},\quad \zeta_i^K=1.
+\]
+Let \(\beta\) be the coefficient vector at exponent \(\alpha\)
+in \(u(w)\). At these branches,
+\[
+ \beta_i=\frac{b_c\zeta_i}{K}.
+\]
+At all points of smaller local degree the first exponent is
+strictly greater than \(\alpha\), so \(\beta_i=0\).
+Hence \(\beta\ne0\), all its entries are algebraic, and
+Lemma~\ref{lem:inverse-top} gives \(\beta\in\UC\).
+
+At the same exponent the weighted vector is exactly
+\begin{equation}\label{eq:weighted-leading}
+ \phi_i=\beta_i
+        \exp\!\left(\frac{A_1(c_i)}{D\lambda}\right)
+ \quad\text{if }\beta_i\ne0,\qquad
+ \phi_i=0\quad\text{otherwise}.
+\end{equation}
+The use of the largest local degree \(K\) is essential here.
+No branch of smaller local degree contributes at this exponent,
+and nonconstant terms of the exponential weight contribute only
+at strictly higher exponents.
+
+By hypothesis, \(\phi\) is bilinearly orthogonal to \(\UC\).
+Since \(U_d\) is defined over \(\Q\), its complexification is
+preserved by conjugation. Thus \(\overline\beta\in\UC\), and
+\begin{equation}\label{eq:positive-LW}
+ 0=\langle\phi,\overline\beta\rangle
+  =\sum_{\beta_i\ne0}|\beta_i|^2
+              \exp\!\left(\frac{A_1(c_i)}{D\lambda}\right).
+\end{equation}
+Group equal algebraic exponents. Each resulting coefficient is
+a sum of positive real algebraic numbers \(|\beta_i|^2\);
+it is therefore positive and nonzero. At least one group occurs.
+Lindemann--Weierstrass gives linear independence over \(\Qb\) of
+the exponentials of distinct algebraic numbers, contradicting
+\eqref{eq:positive-LW}.
+
+Equivalently, grouping first by critical points gives the impossible
+identity
+\begin{equation}\label{eq:point-positive-LW}
+ \sum_{\substack{A(c)=\lambda\\ e_c=K}}
+ \frac{(a_c\overline{a_c})^{-1/K}}{K}
+       \exp\!\left(\frac{A_1(c)}{D\lambda}\right)=0,
+\end{equation}
+where the positive real \(K\)-th root is intended.
+This expression makes independence of local root choices explicit.
+\end{proof}
+
+\begin{remark}[Why overlapping decompositions cause no exception]
+For several incomparable block systems, a weighted coefficient
+vector need not be constant on any one block system.
+The proof never requires that conclusion.
+The unweighted vector has zero trace on \emph{each} proper block
+system, so it belongs to their common orthogonal complement \(U_d\).
+The actual path supplies annihilation of exactly this component.
+Only after these two facts are proved is the conjugate pairing
+taken. Positivity is not assumed for the original oriented path.
+\end{remark}

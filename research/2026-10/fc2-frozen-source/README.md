@@ -1,0 +1,5 @@
+# FC(2) candidate frozen on October 7, 2026
+
+The adversarial audit identifies this candidate by the SHA-256 of its source archive and PDF. This directory contains the original source ZIP and all 13 files named in its manifest. The ZIP and each of those files match the recorded hashes. The original build and exact checks are described in [README.txt](README.txt). Later arguments and repairs are tracked in the current repository manuscript.
+
+The recovered standalone PDF bearing the candidate title has SHA-256 `88bd75563cc587e178d0d0cf5f3a1747e235aa4a0ef1ad9083bb5842097248fc`. The audit requires `c5f71f16811c26d05e0e6725a419135310d2f84ded5deca0906fea822fcada67`. The copy sought by the audit was unavailable during recovery. The [original identity checker](../fc2_adversarial_audit_source/verify_frozen_candidate.py) retains the expected checksum. The manifest comparison establishes the identity of the recovered source files. The paper states the separate analytic assumption for its general corollary.

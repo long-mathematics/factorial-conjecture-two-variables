@@ -1,0 +1,110 @@
+{
+  "exact_arithmetic": "Fraction arithmetic in Q(i,sqrt(7)); Laurent arithmetic in Q[a,a^-1,b]",
+  "exact_checks": [
+    {
+      "name": "Expanded normalized quartic",
+      "status": "PASS"
+    },
+    {
+      "name": "B'(z)=(z+i/2)(4z^2+iz-1/2)",
+      "status": "PASS"
+    },
+    {
+      "name": "Critical point c0",
+      "status": "PASS"
+    },
+    {
+      "name": "Exact critical value at c0",
+      "status": "PASS"
+    },
+    {
+      "name": "Critical point c_plus",
+      "status": "PASS"
+    },
+    {
+      "name": "Exact critical value at c_plus",
+      "status": "PASS"
+    },
+    {
+      "name": "Critical point c_minus",
+      "status": "PASS"
+    },
+    {
+      "name": "Exact critical value at c_minus",
+      "status": "PASS"
+    },
+    {
+      "name": "Three distinct critical values",
+      "status": "PASS"
+    },
+    {
+      "name": "B(iy)=(y^2+1/4)(y+1/2)^2",
+      "status": "PASS"
+    },
+    {
+      "name": "C'(y)=(y+1/2)(4y^2+y+1/2)",
+      "status": "PASS"
+    },
+    {
+      "name": "Quadratic factor has positive leading coefficient and negative discriminant",
+      "status": "PASS"
+    },
+    {
+      "name": "h(-1)<0<h(-1/2)",
+      "status": "PASS"
+    },
+    {
+      "name": "h' is strictly positive: leading coefficient 3, discriminant -2",
+      "status": "PASS"
+    },
+    {
+      "name": "Endpoint values vanish",
+      "status": "PASS"
+    },
+    {
+      "name": "Endpoint derivatives both equal i/2",
+      "status": "PASS"
+    },
+    {
+      "name": "Endpoint derivative normalization: -c^2=(1-c)^2",
+      "status": "PASS"
+    },
+    {
+      "name": "Symbolic depressed-center identity: 8a^2 A'(e*)=b^3",
+      "status": "PASS"
+    }
+  ],
+  "exact_critical_data": {
+    "c0": "(-1/2)*i",
+    "c_plus": "(1/8)*sqrt(7) + (-1/8)*i",
+    "c_minus": "(-1/8)*sqrt(7) + (-1/8)*i",
+    "w_minus": "(13/512)*1 + (-7/512)*i*sqrt(7)",
+    "w_plus": "(13/512)*1 + (7/512)*i*sqrt(7)"
+  },
+  "numerical_illustration": {
+    "maximum_polynomial_residual": 1.3739210660105648e-15,
+    "samples_per_arm": 721,
+    "center_roots": {
+      "L": {
+        "real": -0.5575712540199684,
+        "imag": -0.1140777468269808
+      },
+      "zero": {
+        "real": 0.0,
+        "imag": 0.0
+      },
+      "R": {
+        "real": 0.5575712540199687,
+        "imag": -0.1140777468269811
+      },
+      "lower_imaginary": {
+        "real": 8.326672684688674e-17,
+        "imag": -0.7718445063460384
+      }
+    },
+    "numerical_attachment_checks": "PASS; illustration only",
+    "figure_pdf": "/workspace/scratch/3eb9bbdc4fb5/output/fc2_quartic_inverse_tree.pdf",
+    "figure_png": "/workspace/scratch/3eb9bbdc4fb5/output/fc2_quartic_inverse_tree.png"
+  },
+  "scope": "The exact identities and numerical attachment checks are verified by this script. The general topological conclusion uses the algebraic half-plane proof in the manuscript."
+}
