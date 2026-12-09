@@ -1,0 +1,161 @@
+\section{Pure powers, the nonflat theorem, and the flat case}
+\label{sec:closure}
+
+\begin{lemma}[A polynomial with only zero critical values]
+\label{lem:only-zero}
+If every critical value of a polynomial \(A\) of degree \(d\ge2\)
+is zero, then \(A(t)=a(t-c)^d\) for some \(a\ne0\).
+\end{lemma}
+\begin{proof}
+Every root of \(A'\) is a root of \(A\).
+If \(A\) has \(q\) distinct roots with multiplicities \(m_1,\ldots,m_q\),
+their multiplicities in \(A'\) are exactly \(m_j-1\).
+These account for \(d-q\) roots of \(A'\) counted with multiplicity.
+Since they account for all \(d-1\) derivative roots, \(q=1\).
+\end{proof}
+
+\begin{lemma}[Pure powers are detected at the endpoints]
+\label{lem:pure-power}
+For \(f\in\Qb[x,y]\) with \(A(t)=a(t-c)^d\), \(a\ne0\), \(d\ge1\),
+the full transform \(\HH\) is not rational.
+\end{lemma}
+\begin{proof}
+Every nonzero value of this \(A\) is regular.
+At a regular actual endpoint \(p\) over a nonzero leaf value \(v\),
+the constant coefficient of the endpoint logarithm is, up to
+its orientation,
+\[
+ \frac{E(p)}{A'(p)}.
+\]
+Indeed, the pole density has that constant term, while the
+Volterra integral starts at order \(w-v\). There are no interior
+critical vertices over this nonzero value. Unramified vertices
+above a leaf have degree one and can be active only at the actual
+endpoints.
+
+If \(A(0)\ne A(1)\), at least one endpoint value is nonzero,
+and its logarithm cannot cancel with the other endpoint.
+The coefficient just displayed is nonzero, excluding rationality.
+If the values agree, they cannot both be zero since \(A\) has
+only one distinct root. Write \(A(0)=A(1)=v\ne0\).
+Rationality then gives
+\[
+ \frac{\exp(A_1(0)/(Dv))}{A'(0)}
+       =\frac{\exp(A_1(1)/(Dv))}{A'(1)}.
+\]
+The ratio says that the exponential of an algebraic number is
+algebraic. Hermite--Lindemann forces that number to be zero;
+hence \(A'(0)=A'(1)\). But
+\[
+ A'(0)=\frac{dv}{-c},\qquad
+ A'(1)=\frac{dv}{1-c},
+\]
+and these cannot be equal.
+For \(d=1\) equal endpoint values are already impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nonflat}]
+Suppose all positive moments of a nonflat \(f\) vanish.
+By Lemma~\ref{lem:specialization}, take \(f\in\Qb[x,y]\).
+Then \(\HH=1/w\), so it is rational.
+If \(d\ge2\), Corollary~\ref{cor:negative-top} and
+Proposition~\ref{prop:critical-contradiction} exclude every nonzero
+critical value. Lemma~\ref{lem:only-zero} forces \(A\) to be a pure
+power. For \(d=1\), \(A\) is already a translated pure power.
+Lemma~\ref{lem:pure-power} gives the contradiction in every case.
+\end{proof}
+
+\subsection{The constant projective leading polynomial}
+\label{sec:flat}
+
+We use the following previously stated input, with its exact scope.
+
+\begin{theorem}[EIT I, single-integral input]\label{thm:EIT-input}
+Let \(q\in\Qb[t]\) be nonconstant, let \(a,b\in\Qb\) be distinct,
+and let \(\xi\in\Qb^\times\). Then
+\[
+ \int_a^b e^{\xi q(t)}\dd t
+\]
+is transcendental, and in particular is nonzero.
+\end{theorem}
+This is Corollary \texttt{cor:single} of the pinned EIT I
+source~\cite{EIT}. Only its nonvanishing conclusion is used here.
+The theorem is an external input to this note; its proof is not
+reproduced or claimed to follow from the audited \texttt{openai/math}
+jet files.
+
+For clarity, we include the complete reduction of the flat case to
+this input.
+
+\begin{lemma}[Uniform radial limit]\label{lem:radial-limit}
+On a compact \(t\)-set where \(A(t)\ne0\),
+\[
+ T_n(t):=\frac1{\Gamma(Dn+2)}
+            \int_0^\infty e^{-r}rP(t,r)^n\dd r
+       =A(t)^n\left(
+          e^{A_1(t)/(DA(t))}+o(1)\right),
+\]
+uniformly in \(t\).
+\end{lemma}
+\begin{proof}
+For \(\mathbf k=(k_1,\ldots,k_D)\), put
+\(K=\sum_jk_j\), \(J=\sum_j j k_j\).
+The exact multinomial expansion has terms
+\[
+ A^{n-K}\prod_{j=1}^D\frac{A_j^{k_j}}{k_j!}\,
+ C_{n,\mathbf k},\qquad
+ C_{n,\mathbf k}=
+ \frac{n!}{(n-K)!}
+ \frac{\Gamma(Dn-J+2)}{\Gamma(Dn+2)},\quad K\le n.
+\]
+For \(K>n\), define the coefficient to be zero.
+One has \(0\le C_{n,\mathbf k}\le1\).
+To verify the bound, use the smallest \(K\) factors in the
+denominator product \(Dn-J+2,\ldots,Dn+1\).
+For \(j=0,\ldots,K-1\),
+\(Dn-J+2+j\ge D(n-K)+2+j\ge n-K+1+j\).
+These are factors of the denominator because \(J\ge K\).
+Their product dominates \(n!/(n-K)!\); all remaining factors
+are at least \(1\). Thus the claimed bound follows.
+
+For fixed \(\mathbf k\),
+\[
+ C_{n,\mathbf k}\sim D^{-J}n^{K-J}.
+\]
+After division by \(A^n\), the only terms surviving as \(n\to\infty\)
+have \(k_2=\cdots=k_D=0\); their sum is
+\(\exp(A_1/(DA))\).
+On the compact set, the absolute terms are bounded by the summable
+product
+\[
+ \prod_{j=1}^D \frac{(M_j/\min|A|)^{k_j}}{k_j!},
+ \qquad M_j=\max|A_j|.
+\]
+Uniform dominated convergence proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fc2}]
+The nonflat case is Theorem~\ref{thm:nonflat}, and a nonzero constant
+polynomial is immediate. Suppose \(D\ge1\) and \(A\) is a nonzero
+constant. Scale \(f\) to arrange \(A=1\), and specialize algebraically
+while preserving this equality and all moment equations.
+Lemma~\ref{lem:radial-limit} gives
+\[
+ \lim_{n\to\infty}M_n
+   =\int_0^1 \exp\!\left(\frac{A_1(t)}D\right)\dd t.
+\]
+If \(A_1\) is constant, the right side is a nonzero exponential.
+If it is nonconstant, it is nonzero by
+Theorem~\ref{thm:EIT-input}. This contradicts \(M_n=0\) for every
+positive \(n\), proving the corollary.
+\end{proof}
+
+\paragraph{Dependency ledger.}
+The proof has three external mathematical inputs: classical
+Lindemann--Weierstrass, the published path-module theorem
+\cite[Proposition 4.1]{PM}, and the stated EIT I single-integral
+theorem for the flat case. The Mittag--Leffler expansion, genuine-leaf
+extraction, full history continuation, block traces, and arithmetic
+pairing are proved in this note. The new repository's multiplicity,
+etale jet, and billiard continuation results are audited in the next
+section; none is substituted for a missing hypothesis in the proof.

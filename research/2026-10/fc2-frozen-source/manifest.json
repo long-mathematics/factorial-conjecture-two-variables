@@ -1,0 +1,24 @@
+{
+  "title": "FC(2) proof candidate",
+  "date_utc": "2026-10-07",
+  "author": "Christopher D. Long",
+  "status": "Complete internally audited proof candidate; no external referee report or Lean formalization",
+  "nonflat_scope": "All complex coefficient polynomials with nonconstant projective leading polynomial",
+  "flat_dependency": "EIT I, cor:single, pinned source in bibliography",
+  "pdf_sha256": "c5f71f16811c26d05e0e6725a419135310d2f84ded5deca0906fea822fcada67",
+  "files": {
+    "fc2_proof.tex": "900b75f147ef56bac5b599003bf8b720bd95e14a32f9a9e29fd43debfd4a1e97",
+    "analytic.tex": "848ac19e878ad717945dd5ab5dd79f8bbb788a384af96eaebfe8d62dc180e1ef",
+    "monodromy.tex": "f2b64bc82d64cce55a6238154c1eaeb8ef7fe40d224e04c34f60c586e595d0c6",
+    "closure.tex": "b9ffa8010108bb6bd5692185d80829bde74edf639c53bcee7832d4214a630938",
+    "repository_audit.tex": "aeaf63222dd2296601847d5d9b44a0615e540ccec69d3b3f55509450b4b33475",
+    "checks.tex": "fab65684b039893118a284dcfafe548ebceffa20a94ab8d024ab8235efa2469a",
+    "README.txt": "9b88343deba1ad6c6fc72e44883027249b2b5cddad9477194d4f31c4e8de5d32",
+    "fc2_degree6_exact_check.py": "b64724a0a04d5507518358539eeea9356ae2074cedbe939227a930e4f3f538f2",
+    "fc2_degree6_exact_check.json": "ec282851a622d2a271cdcfaaa816d5f113f42acf321e28dec306ea742b35d8a6",
+    "fc2_quartic_figure.py": "3dac7677dc3c7bb68bd97838aa6991e832d10060f223120be0dff376201ab567",
+    "fc2_quartic_verification.json": "8067dc9eeb707d8489a9e94ef0a510e4e5acdebc84fd2b86f8778a78a34b31fc",
+    "fc2_quartic_inverse_tree.pdf": "6482dbb876a33aef3202ff297875a9c1ce37e54046730831d2e4851b395a5aa3",
+    "fc2_quartic_inverse_tree.png": "8e7139303b25a581391d761685a213a3e92f0d69c2aac9c031f9e319653b7248"
+  }
+}

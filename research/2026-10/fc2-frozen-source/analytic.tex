@@ -1,0 +1,386 @@
+\section{The exact kernel and its continued logarithmic coefficient}
+\label{sec:kernel}
+
+Put \(V=\{t\in\C:A(t)\ne0\}\). The following statement supplies both
+the local singular expansion and the global continuation needed later.
+
+\begin{lemma}[Exact kernel and global logarithmic coefficient]
+\label{lem:exact-kernel}
+Near every point \(w=A(t)\ne0\), on a slit neighborhood the continued
+kernel has the form
+\begin{equation}\label{eq:local-kernel}
+ \CC(w,t)=\frac{E(t)}{w-A(t)}
+       +B_0(w,t)\log(w-A(t))+H(w,t),
+ \qquad
+ E(t)=\exp\!\left(\frac{A_1(t)}{D A(t)}\right),
+\end{equation}
+with \(B_0,H\) jointly holomorphic. The residue \(E(t)\) is unchanged
+under continuation. For fixed \(t\), continuation is possible away
+from \(w=0,A(t)\), locally uniformly on \(V\).
+
+More precisely, the distinguished diagonal germ of \(B_0\) extends
+holomorphically to the finite cover
+\begin{equation}\label{eq:root-cover}
+ \mathscr X=\{(w,t,\rho):w\ne0,\ A(t)\ne0,\ \rho^D=A(t)/w\}.
+\end{equation}
+There it is
+\begin{equation}\label{eq:global-B}
+ B_0(w,t,\rho)=\frac{\rho^{D-1}}{D A(t)}
+       \mathcal B(t,1-\rho),\qquad
+ \mathcal B(t,\eta)=\sum_{m\ge1}
+          \frac{(-1)^m F_m(t)}{(m-1)!}\eta^{m-1},
+\end{equation}
+where \(\mathcal B\) is entire in \(\eta\), holomorphic in \(t\in V\),
+and the \(F_m\) are defined below. The diagonal germ is selected by
+\(\rho=1\).
+\end{lemma}
+
+\begin{proof}
+The root filter, with \(\omega=e^{2\pi i/D}\), is
+\begin{equation}\label{eq:root-filter}
+ E_{D,2}(X^D)=\frac1{D X}\sum_{k=0}^{D-1}\omega^{-k}e^{\omega^k X}
+                 -C_{D,1}(X),
+\end{equation}
+where \(C_{D,1}=0\) for \(D\ge2\), and \(C_{1,1}(X)=X^{-1}\).
+This follows by expanding the exponentials and selecting indices
+congruent to \(1\) modulo \(D\). We apply it only to an exterior radial
+tail; the compact radial part stays in its entire Mittag--Leffler form.
+
+On \(V\), choose the exterior root and inverse
+\[
+ \Phi_t(r)=\left(\frac{P(t,r)}{A(t)}\right)^{1/D}
+       =r+p_1(t)+O(r^{-1}),\quad
+ p_1=\frac{A_1}{DA},\quad
+ r=\chi(t,Y)=Y-p_1(t)+O(Y^{-1}).
+\]
+The leading term \(r\) uniquely specifies this root without choosing a
+root of \(A\). Its coefficients, and those of its exterior inverse, are
+holomorphic on \(V\). On every compact subset of \(V\), these series
+converge on a uniform exterior disk. Define
+\begin{equation}\label{eq:exterior-F}
+ F(t,Y)=e^{Y-\chi(t,Y)}
+          \frac{\chi(t,Y)\partial_Y\chi(t,Y)}Y
+       =\sum_{m\ge0}F_m(t)Y^{-m}.
+\end{equation}
+This is a convergent exterior Laurent series. In particular
+\(F_0(t)=e^{p_1(t)}=E(t)\), and locally
+\(\lvert F_m(t)\rvert\le C R_0^m\).
+
+Set \(\rho=(A(t)/w)^{1/D}\), initially near \(1\). The root-filter
+summand singular at this diagonal is, after \(Y=\Phi_t(r)\),
+\begin{equation}\label{eq:laplace-tail}
+ \frac{\rho^{D-1}}{D A(t)}
+ \int_{\Phi_t([R,\infty))}e^{-(1-\rho)Y}F(t,Y)\dd Y.
+\end{equation}
+Replace the exterior image ray by a common ray in the positive real
+direction, adding a finite connector. In the convergence half-plane
+the far connector tends to zero exponentially; the finite connector
+is entire in \(1-\rho\). This replacement is locally uniform in \(t\).
+
+Here are explicit convergence details for the continued Laurent sum.
+Choose \(R_1>R_0\) on the common ray and set
+\[
+ J_m(\eta)=\int_{R_1}^{\infty}e^{-\eta Y}Y^{-m}\dd Y.
+\]
+One has \(J_0=e^{-\eta R_1}/\eta\) and
+\[
+ J_1=-\log\eta-\gamma-\log R_1
+                  -\sum_{j\ge1}\frac{(-\eta R_1)^j}{j\,j!},
+ \qquad
+ J_{m+1}=\frac{e^{-\eta R_1}R_1^{-m}-\eta J_m}{m}.
+\]
+Consequently the logarithmic coefficient of \(J_m\), \(m\ge1\), is
+\((-1)^m\eta^{m-1}/(m-1)!\). Its remaining part is entire. On any
+compact \(\eta\)-set, that entire part is bounded by a constant times
+\(R_1^{1-m}+L^{m-1}/(m-1)!\), with \(L\) depending on the compact set.
+The geometric bound on \(F_m\), \(R_1>R_0\), and the factorial denominator
+therefore give normal convergence of both the logarithmic-coefficient
+series and the entire-part series. The resulting Laplace transform is
+\[
+ \frac{E(t)}\eta+\mathcal B(t,\eta)\log\eta
+                         +\text{a holomorphic function near }\eta=0.
+\]
+It continues on the universal cover of \(\eta\ne0\). This is an exact
+continuation statement, not a radial asymptotic expansion.
+
+Since
+\[
+ 1-\rho=\frac{w-A(t)}{D A(t)}+O((w-A(t))^2),
+\]
+the pole in \eqref{eq:laplace-tail} has residue exactly \(E(t)\).
+Replacing \(\log(1-\rho)\) by \(\log(w-A(t))\) changes only the
+holomorphic remainder. This proves \eqref{eq:global-B} and the local
+expansion.
+
+The other root-filter summands have Laplace parameters
+\(1-\omega^k\rho\). Their only possible singularities occur when
+\(\omega^k\rho=1\); in the \(w\)-plane these are again \(w=A(t)\).
+At \(\rho=1\), all summands except \(k=0\) are locally holomorphic.
+The compact radial part and the elementary \(D=1\) correction are
+holomorphic at every nonzero diagonal point. The other exceptional
+value in the \(w\)-plane is \(0\).
+
+For completeness, a permutation of root summands does not change
+the diagonal logarithmic coefficient: the prefactor satisfies
+\(\omega^{-k}\rho^{D-1}=(\omega^k\rho)^{D-1}\).
+A change of a logarithm branch adds a multiple of a holomorphic
+function on \(\mathscr X\). Thus the distinguished coefficient
+\eqref{eq:global-B} is the required continuation of the initial
+diagonal germ, and the pole residue is unchanged.
+\end{proof}
+
+\begin{lemma}[Normality at zero top values and at infinity]
+\label{lem:normality}
+Near a zero of \(A\), the original integral \eqref{eq:kernel} is
+normally convergent for \(w\) in any fixed compact set disjoint from
+zero. On every bounded \(t\)-disk it is holomorphic in \(t\) for all
+sufficiently large \(\lvert w\rvert\).
+\end{lemma}
+\begin{proof}
+For \(D>1\), uniformly on the relevant parameter sets,
+\[
+ \left|\frac{P(t,r)}w\right|^{1/D}
+ \le \left|\frac{A(t)}w\right|^{1/D}r
+                  +C(1+r)^{1-1/D}.
+\]
+For \(D=1\) the second term is bounded. The root filter, with the
+bounded-argument region treated directly by the entire series,
+bounds \(E_{D,2}(z)\) by a polynomial factor times \(e^{|z|^{1/D}}\).
+Near a zero of \(A\), make \(|A(t)/w|^{1/D}<1/2\).
+The factor \(e^{-r}\) dominates the resulting sublinear exponential
+and all polynomial factors. The same estimate holds on smaller
+complex parameter neighborhoods, proving normal convergence.
+On a fixed bounded \(t\)-disk, take \(|w|\) large enough to obtain
+the same inequality everywhere. When comparing a continued germ near
+a zero of \(A\) with this original integral, fix the entire finite
+\(w\)-continuation path. It is compact away from zero. The
+\(t\)-neighborhood can be chosen so that the same estimate holds
+uniformly along that whole path, so uniqueness of continuation
+identifies the continued germ with the normally convergent integral.
+\end{proof}
+
+\section{Genuine leaves and the full Volterra identity}
+\label{sec:transport}
+
+Choose a regular value \(b\) distinct from \(0,A(0),A(1)\).
+Let \(T\) be a finite embedded star centered at \(b\) whose leaves
+are all distinct members of
+\[
+ \{0,A(0),A(1)\}\cup\Crit(A).
+\]
+The arms have disjoint interiors and are chosen straight near
+their leaves. The full inverse graph
+\(\Gamma=A^{-1}(T)\) is a finite tree. One way to see this is to
+compactify: after infinity is removed, the complement of the target
+tree is a punctured disk. Its inverse is a connected punctured disk
+because the local monodromy at infinity is a full \(d\)-cycle.
+Filling in the unique point over infinity gives a disk, which makes
+the finite inverse graph connected and without cycles.
+This is also the standard inverse-tree construction in \cite[Section 2.1]{PM}.
+
+Let \(\mu\) be the unique simple oriented path in \(\Gamma\) from
+the actual point \(0\) to the actual point \(1\). Lemma~\ref{lem:normality}
+shows that integrating \(\CC(w,t)\dd t\) over \(\mu\) gives the same
+germ at infinity as integrating over \([0,1]\): both paths lie in
+a bounded disk on which this one-form is holomorphic for large \(w\).
+
+Orient every target arm from its leaf \(v\) to the center \(b\).
+Number the \(d=\deg A\) sheets above \(b\). The actual path defines
+a vector
+\[
+ n_v=(n_{v,1},\ldots,n_{v,d})\in\{0,1,-1\}^d:
+\]
+its \(i\)-th entry records whether the lifted arm in sheet \(i\) is
+used with, against, or not in this orientation. Along an arm let
+\(t_i(u)\) denote the corresponding inverse branch. Then
+\begin{equation}\label{eq:actual-tree-integral}
+ \HH(w)=\sum_{v}\int_v^b
+      \sum_{i=1}^d n_{v,i}\,
+       \CC(w,t_i(u))\,t_i'(u)\dd u
+\end{equation}
+at infinity and on continuation in the complement of the target star.
+This formula retains all branches above a leaf. No individual
+artificial arm is assigned an independent vanishing identity.
+
+Fix a nonzero leaf \(v\), and let \(c_i=\lim_{u\to v}t_i(u)\).
+For \(w\) close to \(v\), define the Puiseux germ
+\begin{equation}\label{eq:leaf-volterra}
+ \mathscr L_v(w)=
+ \sum_i n_{v,i}\left\{
+   E(t_i(w))t_i'(w)
+   +\int_{c_i}^{t_i(w)}B_0(w,t,\rho)\dd t
+                         \right\}.
+\end{equation}
+Initially each integral is local near \(c_i\). Its lift to
+\(\mathscr X_w\) is selected by \(\rho=1\) at the moving upper
+endpoint. Both regular and ramified \(c_i\) are allowed because
+\(A(c_i)=v\ne0\).
+
+\begin{lemma}[Exact local singular extraction]\label{lem:local-extraction}
+If \(\HH\) is rational, then
+\(\mathscr L_v\equiv0\) for every nonzero leaf \(v\).
+\end{lemma}
+\begin{proof}
+Put \(z=w-v\), \(x=u-v\). On the leaf arm define the full pole and
+logarithmic densities
+\begin{align*}
+ a(x)&=\sum_i n_{v,i}E(t_i(v+x))t_i'(v+x),\\
+ b_0(z,x)&=\sum_i n_{v,i}B_0(v+z,t_i(v+x),\rho)t_i'(v+x),
+ \qquad \rho^D=\frac{v+x}{v+z},\quad\rho\sim1.
+\end{align*}
+Their convergent expansions are
+\[
+ a(x)=\sum_\alpha a_\alpha x^\alpha,\qquad
+ b_0(z,x)=\sum_{p,\beta}b_{p,\beta}z^p x^\beta,
+ \quad p\ge0,\quad \alpha,\beta>-1.
+\]
+The fractional powers have a common finite denominator. The lower
+bound on exponents follows from \(t_i'=O(x^{1/k-1})\) at local
+degree \(k\); the other factors are holomorphic in \(t\).
+
+All edges away from \(v\) are holomorphic in \(w\) near \(v\) on
+the chosen continuation, by Lemmas~\ref{lem:exact-kernel} and
+\ref{lem:normality}. The integrated holomorphic remainders near the
+leaf are holomorphic as well. On the short straight arm, after
+a common nonzero complex linear rescaling of \(x,z\), it remains
+to examine
+\[
+ \int_0^\epsilon \left(\frac{a(x)}{z-x}
+                     +b_0(z,x)\log(z-x)\right)\dd x.
+\]
+
+Set \(I_\alpha(z)=\int_0^\epsilon x^\alpha/(z-x)\dd x\).
+For \(\alpha>-1\) not integral, its nonholomorphic term is a nonzero
+constant times \(z^\alpha\) on a fixed slit; the standard beta-integral
+calculation gives a factor proportional to
+\(\pi/\sin(\pi\alpha)\). For integers \(m\ge0\), polynomial division
+gives a nonzero coefficient of \(z^m\log z\).
+Moreover
+\[
+ I_{\alpha+1}(z)=zI_\alpha(z)
+                       -\frac{\epsilon^{\alpha+1}}{\alpha+1},
+\]
+so the noninteger singular multiplier is unchanged by an integer
+shift of the exponent.
+
+Integration by parts gives the exact identity
+\[
+ \int_0^\epsilon x^\beta\log(z-x)\dd x
+ =\frac{\epsilon^{\beta+1}}{\beta+1}\log(z-\epsilon)
+       +\frac{I_{\beta+1}(z)}{\beta+1}.
+\]
+The displayed boundary term is holomorphic near \(z=0\).
+It follows that at each exponent \(\alpha\), the complete
+nonmeromorphic coefficient is the same nonzero Cauchy multiplier
+times
+\begin{equation}\label{eq:triangular}
+ \rho_\alpha=a_\alpha+
+       \sum_{p+\beta+1=\alpha}\frac{b_{p,\beta}}{\beta+1}.
+\end{equation}
+For integral \(\alpha\ge0\), this means the coefficient of
+\(z^\alpha\log z\). Convergence justifies coefficientwise integration
+on a smaller bidisk in \(z\) and a common Puiseux coordinate.
+More explicitly, group the Puiseux series into the finitely many
+fractional classes \(x^{r/N-1}\) times ordinary convergent series.
+The noninteger singular multipliers then belong to a finite set of
+nonzero constants. This gives a convergent Puiseux--log expansion,
+whose fractional and logarithmic coefficients are unique.
+
+A rational function has none of these fractional or logarithmic
+terms, so every \(\rho_\alpha\) vanishes. These are exactly the
+Puiseux coefficients of
+\[
+ a(z)+\int_0^z b_0(z,x)\dd x.
+\]
+Changing variables \(t=t_i(v+x)\) in each term identifies this
+expression with \eqref{eq:leaf-volterra}. Thus the whole
+Volterra-corrected germ vanishes.
+\end{proof}
+
+\begin{theorem}[Full leaf transport with histories retained]
+\label{thm:transport}
+Let \(G_A\) act on the inverse branches over \(b\), and suppose
+\(\HH\) is rational. Fix a nonzero critical value \(\lambda\) and a
+terminal path from \(b\) toward \(\lambda\), with a final straight
+segment and avoiding all critical values and zero before its endpoint.
+For every negative Puiseux
+exponent \(\alpha<0\), define the linear functional
+\begin{equation}\label{eq:negative-functional}
+ \Phi_{\lambda,\alpha}(e_i)=
+ [(w-\lambda)^\alpha]\,
+ \frac{\exp(A_1(t_i(w))/(Dw))}{A'(t_i(w))}
+\end{equation}
+using continuation along that path.
+Then \(\Phi_{\lambda,\alpha}\) annihilates
+\(\Q[G_A]n_v\) for every nonzero leaf \(v\).
+\end{theorem}
+
+\begin{proof}
+Let \(U=\C\setminus(\{0\}\cup\Crit(A))\).
+First continue the germ \(\mathscr L_v\) from a point near \(v\)
+along its arm to the common base point \(b\). Each inverse branch
+continues along every path in \(U\), and stays in \(V\).
+
+For an individual integral in \eqref{eq:leaf-volterra}, continue the
+integration path from its fixed lower point \(c_i\) by concatenating
+the path of the moving endpoint \(t_i(w)\). At each current \(w\),
+lift this accumulated \(t\)-path to \(\mathscr X_w\), requiring
+\(\rho=1\) at the moving upper endpoint. This requirement is
+consistent under all continuation because
+\(A(t_i(w))/w=1\) there. The fixed lower endpoint may acquire a
+different root parameter after a loop around zero; that is part of
+the retained history.
+
+This construction is analytic locally in \(w\). Indeed, split off
+a fixed previously traversed path and append a short moving terminal
+path. On the compact fixed path, the chosen root varies
+holomorphically in \(w\), since \(A(t)\ne0\) and \(w\ne0\).
+On the terminal path the integrand is jointly holomorphic and has a
+local primitive in \(t\). The two pieces give the analytic
+continuation of the original germ. Repeating this construction
+continues it along every compact portion of a path in \(U\).
+
+Now approach a nonzero critical value \(\lambda\), and suppose the
+current inverse branch tends to \(c\) with \(A(c)=\lambda\).
+Represent its history by a fixed compact path in \(V\), ending at
+a nearby regular point \(t_*\), followed by a short terminal path
+from \(t_*\) to \(t_i(w)\).
+The fixed-history integral is holomorphic in \(w\) near \(\lambda\).
+In particular, an equality \(A(t)=w\) along that fixed history
+causes no singularity in \(B_0\): formula \eqref{eq:global-B} is
+holomorphic on the entire finite cover.
+
+Near \((w,t)=(\lambda,c)\), the distinguished root
+\(\rho=(A(t)/w)^{1/D}\sim1\) is jointly holomorphic.
+There is a jointly holomorphic primitive \(J(w,t)\), with
+\(J(w,c)=0\), for \(B_0(w,t,\rho)\dd t\). The terminal integral is
+\[
+ J(w,t_i(w))-J(w,t_*).
+\]
+If the local degree is \(k\), then
+\(t_i(w)=c+O((w-\lambda)^{1/k})\).
+The displayed primitive has only nonnegative Puiseux exponents.
+Thus every negative coefficient of the continued individual
+Volterra-corrected germ comes solely from its first term
+\(E(t_i(w))t_i'(w)\).
+
+The identity \(\mathscr L_v=0\) from
+Lemma~\ref{lem:local-extraction} remains zero under any simultaneous
+continuation. First take a loop at \(b\) representing \(g\in G_A\),
+then the fixed terminal path toward \(\lambda\).
+The histories may depend on the entire loop, but have no negative
+coefficients there. The negative coefficient of the continued
+identity is therefore \(\Phi_{\lambda,\alpha}(g n_v)=0\).
+Linearity proves the assertion. Deleting the extra regular puncture
+\(0\), if it is not critical, does not diminish the monodromy group:
+loops avoiding it still realize every element of \(G_A\).
+\end{proof}
+
+\begin{remark}[What is, and is not, transported]
+The transported zero is the full germ \(\mathscr L_v\), including
+its Volterra integral. No equality of full pole densities is
+deduced. Histories are neither deleted nor identified just because
+two continued endpoints occupy the same sheet. Their holomorphy
+at a nonzero terminal critical value is the specific fact that
+permits extraction of a negative coefficient.
+\end{remark}

@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,microtype}
+\usepackage{graphicx,booktabs,array,enumitem,needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Factorial Moments in Two Variables: A Proof Candidate via Exact Leaf Transport and Trace Orthogonality},pdfauthor={Christopher D. Long}}
+\setlist{itemsep=3pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Qb}{\overline{\mathbb Q}}
+\newcommand{\Lfac}{\mathcal L}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\HH}{\widehat G}
+\newcommand{\dd}{\,d}
+\newcommand{\Crit}{\operatorname{CritVal}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\UC}{U_d^{\C}}
+\title{Factorial Moments in Two Variables:\\
+A Proof Candidate via Exact Leaf Transport\\
+and Trace Orthogonality}
+\author{Christopher D. Long}
+\date{7 October 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\Lfac(x^a y^b)=a!b!$. We develop a candidate proof that a nonzero
+polynomial in two complex variables cannot satisfy
+$\Lfac(f^n)=0$ for every $n\ge1$. The new argument closes the nonconstant
+projective leading case by retaining the exact logarithmic remainder of
+the radial Mittag--Leffler kernel. Every genuine nonzero leaf gives an
+identically zero Volterra-corrected branch germ. Its continuation retains
+all histories, but their negative Puiseux coefficients vanish at nonzero
+critical values. The polynomial moment module of Pakovich--Muzychuk then
+forces the weighted leading coefficient to annihilate the top rational
+monodromy component. The unweighted inverse-derivative vector lies in
+that very component, by zero trace on every proper composition block.
+Pairing with its conjugate gives a positive algebraic combination of
+exponentials of algebraic numbers, contradicting Lindemann--Weierstrass.
+Only a pure-power leading polynomial remains, and endpoint logarithms
+exclude it. The constant projective case uses the single-integral
+nonvanishing corollary of EIT I. We also record what the audited jet and
+multiplicity results in the new \texttt{openai/math} repository actually
+provide, including the limitations of the earlier pole-only route.
+\end{abstract}
+
+\paragraph{Status and dependencies.}
+This is a complete \emph{proof candidate}, with no remaining internal
+case reduction in the nonflat argument. It has undergone independent
+internal mathematical audits, but has not been independently refereed
+or formalized in Lean. The most important new analytic assertion is
+Theorem~\ref{thm:transport}; its full proof is included. The nonflat
+argument uses the published polynomial monodromy-module theorem of
+Pakovich--Muzychuk and the classical Lindemann--Weierstrass theorem.
+The full FC(2) conclusion additionally invokes the existing EIT I
+single-integral theorem, stated precisely in Section~\ref{sec:flat}.
+That input is not silently replaced by a theorem from the new repository.
+No claim of historical priority is made.
+
+\paragraph{Source snapshots.}
+The repository audit uses \texttt{openai/math} at commit
+\begin{center}\small\texttt{adc7f1241b42e322a6451854ab7e4b4c146bf78a}.\end{center}
+EIT I is read at \texttt{long-mathematics/exponential-integral-theorem},
+commit
+\begin{center}\small\texttt{22d98c4f27e606b5b25fa673c33f9c56c53cc86b}.\end{center}
+No changes to either repository are part of this deliverable.
+
+\clearpage
+\tableofcontents
+
+\section{Statement, normalization, and algebraic specialization}
+For a polynomial $f\in\C[x,y]$ of total degree $D\ge1$, write
+\begin{equation}\label{eq:radial-polynomial}
+ P(t,r)=f(rt,r(1-t))=\sum_{j=0}^{D}A_j(t)r^{D-j},
+ \qquad \deg A_j\le D-j,\qquad A=A_0.
+\end{equation}
+The projective leading polynomial is $A(t)=f_D(t,1-t)$. We call $A$
+\emph{nonflat} if it is nonconstant. This condition places no restriction
+on any lower homogeneous layer of $f$.
+
+\begin{theorem}[Nonflat factorial nonvanishing]\label{thm:nonflat}
+Let $0\ne f\in\C[x,y]$ have nonconstant projective leading polynomial.
+Then $\Lfac(f^n)\ne0$ for some positive integer $n$.
+\end{theorem}
+
+\begin{corollary}[FC(2), with the stated EIT I input]\label{cor:fc2}
+Assume the single-integral theorem of EIT I stated in
+Section~\ref{sec:flat}. For every $0\ne f\in\C[x,y]$, some positive
+factorial moment $\Lfac(f^n)$ is nonzero. Equivalently,
+\[
+ \bigl(\forall n\ge1,\ \Lfac(f^n)=0\bigr)\quad\Longrightarrow\quad f=0.
+\]
+In fact, a nonzero $f$ has infinitely many nonzero factorial moments.
+\end{corollary}
+
+The last assertion follows from the first: if all moments with index at
+least $N$ vanished, the nonzero polynomial $f^N$ would have every positive
+moment zero.
+
+\begin{lemma}[Algebraic specialization]\label{lem:specialization}
+If an FC(2) counterexample exists over $\C$ with specified total degree
+$D$ and nonconstant projective leading polynomial, one exists over
+$\Qb$ with the same two degrees. The analogous statement holds with the
+normalized flat top $A=1$ imposed.
+\end{lemma}
+\begin{proof}
+Use finitely many variables for the coefficients of $f$. Every equation
+$\Lfac(f^n)=0$ is a polynomial equation over $\Q$. Fix the vanishing
+conditions defining the two degrees, and choose a nonzero coefficient
+of the projective leading polynomial of its exact degree. Adjoin a
+variable inverse to that coefficient. For the flat case instead impose
+$A=1$, after scaling $f$ by its nonzero constant top coefficient.
+
+A given complex counterexample supplies a point, so the ideal of all
+these equations is proper. The coefficient ring has finitely many
+variables and is Noetherian; its ideal generated by the infinitely many
+moment equations is finitely generated. The Nullstellensatz over
+$\Qb$ gives an algebraic point of this proper ideal. The inverse variable
+preserves the required nonzero coefficient. All moment equations still
+hold because all belong to the ideal. No preservation of a monodromy
+group or decomposition lattice is necessary: the contradiction below
+is uniform in both.
+\end{proof}
+
+Define
+\begin{align}
+ M_n&=\frac{\Lfac(f^n)}{\Gamma(Dn+2)},&
+ \HH(w)&=\frac1w\sum_{n\ge0}M_nw^{-n},\label{eq:normalized}\\
+ E_{D,2}(z)&=\sum_{n\ge0}\frac{z^n}{\Gamma(Dn+2)},&
+ \CC(w,t)&=\frac1w\int_0^\infty e^{-r}r
+           E_{D,2}\!\left(\frac{P(t,r)}w\right)\dd r.\label{eq:kernel}
+\end{align}
+The substitution $x=rt$, $y=r(1-t)$ has Jacobian $r$ on the positive
+quadrant. Since
+\[
+ \Lfac(f^n)=\int_0^\infty\!\int_0^\infty
+                e^{-x-y}f(x,y)^n\dd x\dd y,
+\]
+normal convergence for large $|w|$ yields the exact identity
+\begin{equation}\label{eq:full-transform}
+ \HH(w)=\int_0^1\CC(w,t)\dd t.
+\end{equation}
+The zero-moment hypothesis is exactly $\HH(w)=1/w$ as a germ at infinity.
+
+\input{analytic.tex}
+\input{monodromy.tex}
+\input{closure.tex}
+\input{repository_audit.tex}
+\input{checks.tex}
+
+\begin{thebibliography}{9}
+\bibitem{PM}
+F. Pakovich and M. Muzychuk,
+\emph{Solution of the polynomial moment problem},
+Proc. London Math. Soc. (3) \textbf{99} (2009), 633--657.
+Sections 2.1--2.2, Lemma 3.1, Theorem 3.1, and Proposition 4.1.
+\href{https://arxiv.org/html/0710.4085v2}{arXiv:0710.4085v2}.
+
+\bibitem{EIT}
+C. D. Long and A.-A. Le Blanc,
+\emph{Algebraic Exponential Integrals: Transcendence and Linear Relations}, EIT I,
+Corollary \texttt{cor:single}, repository source
+\href{https://github.com/long-mathematics/exponential-integral-theorem/blob/22d98c4f27e606b5b25fa673c33f9c56c53cc86b/papers/01-exponential-integral-theorem/exponential-integral-theorem.tex}{pinned to \texttt{22d98c4}}.
+
+\bibitem{FC}
+A. van den Essen, D. Wright, and W. Zhao,
+\emph{On the Image Conjecture}, J. Algebra \textbf{340} (2011), 211--224.
+\href{https://arxiv.org/abs/1008.3962}{arXiv:1008.3962}.
+
+\bibitem{repair}
+C. D. Long,
+\emph{A Partial Repair of the Nonflat Factorial Argument: Leading Poles,
+Genuine Leaf Variations, and Common-Kernel Descent},
+working note, 6 October 2026. Its exact radial identities are re-proved
+here; its remaining global gap is addressed by the full Volterra transport.
+
+\bibitem{moura}
+\texttt{openai/math}, Family 116,
+\emph{One Rational Matrix Hitting Point for Noncommutative Formulas},
+\texttt{build/multiplicity.tex}, Theorem \texttt{thm:multiplicity}
+(Moura's estimate), and
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Algebra/FormulaHitting/Multiplicity.lean}{\texttt{Multiplicity.lean}},
+theorem \texttt{OAI.NCHitting.system\_multiplicity}, lines 57--69.
+
+\bibitem{etale}
+\texttt{openai/math},
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/AlgebraicGeometry/Seshadri/Jets/EtaleAnalytic.lean}{\texttt{EtaleAnalytic.lean}}
+and
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/AlgebraicGeometry/Seshadri/Jets/FormalEtale.lean}{\texttt{FormalEtale.lean}},
+same pinned commit.
+
+\bibitem{billiards}
+\texttt{openai/math}, Family 147,
+\emph{Rigidity of Smooth Billiards with a Continuous Caustic Collar},
+\texttt{build/sections/04-continuation.tex}, theorem
+\texttt{thm:no-patch}, same pinned commit.
+\end{thebibliography}
+\end{document}

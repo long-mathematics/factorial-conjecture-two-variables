@@ -1,0 +1,125 @@
+\section{Worked collision case and verification record}
+\label{sec:checks}
+
+\subsection{A degree-six collision with both endpoint values zero}
+
+Let \(T_6(z)=32z^6-48z^4+18z^2-1\), and set
+\[
+ A(t)=T_6(2t-1)-1.
+\]
+Then \(A(0)=A(1)=0\). This leading polynomial has both the
+decompositions \(T_2\circ T_3\) and \(T_3\circ T_2\), after the
+displayed affine changes. Its nonzero critical value is \(\lambda=-2\),
+with three Morse points
+\[
+ c_-=\frac{2-\sqrt3}{4},\qquad c_0=\frac12,\qquad
+ c_+=\frac{2+\sqrt3}{4}.
+\]
+The quadratic coefficients \(a_c=A''(c)/2\) are
+\[
+ a_{c_-}=288,\qquad a_{c_0}=72,\qquad a_{c_+}=288.
+\]
+Hence the positive weights in \eqref{eq:point-positive-LW} are
+\(1/576,1/144,1/576\). For arbitrary algebraic lower layers,
+the hypothetical zero-moment identity would force
+\begin{equation}\label{eq:degree-six}
+ e^{-A_1(c_-)/(2D)}
+       +4e^{-A_1(1/2)/(2D)}
+       +e^{-A_1(c_+)/(2D)}=0.
+\end{equation}
+Lindemann--Weierstrass excludes this even if some or all of the
+three exponents coincide: after grouping, each coefficient is
+positive. This example simultaneously exhibits a critical-value
+collision, multiple polynomial decompositions, and zero values at
+both actual endpoints. Every lower homogeneous layer is allowed.
+The higher layers enter the exact Volterra transport, although only
+\(A_1\) survives in the leading arithmetic contradiction.
+
+\subsection{Independent quartic calculation}
+
+Before the uniform trace argument, a separate quartic classification
+was checked. One exceptional normalized cover was
+\[
+ B(z)=(z^2-\tfrac14)^2+iz(z^2-\tfrac14),
+\]
+with actual endpoints \(-1/2,1/2\).
+Its three critical points are
+\[
+ c_0=-\frac i2,\qquad
+ c_\pm=\frac{\pm\sqrt7-i}{8},
+\]
+and the corresponding values are
+\[
+ B(c_0)=0,\qquad
+ B(c_+)=\frac{13-7i\sqrt7}{512},\qquad
+ B(c_-)=\frac{13+7i\sqrt7}{512}.
+\]
+The inverse star centered at \(1/16\) has an actual endpoint path
+through both \(c_-\) and \(c_+\); see Figure~\ref{fig:quartic}.
+
+The attachment is determined algebraically. On the imaginary axis,
+\[
+ B(iy)=(y^2+\tfrac14)(y+\tfrac12)^2,\qquad
+ \frac{d}{dy}B(iy)=(y+\tfrac12)(4y^2+y+\tfrac12).
+\]
+The quadratic factor is positive for real \(y\), since its
+discriminant is \(-7\).
+Thus along the positive real target arm the two imaginary roots
+coalesce at \(-i/2\), and the left and right roots end at
+\(-1/2,1/2\). No root crosses the imaginary axis on either nonreal
+target arm because \(B(iy)\) is real. The direction of the root
+issuing from zero determines the two nonreal attachments:
+the lower arm joins that sheet to the right sheet at \(c_+\);
+the upper arm joins it to the left sheet at \(c_-\).
+This proves the actual-path topology shown.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\textwidth]{fc2_quartic_inverse_tree.pdf}
+ \caption{A numerical illustration of the independently proved quartic
+ inverse-tree topology. The actual endpoint path is teal; other branches
+ are gray. The figure is not an input to the uniform proof.}
+ \label{fig:quartic}
+\end{figure}
+
+\subsection{What was checked}
+
+The source bundle includes the exact quartic verification script
+and its machine-readable results, together with a separate
+degree-six script that passes seventeen exact checks over
+\(\Q(\sqrt3)\), including all coefficients in
+\eqref{eq:degree-six}. The quartic script performs eighteen symbolic
+checks using rational arithmetic in \(\Q(i,\sqrt7)\), including
+the critical values, derivative factorization, endpoint relations,
+and the parameter-dependent identity
+\[
+ 8a^2A'(e_*)=b^3
+\]
+for the quartic equal-endpoint normalization
+\[
+ A(t)=V+a[t(t-1)]^2+b\,t(t-1)(t-\tfrac12),
+ \qquad e_*=\tfrac12-\frac{b}{4a}.
+\]
+The numerical plot uses 721 samples per target arm and considers
+all 24 root matchings at each step. Its largest polynomial residual
+is approximately \(1.37\times10^{-15}\).
+These computations check the stated finite identities and the
+illustration; they are not a computational proof of FC(2).
+
+The uniform argument was independently audited along three
+interfaces: exact local singular extraction and continuation with
+histories; the correspondence between actual leaf vectors and the
+published path module; and the trace, conjugation, and
+Lindemann--Weierstrass contradiction. In particular, the audits
+checked the largest-ramification choice, equal-exponent grouping,
+the redundancy of the zero leaf, and the distinction between a
+bilinear pairing and a Hermitian one.
+
+The mathematical review priority is the full transport theorem
+and its connection to the published module. Those are the places
+where a hidden continuation or identification error would affect
+the conclusion. The exact counterexamples in
+Section~\ref{sec:repository} were retained as tests of the argument's
+scope. The final PDF was compiled and visually checked. No Lean
+formalization of the new proof, independent referee report, or
+historical-priority verification is claimed.
