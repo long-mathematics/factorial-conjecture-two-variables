@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "original_suite_assertions": 1896,
+  "revision_suite_assertions": 335,
+  "total_assertions": 2231,
+  "meaning": "Finite exact regression assertions, not independent proofs, exhaustive verification, or proof-assistant certification."
+}

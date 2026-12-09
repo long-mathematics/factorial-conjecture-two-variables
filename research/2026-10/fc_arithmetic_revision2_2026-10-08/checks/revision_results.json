@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "seed": 20261009,
+  "checks": {
+    "active_numerator_degree_bound": 12,
+    "binary_application_socle": 3,
+    "codimension_one_transfer_all_dimensions": 18,
+    "exact_divided_integrality": 23,
+    "extension_field_leading_coefficient": 1,
+    "extension_field_nontrivial_frobenius": 1,
+    "extension_field_numerator_factorization": 1,
+    "numerator_constant_one": 12,
+    "numerator_vs_exact_moments": 14,
+    "socle_terminality": 20,
+    "terminal_socle_at_index_ge_p": 12,
+    "terminal_socle_present": 20,
+    "transfer_vs_exact_integer_moment": 9,
+    "transverse_exact_degree": 11,
+    "transverse_full_numerator_factorization": 15,
+    "transverse_leading_coefficient": 11,
+    "wilson_homogeneous_complement": 152
+  },
+  "total_assertions": 335,
+  "scope": "Exact revision regression checks; not exhaustive or formal verification."
+}

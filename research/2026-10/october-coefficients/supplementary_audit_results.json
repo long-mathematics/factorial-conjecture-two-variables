@@ -1,0 +1,14 @@
+{
+  "source_commit": "49f36a4c0e3d691c5d4a2c432308987ef07d62fc",
+  "scope": "Fresh focused exact checks; not the repository's entire test suite",
+  "checks": {
+    "connection_B2": true,
+    "observation_determinant_B3": true,
+    "collision_values_C": true,
+    "collision_coefficients_C": true,
+    "collision_weights_C": true,
+    "radial_coefficient_grid": 70215,
+    "quadratic_sheet_coefficient_A2_through_c5": true,
+    "moving_lower_root_A3_D2to8": true
+  }
+}

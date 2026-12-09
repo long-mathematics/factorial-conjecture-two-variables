@@ -1,0 +1,745 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=0.9in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,mathrsfs,microtype}
+\usepackage{booktabs,array,longtable,enumitem,needspace,fancyhdr,lastpage}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={FC(2): Adversarial Audit of the 7 October 2026 Proof Candidate},pdfauthor={ChatGPT, internal mathematical review}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small FC(2): adversarial audit}
+\fancyhead[R]{\small 7 October 2026}
+\fancyfoot[C]{\small\thepage\ / \pageref{LastPage}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=*}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Qb}{\overline{\mathbb Q}}
+\newcommand{\dd}{\,d}
+\newcommand{\HH}{\widehat G}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\UC}{U_d^{\C}}
+\newcommand{\loc}[2]{\texttt{#1}, lines #2}
+\newcommand{\CV}{\operatorname{CritVal}}
+\begin{document}
+
+{\LARGE\bfseries FC(2): adversarial audit\par}
+{\large The proof candidate dated 7 October 2026\par}
+\vspace{3pt}
+Internal mathematical review, completed 7 October 2026 (UTC).
+
+\section*{Verdict}
+
+\textbf{No fatal gap or concrete counterexample was found in this review.}
+The nonflat argument survived fresh checks of the exact kernel, complete
+local singular extraction, continuation with all histories retained, the
+actual path module, simultaneous block traces, and the arithmetic
+contradiction. The specialization and endpoint closure also survived.
+The flat reduction has the exact scope required for the stated EIT I input.
+Inspection of that input's proof found no circularity or substantive
+missing step relative to its standard external theorems.
+
+This is the result of a mathematical audit, not a formal certificate.
+The defensible status remains a \emph{complete nonflat proof candidate},
+with the full FC(2) corollary stated \emph{using the pinned EIT I
+single-integral theorem}. EIT I is a research manuscript; this audit
+does not turn it into an independently established published theorem.
+The candidate has been preserved unchanged.
+
+Two clarifications are recommended in the FC(2) manuscript: distinguish
+the canonical diagonal logarithmic coefficient from its continued
+distinguished germ, and call the dependency ledger a ledger of
+\emph{direct} inputs. One minor citation-to-formula mismatch in EIT I
+has an immediate edgewise change-of-variable justification. None of
+these is a newly discovered mathematical obstruction.
+
+\section{Frozen record and audit scope}
+
+The reviewed PDF has 17 pages. Its SHA-256 is
+\begin{center}\scriptsize\ttfamily
+c5f71f16811c26d05e0e6725a419135310d2f84ded5deca0906fea822fcada67.
+\end{center}
+The delivered source archive has SHA-256
+\begin{center}\scriptsize\ttfamily
+721929b67ee9c71d555a63b8b8f972484f77d1f7cf7225896e140e67cfec70a9.
+\end{center}
+All thirteen hashed manifest entries were compared with both the working
+source files and the delivered archive. Every comparison agreed. The
+reviewed EIT I source has SHA-256
+\begin{center}\scriptsize\ttfamily
+b167f0a441c32e96b4c7dbe115f4eea984e0be48b51666f98a293b7a8f4eaca2.
+\end{center}
+It is the source attributed to commit
+\texttt{22d98c4f27e606b5b25fa673c33f9c56c53cc86b} in the candidate.
+
+The review was split into fresh analytic, module/arithmetic, and dependency
+tracks, followed by cross-checks of their interfaces. Earlier favorable
+audit conclusions were not treated as evidence. The primary formulations
+of Pakovich--Muzychuk, Beukers, de Cataldo--Migliorini, and Sabbah were
+consulted; Fres\'an--Jossen was checked as an additional corroboration of
+the polynomial-period Fourier identification.
+
+\clearpage
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}@{}}
+\toprule
+Checkpoint & Candidate location & Result and main issue tested\\
+\midrule
+\endhead
+Algebraic specialization & Lemma 1.3 & No gap found; exact degrees survive and no monodromy-preserving specialization is required.\\
+Exact kernel & Lemma 2.1 & Normalization, residue, convergent Laurent expansion, and global finite-cover coefficient check.\\
+Local extraction & Lemma 3.1 & Complete corrected germ follows; the Cauchy/log sign is positive. A finite-class proof is supplied below.\\
+Full transport & Theorem 3.2 & Fixed histories are holomorphic at nonzero terminal values; lower-root changes are retained.\\
+Actual module & Lemma 4.1 and Theorem 4.2 & Zero-leaf redundancy and the published signed-vector module match.\\
+All-block trace & Lemma 4.4 & Valid simultaneously for every proper decomposition, including incomparable ones.\\
+Arithmetic obstruction & Proposition 4.5 & Maximal ramification isolates the coefficient; conjugation and grouped positivity are valid.\\
+Endpoint closure & Lemmas 5.1--5.2 & Includes equal endpoint values, degree one, and projective degree below total degree.\\
+Flat reduction & Theorem 5.3 and Lemma 5.4 & Uniform limit is correct; EIT I applies with amplitude one and algebraic data.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{The exact kernel: normalization and continuation}
+
+Write
+\[
+ P(t,r)=f(rt,r(1-t))=\sum_{j=0}^D A_j(t)r^{D-j},\qquad A=A_0,
+\]
+and
+\[
+ \CC(w,t)=\frac1w\int_0^\infty e^{-r}r
+ E_{D,2}(P(t,r)/w)\dd r,\qquad
+ E_{D,2}(z)=\sum_{n\ge0}\frac{z^n}{\Gamma(Dn+2)}.
+\]
+The radial Jacobian and factorial normalization give the claimed germ
+\(\HH(w)=\int_0^1\CC(w,t)\dd t\). Vanishing of every positive
+factorial moment is exactly \(\HH=1/w\).
+
+The root filter
+\[
+ E_{D,2}(X^D)=\frac1{DX}\sum_{k=0}^{D-1}\omega^{-k}e^{\omega^kX}
+ -C_{D,1}(X)
+\]
+selects powers congruent to \(1\) modulo \(D\).
+For \(D=1\), the unwanted term is precisely \(X^{-1}\); for \(D\ge2\)
+there is no subtraction. Applying the formula only on an exterior
+radial tail avoids artificial singularities at roots of \(P\).
+
+On \(A\ne0\), the exterior root with leading term \(r\), and its inverse,
+are uniquely specified:
+\[
+ \Phi_t(r)=(P/A)^{1/D}=r+p_1+O(r^{-1}),\quad
+ \chi(t,Y)=Y-p_1+O(Y^{-1}),\quad p_1=\frac{A_1}{DA}.
+\]
+These are convergent series, locally uniform in \(t\), rather than formal
+asymptotic series. Consequently
+\[
+ F(t,Y)=e^{Y-\chi(t,Y)}\frac{\chi(t,Y)\chi_Y(t,Y)}Y
+       =\sum_{m\ge0}F_m(t)Y^{-m},\qquad F_0=e^{p_1}.
+\]
+The distinguished summand has prefactor
+\[
+ \frac{1}{Dw\rho}=\frac{\rho^{D-1}}{DA},\qquad \rho^D=A/w.
+\]
+For the \(k\)-th summand this acquires \(\omega^{-k}\), as in the
+candidate. There is no missing factor of \(A\), \(D\), or \(w\).
+
+For \(J_m(\eta)=\int_R^\infty e^{-\eta Y}Y^{-m}\dd Y\),
+\[
+ J_{m+1}=\frac{e^{-\eta R}R^{-m}-\eta J_m}{m}.
+\]
+Starting with the logarithmic coefficient \(-1\) of \(J_1\) gives
+\((-1)^m\eta^{m-1}/(m-1)!\). The recurrence also bounds the entire
+remainders on compact \(\eta\)-sets. Together with
+\(|F_m|\le C R_0^m\) and \(R>R_0\), this gives normal convergence of
+the continued Laurent sum. Hence
+\[
+ B_0(w,t,\rho)=\frac{\rho^{D-1}}{DA(t)}
+ \sum_{m\ge1}\frac{(-1)^mF_m(t)}{(m-1)!}(1-\rho)^{m-1}
+\]
+is holomorphic on
+\[
+ \mathscr X=\{(w,t,\rho):wA(t)\ne0,\ \rho^D=A(t)/w\}.
+\]
+Since \(w-A=DA(1-\rho)+O((1-\rho)^2)\), the pole residue is exactly
+\[
+ E(t)=\exp\!\left(\frac{A_1(t)}{DA(t)}\right).
+\]
+All other root-summand singular parameters again project to \(w=A(t)\);
+the only other finite exceptional value is \(w=0\).
+
+\paragraph{The zero-top-value objection.}
+A continued germ near \(A(t)=0\) cannot simply be declared equal to the
+original convergent integral. The manuscript supplies the needed extra
+argument: fix the entire finite continuation path in \(w\), whose distance
+from zero is positive, and then shrink the \(t\)-neighborhood so the
+radial bound holds along that whole path. Uniqueness of continuation
+then proves equality. This addresses the possible contribution of
+zero-top-value points to extraction near a different, nonzero leaf.
+
+\section{Two exact stress tests of the logarithmic coefficient}
+
+\subsection{A quadratic family with a real branch change}
+
+Take \(P=Ar^2+c\) with \(c\ne0\), so \(D=2\). An independent calculation from the
+factorial coefficients, using \(n=m+k\), gives
+\[
+ \binom{m+k}{k}\frac{\Gamma(2m+2)}{\Gamma(2m+2k+2)}
+ =\frac{4^{-k}\Gamma(m+3/2)}{k!\,\Gamma(m+k+3/2)}.
+\]
+Applying the beta integral to the ratio and summing over \(m\) yields,
+initially for large \(w\),
+\[
+ \CC(w,t)=\frac1{w-A}+
+ \int_0^1\frac{u^{1/2}}{w-Au}
+ \sum_{k\ge1}\frac{(c/(4w))^k(1-u)^{k-1}}{k!(k-1)!}\dd u.
+\]
+Its endpoint logarithm gives the all-orders formula
+\begin{equation}\label{eq:quadratic}
+ B_0(w,t,\rho)=
+ -\frac{c\rho}{4A^2}
+ \sum_{j\ge0}\frac{[c(\rho^2-1)/(4A)]^j}{j!(j+1)!},
+ \qquad \rho^2=A/w.
+\end{equation}
+This agrees with the Laurent--Laplace formula and its sign. In particular,
+\(B_0(A,t,1)=-c/(4A^2)\). The identity was obtained for the whole series,
+so its use here does not depend on truncating a numerical experiment.
+
+Formula \eqref{eq:quadratic} is odd in \(\rho\). A fixed-\(t\) loop around
+zero changes the \emph{continued distinguished coefficient}'s sign.
+The \emph{canonical local coefficient of the full kernel} at its
+diagonal is unchanged: the root-filter summand that is singular there
+has been permuted. These are different statements. The candidate's
+finite-cover construction is consistent with both, but
+\loc{analytic.tex}{123--129} should make the distinction explicit.
+
+For the general shifted square
+\[
+ P=A[(r+p)^2+q],\quad
+ S_0(z)=\sum_{j\ge0}\frac{z^j}{(j!)^2},\quad
+ S_1(z)=\sum_{j\ge0}\frac{z^j}{j!(j+1)!},
+\]
+the same calculation, or differentiation in \(q\), gives
+\[
+ B_0=\frac{\rho e^p}{2A}
+ \left[pS_0(z)-\frac q2 S_1(z)\right],\qquad
+ z=\frac{q(\rho^2-1)}4.
+\]
+It also checks the contribution of a nonzero next homogeneous layer.
+
+\subsection{A perfect power that forces retention of the correction}
+
+Let
+\[
+ P=(L(t)r+c)^D,\qquad L(t)=at+b,\quad a c\ne0,\quad D\ge2,
+\]
+and let \(p\) be a lower endpoint with \(L(p)\ne0\).
+This is an admissible radial polynomial, coming from
+\([ax+b(x+y)+c]^D\). On a continued endpoint put
+\(s=L(t_i(w))\), so \(s^D=w\). Then
+\[
+ \Phi=r+c/L,\quad \chi=Y-c/L,\quad
+ F=e^{c/L}(1-c/(LY)),\quad \rho=L/s,
+\]
+and the exact differential is
+\[
+ B_0\dd t=-\frac{\dd_t(e^{c/L(t)})}{Da\,s^{D-1}}.
+\]
+Therefore
+\begin{equation}\label{eq:perfect-power}
+ E(t_i(w))t_i'(w)+\int_p^{t_i(w)}B_0\dd t
+ =\frac{e^{c/L(p)}}{Da\,s^{D-1}}.
+\end{equation}
+The correction cancels the upper-endpoint exponential exactly.
+Around \(w=0\), \(s\) changes to \(\omega s\), the lower root changes
+by \(\omega^{-1}\), and the corrected germ changes by \(\omega\).
+Deleting the correction or resetting the lower root would give the
+wrong answer. The candidate does neither.
+
+This family only has zero critical values. It is an exact test of
+history and root changes, while the approach to a nonzero critical
+value is handled by the general local argument below.
+
+\section{Complete singular extraction without an infinite interchange}
+
+The local expression in Lemma 3.1 is
+\[
+ \int_0^\epsilon\left[\frac{a(x)}{z-x}
+                    +b_0(z,x)\log(z-x)\right]\dd x,
+\]
+where the densities have convergent Puiseux expansions with exponents
+greater than \(-1\). The concern is whether rationality kills the
+\emph{whole} corrected germ, rather than only its first coefficient.
+
+Here is a finite decomposition proof. Define
+\[
+ q(z,x)=\int_0^x b_0(z,s)\dd s.
+\]
+The lower endpoint vanishes because each exponent of \(b_0\) exceeds
+\(-1\). Integration by parts gives a holomorphic boundary term plus
+\[
+ \int_0^\epsilon\frac{a(x)+q(z,x)}{z-x}\dd x.
+\]
+The sign in this expression is positive. Choose one representative
+\(-1<\delta\le0\) for each of the finitely many fractional classes
+that occur. Write
+\[
+ a(x)+q(z,x)=\sum_\delta x^\delta h_\delta(z,x),
+\]
+where each \(h_\delta\) is jointly holomorphic in the ordinary
+variables \(z,x\). Now divide off \(x-z\):
+\[
+ h_\delta(z,x)=h_\delta(z,z)+(x-z)k_\delta(z,x).
+\]
+The \(k_\delta\) term integrates to a holomorphic function of \(z\).
+The only nonholomorphic contribution is thus
+\[
+ h_\delta(z,z)I_\delta(z),\qquad
+ I_\delta(z)=\int_0^\epsilon\frac{x^\delta}{z-x}\dd x.
+\]
+For \(\delta<0\) its singular term is a nonzero constant times
+\(z^\delta\); for \(\delta=0\), it is \(\log z\).
+The fractional classes are distinct. A rational function contains
+none of these terms, so every \(h_\delta(z,z)\) vanishes. Consequently
+\[
+ a(z)+\int_0^z b_0(z,x)\dd x=0.
+\]
+This is exactly the full leaf identity used by the candidate.
+
+The manuscript's coefficientwise proof reaches the same conclusion:
+\[
+ a_\alpha+
+ \sum_{p+\beta+1=\alpha}\frac{b_{p,\beta}}{\beta+1}=0.
+\]
+The recurrence \(I_{\alpha+1}=zI_\alpha-\epsilon^{\alpha+1}/(\alpha+1)\)
+ensures a common singular multiplier for integer shifts in a fractional
+class. No extra phase or factor \((-1)^p\) appears. The finite proof
+above is an expository strengthening, not evidence of a failure in
+the convergent-series proof.
+
+\section{Full histories and the monodromy interface}
+
+\subsection{Local product structure of the coefficient cover}
+
+On a small \(w\)-disk avoiding zero, choose a holomorphic \(D\)-th root
+\(s(w)\), so \(s(w)^D=w\). Set
+\[
+ \Sigma=\{(t,\sigma):A(t)\ne0,\ \sigma^D=A(t)\},
+ \qquad \rho=\sigma/s(w).
+\]
+The coefficient cover over this disk is a product with the fixed curve
+\(\Sigma\). Because \(\sigma\ne0\), that curve is locally parametrized
+by \(t\), even at a critical point of \(A\). The differential
+\(B_0(w,t,\sigma/s(w))\dd t\) is holomorphic on this product.
+
+A fixed compact lifted history therefore integrates to a holomorphic
+function of \(w\). An equality \(A(t)=w\) at a point on that history
+does not introduce a singularity: the coefficient itself is holomorphic
+there. At a moving endpoint, \(\rho=1\) is equivalent to
+\(\sigma=s(w)\), and is preserved by continuation. A fixed lower root
+can change after a loop; its change is retained in the lifted history.
+
+\subsection{Why a history cannot supply a negative terminal coefficient}
+
+Fix a nonzero terminal critical value \(\lambda\), and split an
+accumulated history into a fixed compact part and a short terminal part
+near \(c\), where \(A(c)=\lambda\).
+The first part is holomorphic in \(w\) near \(\lambda\).
+The second has a jointly holomorphic primitive \(J(w,t)\), and equals
+\[
+ J(w,t_i(w))-J(w,t_*).
+\]
+If the local degree at \(c\) is \(k\), then
+\(t_i(w)=c+O((w-\lambda)^{1/k})\).
+The primitive thus has only nonnegative Puiseux powers. Every negative
+coefficient of the continued corrected germ comes from
+\[
+ h_i(w)=\frac{\exp(A_1(t_i(w))/(Dw))}{A'(t_i(w))}.
+\]
+The restriction \(\lambda\ne0\) is essential and is respected.
+
+\subsection{No monodromy-group action on complete histories is needed}
+
+The entire Volterra expression may depend on a fundamental-group loop
+more finely than its inverse-branch permutation. This would defeat an
+argument that treated complete expressions as a representation of
+\(G_A\). The candidate only uses the following valid deduction.
+
+For each \(g\in G_A\), choose a loop realizing it. Continue the complete
+zero leaf identity along that loop and then toward \(\lambda\).
+Its histories still have no negative coefficients. The remaining pole
+term depends only on the permuted inverse branch, so
+\[
+ \Phi_{\lambda,\alpha}(g n_v)=0\qquad(\alpha<0).
+\]
+This is sufficient to annihilate the rational orbit module.
+Histories need neither be equal nor be forgotten when endpoints
+land on the same sheet.
+
+\section{The actual module, block traces, and the arithmetic obstruction}
+
+\subsection{Published module identification}
+
+With every target arm oriented from leaf to center, the actual path
+from \(0\) to \(1\) gives signed vectors \(n_v\).
+They are the negatives of the coefficient vectors in
+Pakovich--Muzychuk's equation (17), under the corresponding labeling.
+The global sign leaves their rational orbit module unchanged.
+Proposition 4.1 applies to distinct actual endpoints, including
+ramified endpoints and equal endpoint values \cite{PM}.
+
+For every sheet over the center, a visited path has one incoming
+and one outgoing edge. Since neither endpoint maps to the center,
+\[
+ \sum_v n_v=0,\qquad
+ M_{\ne0}=\sum_{v\ne0}\Q[G_A]n_v
+         =\sum_v\Q[G_A]n_v=M.
+\]
+This is an algebraic redundancy of the zero leaf, with no assertion
+of analytic regularity at \(w=0\).
+
+After numbering the full infinity cycle, let \(V_k\) be the
+\(k\)-periodic rational subspace and
+\[
+ U_d=\bigcap_{\substack{k<d\\V_k\text{ is }G_A\text{-invariant}}}V_k^\perp.
+\]
+The published containment is \(U_d\subset M\).
+Only rational irreducibility is used. The proof does not need
+absolute irreducibility of \(U_d\otimes\C\).
+
+\subsection{Every proper block system is handled simultaneously}
+
+A proper invariant \(V_k\) corresponds to
+\[
+ A=P\circ R,\qquad \deg P=k,\qquad \deg R=d/k\ge2.
+\]
+The block indicators span \(V_k\). Above a regular \(w\), a block is
+the set \(R^{-1}(\xi)\), where \(P(\xi)=w\). Thus
+\[
+ \sum_{\text{block}}\frac1{A'(t_i)}
+ =\frac1{P'(\xi)}\sum_{R(c)=\xi}\frac1{R'(c)}=0.
+\]
+The last equality is the coefficient of \(t^{-1}\) in the partial
+fraction expansion of \(1/(R(t)-\xi)\), which is \(O(t^{-2})\) or
+smaller at infinity. Therefore
+\[
+ u(w)=\left(\frac1{A'(t_i(w))}\right)_{i=1}^d\in\UC.
+\]
+These constant rational linear relations hold coefficientwise in
+every Puiseux expansion.
+
+The argument intersects the trace conditions for \emph{all} proper
+blocks. It never infers that a weighted vector is constant on a
+single chosen block system. Incomparable decompositions cause no
+exception at this step.
+
+\subsection{Why the conjugate pairing really has positive coefficients}
+
+At a nonzero critical value \(\lambda\), choose the largest local
+degree \(K\ge2\), and set \(\alpha=1/K-1\).
+At a point \(c\) of that degree write
+\[
+ A(c+s)=\lambda+a_cs^K+O(s^{K+1}).
+\]
+The coefficient vector \(\beta\) of \(u(w)\) at exponent \(\alpha\)
+has entries \(b_c\zeta_i/K\), with \(b_c^K=a_c^{-1}\), on the
+corresponding branches; all other entries vanish.
+It is nonzero and algebraic after specialization.
+
+No branch of smaller degree contributes at this exponent.
+Nonconstant terms of the exponential weight also start later.
+Hence the weighted coefficient is exactly
+\[
+ \phi_i=\beta_i\exp\!\left(\frac{A_1(c_i)}{D\lambda}\right).
+\]
+Transport and module containment give \(\phi\perp\UC\).
+Because \(U_d\) is defined over \(\Q\),
+\(\overline\beta\in\UC\). Taking the \emph{bilinear} pairing with
+that vector gives
+\[
+ 0=\sum_{\beta_i\ne0}|\beta_i|^2
+       \exp\!\left(\frac{A_1(c_i)}{D\lambda}\right).
+\]
+The exponents and coefficients are algebraic.
+Equal exponents must be grouped before invoking
+Lindemann--Weierstrass. Each grouped coefficient is a sum of positive
+real algebraic numbers and is nonzero. The resulting relation is
+impossible.
+
+This is positivity of algebraic coefficients created by the conjugate
+pairing. No positivity of the original path or of complex
+exponentials is being assumed.
+
+\section{Specialization, endpoint closure, and the flat limit}
+
+\paragraph{Specialization.}
+The infinitely many moment equations lie in a polynomial ring in
+finitely many coefficient variables. A complex counterexample makes
+the ideal proper; the Nullstellensatz over \(\Qb\) gives an algebraic
+point. An inverse variable preserves the nonzero coefficient of
+the exact projective degree. A nonzero projective top ensures the
+total degree remains \(D\): the homogeneous substitution
+\(f_D(x,y)\mapsto f_D(t,1-t)\) is injective.
+For a flat top, imposing \(A=1\) directly preserves that degree.
+No decomposition lattice or monodromy group must survive specialization,
+since the later contradiction is uniform in them.
+
+\paragraph{Pure powers.}
+If all critical values of \(A\) are zero, every root of \(A'\)
+is a root of \(A\). Counting multiplicities forces a single
+distinct root, so \(A=a(t-c)^d\).
+Every nonzero value is then regular. At an actual endpoint \(p\)
+over a nonzero value, the pole gives constant logarithmic coefficient
+\(E(p)/A'(p)\); the integrated logarithmic term starts one order later.
+
+If the two endpoint values differ, one is a nonzero unmatched value.
+If they coincide at \(v\ne0\), rationality forces
+\[
+ \frac{e^{A_1(0)/(Dv)}}{A'(0)}
+ =\frac{e^{A_1(1)/(Dv)}}{A'(1)}.
+\]
+Hermite--Lindemann implies equality of the exponents and then of
+the derivatives. But
+\[
+ A'(0)=\frac{dv}{-c},\qquad A'(1)=\frac{dv}{1-c},
+\]
+which cannot agree. This includes \(d<D\); \(d=1\) already has
+unequal endpoint values. The endpoint argument uses the verified
+local kernel, rather than a false assertion that its full jump
+equals its pole contribution.
+
+\paragraph{Flat limit.}
+For a multi-index \(\mathbf k\), put
+\(K=\sum k_j\), \(J=\sum jk_j\). The exact normalized multinomial
+coefficient is
+\[
+ C_{n,\mathbf k}=\frac{n!}{(n-K)!}
+                 \frac{\Gamma(Dn-J+2)}{\Gamma(Dn+2)}.
+\]
+For \(K\le n\), one has \(0\le C_{n,\mathbf k}\le1\).
+The smallest \(K\) denominator factors dominate the \(K\)
+numerator factors, using \(J\ge K\) and \(J\le DK\).
+For each fixed \(\mathbf k\),
+\(C_{n,\mathbf k}\sim D^{-J}n^{K-J}\).
+Only the terms with \(k_j=0\) for \(j\ge2\) survive.
+The candidate's product majorant is summable and uniform after
+division by \(A^n\), yielding
+\[
+ \frac{T_n(t)}{A(t)^n}\longrightarrow e^{A_1(t)/(DA(t))}
+\]
+on compact sets avoiding \(A=0\).
+For \(A=1\), this gives
+\[
+ M_n\longrightarrow\int_0^1 e^{A_1(t)/D}\dd t.
+\]
+If \(A_1\) is constant the limit is nonzero. Otherwise EIT I applies
+with \(q=A_1\), \(\xi=1/D\), and endpoints \(0,1\).
+All its algebraicity and distinctness hypotheses hold after
+specialization. The amplitude is exactly one, as required.
+
+\section{EIT I and the external hypotheses}
+
+The pinned \texttt{cor:single} has precisely the scope quoted in
+Theorem 5.3 of the candidate. Its deduction from EIT's rigidity theorem
+uses \(I_{q,[b]-[a]}(0)=b-a\ne0\), followed by scaling \(q\) by
+the nonzero algebraic parameter. Endpoint criticality and equal
+endpoint images do not invalidate this deduction.
+
+The dependency audit followed the proof chain through the following
+potential failures.
+
+\begin{enumerate}
+\item \textbf{Lifting at a regular algebraic point.}
+The moments and endpoint exponentials satisfy the claimed
+\(E\)-function arithmetic conditions and an augmented rational
+system with no finite pole away from zero. Beukers' Theorem 3.2
+lifts arbitrary algebraic linear relations at ordinary nonzero
+points; it does not require coordinate independence. Lemma 3.1
+supplies polynomial relation generators with full specialization
+rank \cite{Beukers}.
+
+\item \textbf{Semisimplicity of the required module.}
+The finite polynomial covering has finite permutation monodromy.
+The finite polynomial map is proper, surjective, and small:
+on each nondense stratum its fibers have dimension zero.
+The direct image of the shifted constant sheaf is the intermediate
+extension of the covering local system \cite[Remark 4.2.4]{dCM}.
+Finite monodromy, Riemann--Hilbert, exact Fourier transformation,
+and generic localization give the stated semisimple module.
+This chain addresses ramification; it does not infer semisimplicity
+solely from a generic covering.
+
+\item \textbf{Fourier conventions and identification.}
+Sabbah's convention with kernel \(e^{t\tau}\), followed by
+\(\tau=-z\), agrees with EIT's twisted de Rham quotient and connection
+\cite[Section 1.3.b]{Sabbah}.
+Fres\'an--Jossen Proposition 5.1 independently corroborates the
+polynomial direct-image/Fourier-period relationship \cite{FJ}.
+That proposition is not by itself the semisimplicity theorem.
+
+\item \textbf{Rational horizontal endomorphisms.}
+The pole-order comparisons at finite points and zero are valid.
+The residue eigenvalue differences lie in \((-1,1)\), excluding
+nonzero integral pole orders. The critical-point flag argument
+at infinity also covers repeated critical points and coincident
+critical values; it rules out positive polynomial degree in a
+horizontal endomorphism.
+
+\item \textbf{From a lifted relation to an exponential polynomial.}
+Semisimplicity plus endomorphism rigidity gives a constant
+projector. Evaluation uses constant annihilators of the invariant
+subspace and does not specialize a singular rational basis.
+The no-poles argument and Hermite evaluation matrix justify
+polynomial coefficients and their algebraic descent.
+
+\item \textbf{Final moment rigidity.}
+The selected inverse graph, integrable endpoint exponents, vanishing
+Cauchy transform on the connected tree complement, and edge jump
+argument force the claimed densities to vanish. No FC(2) conclusion
+or new Volterra transport lemma enters this chain.
+\end{enumerate}
+
+The standard theorems in this chain were checked for their relevant
+formulations and applicability; foundational Riemann--Hilbert or
+Beukers theory was not reproved in this review. The result is a
+noncircular dependency audit, with the EIT manuscript's status
+retained explicitly.
+
+\section{Concrete clarifications and suggested text}
+
+\subsection*{A. Canonical versus continued coefficient}
+
+\textbf{Location:} \loc{analytic.tex}{123--129}.
+\textbf{Severity:} minor ambiguity with mathematical significance.
+
+Suggested replacement:
+
+\begin{quote}
+At each nonzero diagonal the logarithmic coefficient of the complete
+kernel is canonical. The analytic continuation of its initial
+distinguished germ is the function \(B_0(w,t,\rho)\) on
+\(\mathscr X\), and need not be single-valued on the base
+\((w,t)\)-space. The root-summand identity shows that whichever
+summand becomes singular supplies the same canonical local
+coefficient. It does not identify distinct continued root sheets.
+All subsequent path integrals retain their continued root parameter.
+\end{quote}
+
+Formula \eqref{eq:quadratic} explains why this distinction is real.
+The later transport proof already uses the correct interpretation.
+
+\subsection*{B. Direct and transitive dependencies}
+
+\textbf{Location:} \loc{closure.tex}{153--161}, together with the
+status paragraph. \textbf{Severity:} dependency presentation.
+
+Replace the beginning of the ledger by a statement that these are
+the three \emph{direct} mathematical inputs, and name EIT I as the
+pinned research manuscript used in the flat case. Add that its
+proof uses the \(E\)-function lifting and regular holonomic/Fourier
+theory described in this audit. Keep the existing conditional
+formulation of the full FC(2) corollary.
+
+\subsection*{C. EIT's edgewise substitution}
+
+\textbf{Location:} \loc{eit\_paper\_i.tex}{915--918}.
+\textbf{Severity:} minor exposition only.
+
+The earlier edge-decomposition formula was stated for entire test
+functions, while this use has \(F(t)=H(t)/(s-t)\).
+The selected graph is already fixed and \(s\notin T\), so a direct
+change of variables along each edge proves the displayed equation.
+Replace the citation-only lead-in by:
+\begin{quote}
+Changing variables \(t=q(x)\) on each edge of the already selected
+chain gives the following Cauchy-transform decomposition.
+\end{quote}
+No path deformation with a rational integrand is required.
+
+\subsection*{Optional proof improvements}
+
+The finite fractional-class argument in Section 4 and the local
+product argument in Section 5 would make the two analytic lemmas
+easier to referee. Explicitly recording \(n_v=-f_s\) under the
+chosen orientations would shorten the published-module comparison.
+These are concrete expository improvements; no missing assumption
+was uncovered by them.
+
+\section{What this audit establishes and leaves open}
+
+The logical route from all vanishing moments to a contradiction
+survived this review for nonconstant \(A\). In particular, none of
+the following supplies a found exception: \(d<D\), ramified actual
+endpoints, equal endpoint values, both endpoint values zero,
+coincident critical values, incomparable decompositions, equal
+algebraic exponential arguments, or loops changing lower root sheets.
+The genuinely singular value \(w=0\) is avoided analytically and its
+leaf is removed by a valid algebraic relation.
+
+The flat reduction is correct and depends exactly on the stated
+EIT I nonvanishing result. The new repository's jet and multiplicity
+results do not independently discharge that dependency.
+The ancillary rational connection and linear examples in the
+candidate were checked for the claimed role. In particular,
+Moura's bound retains the nonzero-output hypothesis and is not
+being used as an injectivity theorem for sums of sheets.
+
+The candidate's existing finite algebraic checks and numerical
+figure are illustrations and checks of particular identities.
+They do not certify its universal quantifiers. No new Lean
+formalization or repository Lean build was performed in this audit.
+The new exact family calculations above supply independent tests
+of signs and history behavior; the general continuation argument
+is still a mathematical proof, requiring mathematical review.
+
+\textbf{Recommended status:} the nonflat candidate has no identified
+blocking gap after this fresh adversarial audit. Preserve the
+explicit EIT I dependency in any full FC(2) claim. The next
+external referee's most valuable target is the combination of
+Theorem 3.2 with the actual path module, followed by an independent
+review of EIT I if the full theorem is to be assessed as one package.
+
+\begin{thebibliography}{9}
+\bibitem{Candidate}
+C. D. Long, \emph{Factorial Moments in Two Variables: A Proof Candidate
+via Exact Leaf Transport and Trace Orthogonality}, 7 October 2026.
+Frozen PDF and source hashes in Section 1 of this audit.
+
+\bibitem{PM}
+F. Pakovich and M. Muzychuk,
+\emph{Solution of the polynomial moment problem},
+Proc. London Math. Soc. (3) \textbf{99} (2009), 633--657.
+Sections 2.1--2.2, Lemma 3.1, Theorem 3.1, Proposition 4.1.
+\url{https://arxiv.org/html/0710.4085v2}.
+
+\bibitem{EIT}
+C. D. Long and A.-A. Le Blanc,
+\emph{Algebraic Exponential Integrals: Transcendence and Linear Relations},
+EIT I, \texttt{cor:single}.
+\href{https://github.com/long-mathematics/exponential-integral-theorem/blob/22d98c4f27e606b5b25fa673c33f9c56c53cc86b/papers/01-exponential-integral-theorem/exponential-integral-theorem.tex}{Repository source pinned to commit \texttt{22d98c4}}.
+
+\bibitem{Beukers}
+F. Beukers, \emph{A refined version of the Siegel--Shidlovskii theorem},
+Ann. of Math. (2) \textbf{163} (2006), 369--379.
+Lemma 3.1 and Theorem 3.2.
+\url{https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n1-p08.pdf}.
+
+\bibitem{dCM}
+M. A. A. de Cataldo and L. Migliorini,
+\emph{The decomposition theorem, perverse sheaves and the topology of
+algebraic maps}, Bull. Amer. Math. Soc. \textbf{46} (2009), 535--633.
+Remark 4.2.4, p.~584.
+\url{https://doi.org/10.1090/S0273-0979-09-01260-9}.
+
+\bibitem{Sabbah}
+C. Sabbah, \emph{Fourier transformation and Stokes structures},
+version of 13 February 2020, Section 1.3.b, p.~7.
+\url{https://perso.pages.math.cnrs.fr/users/claude.sabbah/livres/sabbah_chicago1205.pdf}.
+
+\bibitem{FJ}
+J. Fres\'an and P. Jossen, \emph{A non-hypergeometric \(E\)-function},
+Proposition 5.1.
+\url{https://arxiv.org/html/2012.11005v2}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,182 @@
+FC(2) FRESH ADVERSARIAL AUDIT: FLAT REDUCTION, ENDPOINT CLOSURE, AND EIT I
+Audit date: 2026-10-07
+Auditor task: /root/dependency_adversarial
+Documentation only. No candidate source was modified.
+
+SCOPE AND RESULT
+
+I independently read closure.tex and fc2_proof.tex, the portions of analytic.tex
+needed for regular-endpoint extraction, and all of the supplied pinned EIT I
+source. I did not rely on prior favorable audit notes.
+
+No blocking mathematical error or counterexample was found in algebraic
+specialization, the uniform radial limit, its flat-case application, the
+pure-power endpoint argument, or EIT I's complete chain to cor:single.
+This is a scoped result. I did not independently certify the FC(2) full-history
+transport theorem or the Pakovich--Muzychuk module argument. The endpoint
+argument is conditional on the stated local exact-kernel expansion.
+
+The EIT proof appears complete and noncircular relative to its standard
+external inputs. Its cor:single has exactly the scope needed for the flat
+case. EIT remains an unrefereed manuscript; inspection is not a substitute
+for independent peer review or formal verification.
+
+REPRODUCIBLE SOURCE SNAPSHOTS
+
+Workspace root: /workspace/scratch/3eb9bbdc4fb5
+EIT repository pin supplied for this audit:
+  long-mathematics/exponential-integral-theorem
+  22d98c4f27e606b5b25fa673c33f9c56c53cc86b
+Pinned EIT source URL:
+  https://github.com/long-mathematics/exponential-integral-theorem/blob/22d98c4f27e606b5b25fa673c33f9c56c53cc86b/papers/01-exponential-integral-theorem/exponential-integral-theorem.tex
+
+SHA-256 values measured from the local audited inputs:
+  output/fc2_proof_source/closure.tex
+  b9ffa8010108bb6bd5692185d80829bde74edf639c53bcee7832d4214a630938
+  output/fc2_proof_source/fc2_proof.tex
+  900b75f147ef56bac5b599003bf8b720bd95e14a32f9a9e29fd43debfd4a1e97
+  output/fc2_proof_source/analytic.tex
+  848ac19e878ad717945dd5ab5dd79f8bbb788a384af96eaebfe8d62dc180e1ef
+  inputs/eit_paper_i.tex
+  b167f0a441c32e96b4c7dbe115f4eea984e0be48b51666f98a293b7a8f4eaca2
+
+CHECKED PRIMARY REFERENCES
+
+1. F. Beukers, A refined version of the Siegel--Shidlovskii theorem,
+   Annals of Mathematics 163 (2006), 369--379.
+   https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n1-p08.pdf
+   Checked Lemma 3.1 and Theorem 3.2, printed p. 375, PDF page 7.
+   Theorem 3.2 lifts arbitrary algebraic linear relations at a nonzero
+   ordinary point; it does not require coordinate linear independence.
+   Lemma 3.1 gives polynomial relation generators whose specialization has
+   constant rank. These support EIT's exact polynomial lifting statement.
+
+2. M. A. A. de Cataldo and L. Migliorini, The decomposition theorem,
+   perverse sheaves and the topology of algebraic maps, Bulletin of the
+   American Mathematical Society 46 (2009), 535--633.
+   Exact checked primary-paper PDF (hosted on an academic site):
+   https://irma.math.unistra.fr/~lfu/Activities/supporting%20files/Migliorini%20Decataldo_Decomposition%20theorem_Migliorini_Cataldo.pdf
+   DOI: https://doi.org/10.1090/S0273-0979-09-01260-9
+   Checked Proposition 4.2.1 and Remark 4.2.4, especially printed p. 584,
+   PDF page 50. The small-map intermediate-extension identity applies to
+   the finite polynomial map: it is proper and surjective, its source is
+   smooth, and nondense strata and their fibers have dimension zero.
+
+3. C. Sabbah, Fourier transformation and Stokes structures,
+   version of February 13, 2020.
+   https://perso.pages.math.cnrs.fr/users/claude.sabbah/livres/sabbah_chicago1205.pdf
+   Checked section 1.3.b, printed p. 7, PDF page 15.
+   It distinguishes the transform kernel exp(t*tau) from the inverse
+   kernel exp(-t*tau). EIT's Weyl-algebra convention and subsequent
+   substitution tau=-z agree with the twisted-de-Rham formulas it uses.
+
+4. J. Fresan and P. Jossen, A non-hypergeometric E-function,
+   Annals of Mathematics 194 (2021), 903--942; arXiv version 2.
+   https://arxiv.org/html/2012.11005v2
+   https://arxiv.org/pdf/2012.11005
+   DOI: https://doi.org/10.4007/annals.2021.194.3.7
+   Checked Example 2.12 and Proposition 5.1. The latter corroborates the
+   polynomial direct-image/Fourier-period identification. It is not itself
+   a semisimplicity theorem; EIT supplies the additional argument.
+
+FINDINGS WITH LOCATIONS
+
+A. Algebraic specialization: no blocker found; high confidence.
+   fc2_proof.tex, lines 108--131.
+   All moment equations are rational polynomial equations in finitely
+   many coefficient variables. An inverse variable preserves the leading
+   projective coefficient. A nonzero projective polynomial A preserves the
+   total degree D because f_D -> f_D(t,1-t) is injective on homogeneous
+   polynomials. In the flat case A=1 itself forces f_D=(x+y)^D.
+   Properness, Noetherianity, and the Nullstellensatz handle all infinitely
+   many moment equations. No monodromy-group specialization is needed.
+
+B. Uniform radial limit: no blocker found; high confidence.
+   closure.tex, lines 90--135.
+   With K=sum(k_j) and J=sum(j*k_j), the multinomial coefficient is
+     C(n,k)=n!/(n-K)! * Gamma(Dn-J+2)/Gamma(Dn+2).
+   The smallest K denominator factors dominate n!/(n-K)!, since
+     Dn-J+2+j >= D(n-K)+2+j >= n-K+1+j.
+   Thus 0 <= C(n,k) <= 1, also for D=1. For fixed k,
+     C(n,k) ~ D^(-J) n^(K-J).
+   Only k_2=...=k_D=0 survive. The stated summable product majorant gives
+   uniform convergence of T_n/A^n on compact sets disjoint from A=0.
+
+C. Flat application: no blocker found; high confidence.
+   closure.tex, lines 137--150.
+   For A=1 the uniform limit may be integrated over [0,1]. In the
+   nonconstant case EIT applies with q=A_1, xi=1/D, endpoints 0 and 1.
+   The amplitude is exactly dt, so EIT's restriction to amplitude one is
+   respected. Constant A_1 gives a nonzero exponential directly.
+
+D. Pure-power endpoint exclusion: no blocker found, conditional on the
+   local exact-kernel expansion; high confidence on endpoint reasoning.
+   closure.tex, lines 17--55; supporting local construction in analytic.tex.
+   Every nonzero value of a(t-c)^d is regular. Above such a leaf the inverse
+   vertices have degree one, so a simple path can use them only as actual
+   endpoints. The pole contributes constant logarithmic coefficient
+   E(p)/A'(p); the integrated logarithmic remainder starts one order later.
+   Distinct endpoint values cannot cancel. Equal endpoint values v are
+   nonzero, and cancellation requires
+     exp((A_1(0)-A_1(1))/(D*v))=A'(0)/A'(1).
+   Hermite--Lindemann forces the exponent to be zero. But A'(0)=d*v/(-c)
+   and A'(1)=d*v/(1-c) cannot agree. This also handles d<D; d=1 necessarily
+   has distinct endpoint values.
+
+E. EIT complete chain: no blocker or circular dependence found.
+   eit_paper_i.tex, lines 269--998; cor:single at lines 184--198.
+   The moment system and E-function arithmetic estimates are correct.
+   Augmentation by endpoint exponentials, including 1, yields a rational
+   system ordinary at z=1, so Beukers applies.
+
+   Semisimplicity (lines 452--552) follows from finite monodromy, the
+   small-map identity, regular Riemann--Hilbert/proper direct image,
+   Fourier equivalence, and generic localization. The source supplies a
+   graph calculation identifying the generic transform with
+     C(z)[x]/(partial_x+z*q')C(z)[x],
+     nabla_z[p]=[partial_z p+q*p].
+   The signs, basis reduction, and dual-system identification are consistent.
+
+   Rational endomorphism rigidity (lines 568--688) was checked in detail.
+   At zero, ad(D) has spectrum strictly between -1 and 1, excluding poles.
+   At infinity, multiplication by q modulo q' is semisimple, even with
+   degenerate critical points. The local basis q'/(x-tau)^k and projected
+   residue flag give eigenvalues -m/(m+1),...,-1/(m+1). Coincident critical
+   values cause no missing cross term. Their differences exclude every
+   positive integer degree of a horizontal polynomial endomorphism.
+
+   Constant splitting then makes the submodule of rows whose moments lie
+   in the rational span of endpoint exponentials constant. Evaluation of
+   the lifted relation uses constant annihilators, not a singular rational
+   basis. Rational exponential coefficients have no finite poles, and the
+   Hermite evaluation matrix descends their coefficients to Qbar.
+
+   The final polynomial annihilator supplies vanishing weighted moments.
+   The graph Cauchy transform is zero near infinity and on the connected
+   complement of the tree. Its edge jumps force every density to vanish.
+   This proves the rigidity theorem and hence cor:single. No factorial
+   conjecture, FC(2) transport statement, or openai/math jet theorem enters
+   this chain.
+
+QUALIFICATIONS, NOT MATHEMATICAL BLOCKERS
+
+1. eit_paper_i.tex, lines 915--918 cites an edge-decomposition formula
+   stated for entire F while using F(t)=H(t)/(s-t). Since the Cauchy
+   integral is already on the graph and s is outside the target tree,
+   direct edgewise change of variables proves the displayed formula.
+   An extra sentence would remove the wording mismatch; no new result is
+   needed, and no change of boundary path for a meromorphic form is used.
+
+2. closure.tex, lines 153--161 lists three direct external inputs. EIT has
+   the further transitive inputs documented above. EIT's lines 1099--1108
+   explicitly state that it has not undergone independent peer review or
+   formal verification. The FC(2) draft's conditional formulation is
+   appropriate. An audit should not upgrade EIT's publication status.
+
+LIMITS OF THIS AUDIT
+
+I checked the relevant formulations and their applications, not fresh
+proofs of Beukers' theorem, Riemann--Hilbert, or foundational direct-image
+theory. The local input hashes above record exactly the reviewed text;
+the provided EIT repository pin is recorded as supplied. This note makes
+no blanket claim that the entire FC(2) proof candidate has been certified.

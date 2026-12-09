@@ -1,0 +1,1525 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,enumitem,fancyhdr,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black,
+ pdftitle={Coefficient Insertions and Finite Contact in the FC(2) Transport Method},
+ pdfauthor={Christopher D. Long}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Coefficient insertions in the FC(2) transport method}
+\fancyhead[R]{\small 7 October 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Span}{span}
+\title{Coefficient Insertions and Finite Contact\\in the FC(2) Transport Method}
+\author{Christopher D. Long}
+\date{7 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the complete-history transport used in the revised FC(2)
+argument to polynomial insertions and to every original coefficient
+direction, including lower homogeneous layers.  An explicit normalization
+records the order at which each insertion enters the logarithmic kernel.
+For the degree-$D$ support, a Wronskian identity gives sharp local
+ramification bounds and proves that quadratic products of the original
+support functions detect every local critical principal part.  A further
+critical-fiber construction realizes the conjugate vector in the FC
+arithmetic pairing by finitely many original coefficient directions.
+A hypothetical zero window supplies a genuine support-dependent adjoint
+polynomial and exact Euler insertion identities.  These results extend
+the method itself.  They do not yet prove the Strong Factorial contact
+bound: the remaining step concerns the canonical finite period data,
+with the corrected histories and endpoint terms retained.
+\end{abstract}
+
+\section{The finite target and the starting mechanism}
+
+Let $\mathcal L:\mathbb C[x,y]\to\mathbb C$ be defined by
+$\mathcal L(x^ay^b)=a!b!$.  For a nonzero polynomial $f$ write
+$s=\mathcal N(f)$ for its number of nonzero monomials, and define
+\[
+ \Psi_{m,f}(u)=\mathcal L((f+u)^m).
+\]
+The desired support-dependent contact bound is
+\begin{equation}\label{eq:desired-contact}
+ \ord_{u=0}\Psi_{m,f}(u)\le s-1\qquad(m\ge s).
+\end{equation}
+Indeed,
+\[
+ [u^j]\Psi_{m,f}(u)=\binom mj\mathcal L(f^{m-j}).
+\]
+Thus, with $n=m-s+1\ge1$, failure of \eqref{eq:desired-contact} is
+equivalent to
+\begin{equation}\label{eq:zero-window}
+ \mathcal L(f^n)=\cdots=\mathcal L(f^{n+s-1})=0.
+\end{equation}
+This is exactly the Strong Factorial window defined in
+\cite[Definition 2.7 and Conjecture 2.8]{Edo}.
+The count $s$ is taken at the base polynomial $f$, including its lower
+layers.  It is not recomputed after adding $u$.
+
+For homogeneous $f$ of degree $D$, the angular polynomial
+$A(t)=f(t,1-t)$ satisfies
+\[
+ \mathcal L(f^k)=(Dk+1)!\int_0^1 A(t)^k\,dt.
+\]
+Consequently $\int_0^1(A(t)+u)^m\,dt$ has the same order at zero as
+$\Psi_{m,f}$, but is generally a different polynomial in $u$.
+Nonzero constant $f$ has $s=1$ and contact zero; below $D\ge1$.
+
+\subsection{The part of FC(2) that is being extended}
+
+The revised source \cite{FC2} uses
+\[
+ f(rt,r(1-t))=\sum_{j=0}^D A_j(t)r^{D-j},\qquad A=A_0,
+\]
+\[
+ \mu_k=\frac{\mathcal L(f^k)}{\Gamma(Dk+2)},\qquad
+ \widehat G_f(w)=\sum_{k\ge0}\mu_kw^{-k-1}.
+\]
+Its exact kernel near a nonzero diagonal is a simple pole plus a
+logarithm and a holomorphic remainder.  The simple-pole residue is
+$E(t)=\exp(A_1(t)/(DA(t)))$.
+Singular extraction produces a full leaf germ: its inverse-derivative
+term is accompanied by a Volterra integral.  Under continuation, the
+entire path of that integral is retained on the root cover.  One does
+not replace a continued root parameter by a freshly selected root.
+
+At a nonzero critical value, the retained integrals have no negative
+Puiseux powers.  Rationality of the transform forces the full leaf
+germs to vanish, and then the actual path module and the trace theorem
+place the corresponding negative coefficient functionals against
+$U_d$, where $d=\deg A$.  Conjugate pairing and
+Lindemann--Weierstrass give the nonflat contradiction.
+The path-module input is the one developed in \cite{FC2} from
+the polynomial moment framework of \cite{PM}.
+
+The present note takes those exact kernel, path, and trace results as
+its starting inputs and proves their insertion extensions explicitly.
+The insertion calculus and sparse local algebra do not use the EIT I
+input.  Statements below deduced from the full FC(2) theorem, including
+flat tops, retain the revised source's stated EIT I dependency.
+
+For a finite window the available identity is only
+\begin{equation}\label{eq:tail-at-infinity}
+ H_n(w):=w^n\widehat G_f(w)-\sum_{k<n}\mu_kw^{n-k-1}
+       =O(w^{-s-1}).
+\end{equation}
+Rationality does not follow from this finite order at infinity.
+The purpose of the extension is to retain enough coefficient and
+endpoint data to address that distinction.
+\section{Homogeneous insertions and the full-history transport}
+\label{sec:insertion-extension}
+
+This extension uses the actual factorial integral, the same inverse tree,
+and the same retained histories as the FC(2) argument.  The inserted
+transforms are allowed to vanish: no weighted version of the EIT
+nonvanishing theorem is assumed.  For example, $f=xy$ and
+$Q=x^2-y^2$ give $\mathcal L(Qf^k)=0$ for every $k\geq0$.
+
+Fix a polynomial $f$ of total degree $D\geq1$ and write
+\[
+ P(t,r)=f(rt,r(1-t))=\sum_{j=0}^D A_j(t)r^{D-j},
+ \qquad A=A_0.
+\]
+Let $Q\in\mathbb C[x,y]$ be homogeneous of degree $L\geq0$, and put
+$q(t)=Q(t,1-t)$.  Define
+\begin{align}
+ \mu_{Q,k}&=\frac{\mathcal L(Qf^k)}{\Gamma(Dk+L+2)},
+ &\widehat G_Q(w)&=\sum_{k\geq0}\mu_{Q,k}w^{-k-1},
+ \label{eq:inserted-transform}\\
+ E_{D,\beta}(z)&=\sum_{k\geq0}\frac{z^k}{\Gamma(Dk+\beta)},
+ &\mathcal C_Q(w,t)&=\frac{q(t)}{w}\int_0^\infty
+ e^{-r}r^{L+1}E_{D,L+2}(P(t,r)/w)\,dr.
+ \label{eq:inserted-kernel}
+\end{align}
+The exponent $L+2$ in this normalization is essential.
+Normal convergence for large $|w|$ gives
+\[
+ \widehat G_Q(w)=\int_0^1\mathcal C_Q(w,t)\,dt.
+\]
+The case $Q=1$, $L=0$, is the original FC transform.
+
+\begin{theorem}[Exact insertion kernel and retained histories]
+\label{thm:homogeneous-insertion-transport}
+Put $V=\{t:A(t)\ne0\}$ and
+\[
+ E(t)=\exp\!\left(\frac{A_1(t)}{DA(t)}\right),\qquad
+ X=\{(w,t,\rho):w\ne0,\ A(t)\ne0,\ \rho^D=A(t)/w\}.
+\]
+Near every nonzero diagonal $w=A(t)$, the continued kernel has the
+exact form
+\begin{equation}\label{eq:inserted-local-kernel}
+ \mathcal C_Q(w,t)=\frac{q(t)E(t)}{w-A(t)}
+  +B_Q(w,t,\rho)\log(w-A(t))+H_Q(w,t),
+\end{equation}
+where the diagonal germ has $\rho=1$ and $H_Q$ is jointly
+holomorphic.  The distinguished logarithmic coefficient extends
+holomorphically to the whole finite cover $X$.
+
+For the leaf assertions assume additionally that $A$ is nonconstant.
+For a nonzero leaf $v$ of the actual inverse-tree path, let $n_{v,i}$
+be its signed sheet coefficients and $c_i=\lim_{w\to v}t_i(w)$.
+Its full singular extraction is
+\begin{equation}\label{eq:inserted-leaf}
+ \Lambda_{v,Q}(w)=\sum_i n_{v,i}\left[
+ \frac{q(t_i(w))E(t_i(w))}{A'(t_i(w))}
+ +\int_{c_i}^{t_i(w)}B_Q(w,t,\rho)\,dt\right].
+\end{equation}
+In particular, rationality of $\widehat G_Q$ implies
+$\Lambda_{v,Q}=0$ for every nonzero leaf.
+Every integral in \eqref{eq:inserted-leaf} continues with its entire
+accumulated history on $X$, with $\rho=1$ at the moving endpoint.
+At any nonzero terminal critical value, each such history has only
+nonnegative Puiseux powers.  Thus its negative principal part comes
+entirely from the displayed inserted inverse-derivative term.
+\end{theorem}
+
+\begin{proof}
+On $V$, use the same exterior coordinate and inverse as for the
+original kernel:
+\[
+ Y=\Phi_t(r)=\left(P(t,r)/A(t)\right)^{1/D}
+ =r+\frac{A_1(t)}{DA(t)}+O(r^{-1}),\qquad r=\chi(t,Y).
+\]
+The root with leading term $r$ and its inverse are unambiguously
+defined as convergent exterior series, locally uniformly on $V$.
+For $\omega=e^{2\pi i/D}$, the exact root filter is
+\begin{equation}\label{eq:inserted-root-filter}
+ E_{D,L+2}(X^D)
+ =X^{-L-1}\left[
+ \frac1D\sum_{j=0}^{D-1}\omega^{-j(L+1)}e^{\omega^jX}
+ -\sum_{\substack{0\leq h<L+1\\h\equiv L+1\ ({\rm mod}\ D)}}
+       \frac{X^h}{h!}\right].
+\end{equation}
+Apply this identity only to an exterior radial tail, where $P$ is
+nonzero.  The finite sum contributes a polynomial in $w$, with
+coefficients holomorphic in $t$ on the chosen neighborhood; it is
+holomorphic at every nonzero diagonal.  The compact radial part is
+kept in its entire Mittag--Leffler form and is also holomorphic there.
+
+Put $\rho=(A(t)/w)^{1/D}$, initially near $1$.  The root-filter
+summand singular at this diagonal becomes
+\begin{equation}\label{eq:inserted-tail}
+ q(t)\frac{\rho^{D-L-1}}{DA(t)}
+ \int_{\Phi_t([R,\infty))}e^{-(1-\rho)Y}F_L(t,Y)\,dY,
+ \qquad
+ F_L(t,Y)=e^{Y-\chi(t,Y)}
+       \frac{\chi(t,Y)^{L+1}\partial_Y\chi(t,Y)}{Y^{L+1}}.
+\end{equation}
+Here
+\[
+ F_L(t,Y)=\sum_{m\geq0}F_{L,m}(t)Y^{-m},\qquad
+ F_{L,0}(t)=E(t),
+\]
+is a convergent exterior Laurent series.  Its coefficients are
+holomorphic on $V$ and have locally uniform geometric bounds.
+Notice that the prefactor in \eqref{eq:inserted-tail} is
+$\rho^{D-L-1}/(DA)$, not $\rho^{D-1}/(DA)$ unless $L=0$.
+
+Replacing the exterior image ray by a common ray adds a finite
+connector holomorphic in $1-\rho$.  For the remaining Laplace
+integrals, the logarithmic coefficient of
+$\int_{R_1}^{\infty}e^{-\eta Y}Y^{-m}\,dY$ is
+$(-1)^m\eta^{m-1}/(m-1)!$ for $m\geq1$; the $m=0$ term has
+principal part $1/\eta$.  Geometric bounds on $F_{L,m}$ and the
+factorial denominator give normal convergence, including the
+holomorphic remainders, exactly as in the original kernel proof.
+Consequently the exact logarithmic coefficient is
+\begin{equation}\label{eq:inserted-log-series}
+ B_Q(w,t,\rho)=q(t)\frac{\rho^{D-L-1}}{DA(t)}
+ \sum_{m\geq1}\frac{(-1)^mF_{L,m}(t)}{(m-1)!}(1-\rho)^{m-1}.
+\end{equation}
+The series is entire in $1-\rho$.  Negative powers of $\rho$ cause
+no difficulty because $\rho\ne0$ on $X$.
+Since $1-\rho=(w-A)/(DA)+O((w-A)^2)$, the pole residue is precisely
+$qE$.  The other root-filter summands are locally holomorphic at
+$\rho=1$.  Their continuation is compatible with
+\eqref{eq:inserted-log-series}, since
+\[
+ \omega^{-j(L+1)}\rho^{D-L-1}
+       =(\omega^j\rho)^{D-L-1}.
+\]
+Thus permutation of root summands preserves the distinguished
+logarithmic coefficient.  The only possible finite $w$-singularities
+for fixed $t\in V$ remain $0$ and $A(t)$.
+
+The original normality estimates at $A(t)=0$ and for large $|w|$
+are unchanged except for a fixed polynomial factor $r^Lq(t)$.
+The factor $e^{-r}$ still dominates the sublinear radial exponential
+uniformly on the same compact parameter sets.  Therefore integration
+over the actual inverse-tree path gives the same germ at infinity
+as integration over $[0,1]$.
+
+Local pole-plus-log extraction now gives \eqref{eq:inserted-leaf}:
+its densities have convergent Puiseux expansions with all exponents
+strictly greater than $-1$, and the logarithmic density contributes
+its Volterra primitive.  The proof does not discard its holomorphic
+or logarithmic history.  For continuation, split each accumulated
+path into a fixed compact path in $V$ and a short moving terminal
+path.  The fixed-history integral is holomorphic near any nonzero
+terminal value, by \eqref{eq:inserted-log-series}.  Near a terminal
+critical point $c$, a jointly holomorphic primitive $J(w,t)$ gives
+the terminal piece as $J(w,t_i(w))-J(w,t_*)$.  Since
+$t_i(w)=c+O((w-A(c))^{1/K})$, this has no negative Puiseux powers.
+This proves the complete history statement.
+\end{proof}
+
+\begin{proposition}[Graded normalization for lower-layer insertions]
+\label{prop:graded-insertion-kernel}
+Let $Q$ have homogeneous degree $L$ and let $\sigma\geq L$ be an
+integer.  Put $\delta=\sigma-L$ and define
+\begin{align}
+ \mu_{Q;\sigma,k}&=\frac{\mathcal L(Qf^k)}{\Gamma(Dk+\sigma+2)},
+ &\widehat G_{Q;\sigma}(w)
+   &=\sum_{k\geq0}\mu_{Q;\sigma,k}w^{-k-1},
+ \label{eq:graded-inserted-transform}\\
+ \mathcal C_{Q;\sigma}(w,t)
+   &=\frac{q(t)}w\int_0^\infty e^{-r}r^{L+1}
+          E_{D,\sigma+2}(P(t,r)/w)\,dr.
+ \label{eq:graded-inserted-kernel}
+\end{align}
+For $\sigma=L$ these are the transforms already defined.  The exact
+local expansion for general $\sigma$ is
+\begin{equation}\label{eq:graded-local-kernel}
+ \mathcal C_{Q;\sigma}(w,t)
+  =\mathbf1_{\{\delta=0\}}\frac{q(t)E(t)}{w-A(t)}
+    +B_{Q;\sigma}(w,t,\rho)\log(w-A(t))
+    +H_{Q;\sigma}(w,t),
+\end{equation}
+with a holomorphic remainder and the exact logarithmic coefficient
+\begin{equation}\label{eq:graded-log-series}
+ B_{Q;\sigma}(w,t,\rho)
+ =q(t)\frac{\rho^{D-\sigma-1}}{DA(t)}
+ \sum_{\substack{m\geq0\\m+\delta\geq1}}
+ \frac{(-1)^{m+\delta}F_{L,m}(t)}{(m+\delta-1)!}
+       (1-\rho)^{m+\delta-1}.
+\end{equation}
+This coefficient is holomorphic on the same cover $X$.  If
+$\delta\geq1$, the undifferentiated inserted kernel has no simple
+pole at the nonzero diagonal, and the displayed logarithmic series
+vanishes to order at least $\delta-1$ in $1-\rho$.
+
+For nonconstant $A$, its full leaf $\Lambda_{v,Q;\sigma}$ is given
+by \eqref{eq:inserted-leaf}, replacing $B_Q$ by $B_{Q;\sigma}$
+and multiplying the inverse-derivative term by
+$\mathbf1_{\{\delta=0\}}$.  The same local singular extraction
+and the same complete-history continuation statements hold.
+\end{proposition}
+
+\begin{proof}
+Use \eqref{eq:inserted-root-filter} with $L$ replaced by $\sigma$
+in the Mittag--Leffler index and its filter, while keeping the
+actual radial weight $r^{L+1}$.  The singular exterior summand is
+\[
+ q(t)\frac{\rho^{D-\sigma-1}}{DA(t)}
+ \int e^{-(1-\rho)Y}Y^{-\delta}F_L(t,Y)\,dY.
+\]
+The coefficient $F_{L,m}$ now multiplies the Laplace integral of
+$Y^{-m-\delta}$.  A pole occurs only when $m+\delta=0$, giving
+the stated indicator and residue.  Every $m+\delta\geq1$ has
+the logarithmic coefficient in \eqref{eq:graded-log-series}.
+For the holomorphic remainders with $m+\delta\geq1$, the usual
+bound is now a constant times
+\[
+ R_1^{1-m-\delta}
+  +\frac{C_1^{m+\delta-1}}{(m+\delta-1)!}.
+\]
+The possible $m=\delta=0$ term is separated as its simple pole plus
+an entire function.  The geometric bound on $F_{L,m}$ and $R_1$
+larger than its exterior
+convergence radius give normal convergence.  Thus no asymptotic
+series has been substituted for the exact continued kernel.
+The finite filter subtraction remains polynomial in $w$.
+All compact-path, terminal-primitive, and normality arguments in
+Theorem~\ref{thm:homogeneous-insertion-transport} remain valid.
+\end{proof}
+
+\begin{proposition}[Arbitrary coefficient jets are inserted transforms]
+\label{prop:coefficient-insertion-derivatives}
+Vary any of the original monomial coefficient directions, including
+lower homogeneous layers, while retaining the degree-$D$ normalization:
+\[
+ f_{\mathbf c}=f_{\mathrm{fixed}}+\sum_{i=1}^s c_i m_i,
+ \qquad \deg m_i=d_i\leq D.
+\]
+For a multiindex $\nu$, put $\ell=|\nu|$ and
+$Q_\nu=\prod_i m_i^{\nu_i}$, of homogeneous degree
+$L=\sum_i d_i\nu_i$, and put $\sigma=\ell D\geq L$.
+Then, as convergent germs at infinity and on their simultaneous
+analytic continuations,
+\begin{equation}\label{eq:coefficient-insertion-identity}
+ \boxed{\partial_{\mathbf c}^{\nu}\widehat G
+       =(-1)^\ell\partial_w^\ell\widehat G_{Q_\nu;\ell D}.}
+\end{equation}
+For top-degree directions $\sigma=L$, so the ordinary inserted
+transform suffices.  In particular, for $d_i=d_j=D$,
+\[
+ \partial_{c_i}\widehat G=-\partial_w\widehat G_{m_i},\qquad
+ \partial_{c_i}\partial_{c_j}\widehat G
+       =\partial_w^2\widehat G_{m_im_j}.
+\]
+These identities hold for nonhomogeneous $f$; none of its lower
+layers has been removed.  Products of arbitrary constant directions
+in the original support span follow by multilinearity and homogeneous
+decomposition.  The no-pole assertion in
+Proposition~\ref{prop:graded-insertion-kernel} concerns the
+undifferentiated inserted kernel: the $w$-derivatives in
+\eqref{eq:coefficient-insertion-identity} can produce polar or
+ramified singularities and must still be taken.
+\end{proposition}
+
+\begin{proof}
+Coefficientwise differentiation gives
+\[
+ \partial_{\mathbf c}^{\nu}\mathcal L(f^m)
+   =\frac{m!}{(m-\ell)!}\mathcal L(Q_\nu f^{m-\ell})
+ \quad(m\geq\ell),
+\]
+and gives zero for $m<\ell$.  Set $k=m-\ell$.  The denominator
+becomes $\Gamma(Dk+\ell D+2)$, exactly the denominator of
+$\widehat G_{Q_\nu;\ell D}$.  Moreover
+\[
+ (-1)^\ell\partial_w^\ell w^{-k-1}
+       =\frac{(k+\ell)!}{k!}w^{-k-\ell-1}.
+\]
+This proves \eqref{eq:coefficient-insertion-identity}; normal
+convergence justifies analytic differentiation for large $|w|$.
+Uniqueness of analytic continuation preserves the identity, with
+the continued parameter germs and all histories retained.  The
+statement about arbitrary constant directions follows by
+multilinearity.  In particular it applies to every product witness
+from Theorem~\ref{thm:quadratic-support-detection}, with its chosen
+directions held fixed after selection at the base coefficient point.
+\end{proof}
+
+\begin{proposition}[Exact shifted tails and their principal parts]
+\label{prop:shifted-history-transport}
+For every $\sigma\geq L$ and integer $n\geq0$, define
+\begin{equation}\label{eq:inserted-shift}
+ H_{Q;\sigma,n}(w)=w^n\widehat G_{Q;\sigma}(w)
+       -\sum_{k=0}^{n-1}\mu_{Q;\sigma,k}w^{n-k-1}
+       =\sum_{j\geq0}\mu_{Q;\sigma,n+j}w^{-j-1}.
+\end{equation}
+Its exact radial kernel is
+\[
+ \mathcal C_{Q;\sigma,n}(w,t)=\frac{q(t)}w\int_0^\infty
+ e^{-r}r^{L+1}P(t,r)^nE_{D,Dn+\sigma+2}(P(t,r)/w)\,dr.
+\]
+At a nonzero diagonal its pole residue is
+$\mathbf1_{\{\sigma=L\}}A^nqE$ and its logarithmic coefficient is
+$w^nB_{Q;\sigma}$.  Every continued full leaf,
+with precisely the original histories, satisfies
+\begin{equation}\label{eq:shifted-full-leaf}
+ \Lambda_{v,Q;\sigma,n}(w)=w^n\Lambda_{v,Q;\sigma}(w).
+\end{equation}
+At a nonzero terminal critical value $\lambda$, for any preceding
+loop representing $g$ in the monodromy group,
+\begin{equation}\label{eq:shifted-negative-part}
+ \operatorname{PP}_{\lambda}^{-}\Lambda_{v,Q;\sigma,n}^{(g)}
+ =\mathbf1_{\{\sigma=L\}}\lambda^n\operatorname{PP}_{\lambda}^{-}
+ \left(\sum_i(gn_v)_i
+       \frac{q(t_i(w))E(t_i(w))}{A'(t_i(w))}\right).
+\end{equation}
+More generally, multiplication by a polynomial $R(w)$ followed by
+removal of the polynomial part at infinity acts on these negative
+principal parts by the scalar $R(\lambda)$.
+\end{proposition}
+
+\begin{proof}
+The exact identity
+\[
+ z^nE_{D,Dn+L+2}(z)
+ =E_{D,L+2}(z)-\sum_{k=0}^{n-1}\frac{z^k}{\Gamma(Dk+L+2)}
+\]
+with $L$ replaced by $\sigma$ gives
+\eqref{eq:inserted-shift} pointwise at the kernel level.
+Subtracting the finite polynomial in $w$ creates no nonzero-leaf
+singularity.  When $\sigma=L$, the pole of
+$w^n\mathcal C_{Q;\sigma}$ has residue $A^nqE$,
+since $(w^n-A^n)/(w-A)$ is holomorphic.  In the full leaf,
+$A(t_i(w))=w$ and $w^n$ is independent of the integration variable,
+proving \eqref{eq:shifted-full-leaf} before and after every
+continuation.
+
+If a terminal branch has local degree $K$, its inserted pole
+density is $O((w-\lambda)^{-1+1/K})$.  All its Puiseux exponents
+are therefore strictly greater than $-1$; the histories have no
+negative ones.  Multiplication by $w^n-\lambda^n$, which is
+divisible by $w-\lambda$, cannot contribute any negative power.
+This proves \eqref{eq:shifted-negative-part}; the same argument
+uses $R(w)-R(\lambda)$ for the last assertion.  Complete,
+nonnegative leaf coefficients are still present in
+\eqref{eq:shifted-full-leaf}; only the stated principal-part
+quotient has the scalar action.
+\end{proof}
+
+\begin{corollary}[The negative-part quotient is constant along translation]
+\label{cor:translation-invisible-negative-part}
+Suppose $D\geq2$ and $A$ is nonconstant.  Under $f\mapsto f+u$,
+every transported negative principal part at every nonzero critical
+value is independent of $u$.  The leading logarithmic constants at
+regular nonzero endpoint leaves are independent of $u$ as well.
+The complete leaf germs, including their nonnegative and logarithmic
+history data, need not be independent of $u$.
+\end{corollary}
+
+\begin{proof}
+Constant translation leaves both $A$ and $A_1$ unchanged when
+$D\geq2$.  Hence it leaves the inverse branches and
+$E=\exp(A_1/(DA))$ unchanged.  The original full-history theorem
+identifies every negative terminal coefficient with that of
+$E(t_i)/A'(t_i)$; it therefore has no $u$-dependence.  At a regular
+endpoint the initial Volterra primitive has zero constant term, so
+the leading endpoint-logarithm coefficient is also determined by
+the unchanged $E/A'$.
+
+The graded insertion formula gives a direct check.  The constant
+coefficient direction has $L=0$, $\sigma=D$, and $\delta=D$.
+Its logarithmic coefficient is divisible by
+$(w-A(t))^{D-1}$ near the nonzero diagonal.  At a critical point of
+local degree $K$, integration to $t_i(w)$ gives, modulo a
+holomorphic history, order at least $D-1+1/K$ in $w-\lambda$.
+The single $w$-derivative in
+\eqref{eq:coefficient-insertion-identity} still has positive order.
+This is consistent with the preceding direct argument, and does
+not discard the remaining singular or history coefficients.
+\end{proof}
+
+\paragraph{The finite-window transfer remains a separate assertion.}
+For $Q=1$, $\sigma=0$, a block of $s$ zero normalized moments
+starting at $n$ is exactly $H_{1;0,n}(w)=O(w^{-s-1})$ at infinity.
+For a positively
+oriented contour $\Gamma$ surrounding the target star on the
+branch continued from infinity, the exact coefficient pairing is
+\[
+ \mu_{1;0,n+j}=\frac1{2\pi i}\int_\Gamma w^jH_{1;0,n}(w)\,dw
+       =\frac1{2\pi i}\int_\Gamma w^{n+j}\widehat G(w)\,dw.
+\]
+Shrinking this contour pairs the polynomial weights with the
+continued full leaf jumps.  Caps at nonzero leaves vanish because
+their growth is $o(|w-v|^{-1})$; a cap at zero cannot be discarded
+in the general nonhomogeneous case.  A finite zero block does not
+make the individual full leaf germs vanish.
+
+The coefficient-jet identities above realize the quadratic support
+tests by actual factorial insertions.  They do not infer the
+vanishing of those tests from values of scalar moments at one
+coefficient point.  Such equations cannot be differentiated in
+arbitrary transverse coefficient directions.  Locally,
+$A\equiv\lambda$ modulo $(A')$, and, for these undifferentiated leaf germs, index shifts act on negative
+principal parts only by $\lambda^n$; they do not generate the other
+directions of the local Jacobian algebra.  A support-sized theorem
+must supply this missing transfer, while preserving the actual
+cycle, the rational completion at zero/infinity, and all retained
+histories.
+
+\section{Support bounds and local principal-part detection}
+\label{sec:support-principal-parts}
+
+Write the top homogeneous part as
+\[
+ f_D(x,y)=\sum_{a\in S_D}c_a x^ay^{D-a},\qquad
+ s_D=|S_D|\le s,
+\]
+and put
+\[
+ \psi_a(t)=t^a(1-t)^{D-a},\quad
+ V=\Span_{\mathbb C}\{\psi_a:a\in S_D\},\quad
+ A=\sum_{a\in S_D}c_a\psi_a.
+\]
+Assume $A$ is nonconstant.  All lower layers of $f$ remain in the
+kernel constructed in the preceding section.
+
+\begin{lemma}[Support jets and ramification]\label{lem:support-jet-isomorphism}
+At every $c\ne0,1$, the restriction $V\to\mathcal O_c/\mathfrak m_c^{s_D}$
+is an isomorphism.  If
+$K=\ord_{t=c}(A(t)-A(c))$, then
+\[
+ K\le |T_D(S_D)|\le2s_D\quad(c\ne0,1),
+\]
+where
+\[
+ T_D(S_D)=\{a-1:a\in S_D,\ a>0\}\cup
+             \{a:a\in S_D,\ a<D\}.
+\]
+At $c=0,1$ with $A(c)\ne0$, one has $K\le s_D$.
+\end{lemma}
+
+\begin{proof}
+For $a_1<\cdots<a_{s_D}$ and $h=\binom{s_D}{2}$, the exact Wronskian is
+\begin{equation}\label{eq:support-wronskian}
+ \det\bigl(\psi_{a_i}^{(j)}(t)\bigr)_{{0\le j<s_D,\,1\le i\le s_D}}
+ =\left(\prod_{i<j}(a_j-a_i)\right)
+   t^{\sum a_i-h}(1-t)^{s_DD-\sum a_i-h}.
+\end{equation}
+Use $z=t/(1-t)$, so $\psi_a=(1-t)^Dz^a$.
+Multiplication by the common factor contributes $(1-t)^{Ds_D}$,
+and change of variable contributes $(dz/dt)^h$.
+The remaining determinant is the Vandermonde determinant in the
+falling factorials $(a_i)_j$, times $z^{\sum a_i-h}$.
+It is nonzero at every $c\ne0,1$, proving the jet assertion.
+
+Write $F(z)=\sum_{a\in S_D}c_az^a$.  Then
+\[
+ A=\frac{F(z)}{(1+z)^D},\qquad
+ A'(t)=(1+z)^{1-D}N(z),
+\]
+\[
+ N(z)=(1+z)F'(z)-DF(z)
+ =\sum_{a\in S_D}c_a\bigl(az^{a-1}+(a-D)z^a\bigr).
+\]
+The polynomial $N$ is nonzero and has at most $|T_D(S_D)|$ monomials.
+A nonzero polynomial with $r$ monomials has multiplicity at most
+$r-1$ at any nonzero point: its first $r$ Euler derivatives give
+an invertible Vandermonde matrix in the distinct exponents.
+The local change of variable is unramified at $c\ne0,1$ and its
+image is neither $0$ nor $-1$.  Hence
+$K-1\le|T_D(S_D)|-1$.
+
+At $c=0$, let $\lambda=A(0)\ne0$.
+The relation $A(t)=\lambda+O(t^K)$ implies
+$F(z)=\lambda(1+z)^D+O(z^K)$.
+Since $K\le\deg A\le D$, the nonzero coefficients of
+$z^0,\ldots,z^{K-1}$ force $0,\ldots,K-1\in S_D$.
+At $c=1$, interchange $t$ and $1-t$.
+\end{proof}
+
+The bound $2s_D$ is sharp: for every $r\ge1$,
+\[
+ f_r=(x+y)^{2r}-(x-y)^{2r}
+\]
+has exactly $r$ monomials, while
+$A_r(t)=1-(2t-1)^{2r}$ has local degree $2r$ over the nonzero
+value $1$ at $t=1/2$.
+
+\begin{theorem}[Quadratic support detection]\label{thm:quadratic-support-detection}
+Let $c$ be a critical point of $A$ with $\lambda=A(c)\ne0$ and
+local degree $K\ge2$.  Put
+\[
+ J_c=\mathcal O_c/(A')\simeq\mathbb C[z]/(z^{K-1}),\qquad z=t-c.
+\]
+Then the multiplication map $\operatorname{Sym}^2V\to J_c$ is
+surjective.  At $c=0,1$, the image of $V$ itself is already all of $J_c$.
+Moreover, there is a product $q=\gamma Q_1Q_2$, $Q_1,Q_2\in V$,
+such that for every holomorphic germ $E$,
+\begin{equation}\label{eq:canonical-residue-witness}
+ \Res_c\frac{q(t)E(t)}{A'(t)}\,dt=E(c).
+\end{equation}
+For algebraic $A$ and $c$, this witness has algebraic coefficients.
+\end{theorem}
+
+\begin{proof}
+At an interior point choose $Q_i\in V$ with
+$Q_i(c+z)=z^i+O(z^{s_D})$, $0\le i<s_D$.
+Every $0\le\ell\le K-2\le2s_D-2$ is a sum $i+j$ in this range.
+One product $Q_iQ_j$ for each $\ell$ gives a triangular basis of
+$J_c$ by initial order.  At an endpoint, the consecutive support
+indices forced in the previous proof give the required triangular
+basis already in $V$.  Multiplication by $A/\lambda$, which is
+$1$ in $J_c$, puts that image in $\operatorname{Sym}^2V$ as well.
+
+Write $A(c+z)=\lambda+a_Kz^K+O(z^{K+1})$.
+Choose $i+j=K-2$ and normalize the product to have leading term
+$Ka_Kz^{K-2}$.  Its quotient by $A'$ equals $z^{-1}+O(1)$,
+proving \eqref{eq:canonical-residue-witness}.  At an endpoint use
+the available linear witness times $A/\lambda$.
+All linear systems and normalizations are over the field generated
+by the algebraic data.
+\end{proof}
+
+The residue pairing
+\[
+ ([R],[Q])\longmapsto\Res_c\frac{R(t)Q(t)}{A'(t)}\,dt
+\]
+is perfect on $J_c$: up to a unit it is the anti-diagonal coefficient
+pairing on $\mathbb C[z]/(z^{K-1})$.
+Thus quadratic insertions detect every nonzero local principal part
+with denominator $A'$.  Since $E=\exp(A_1/(DA))$ is holomorphic and
+nonzero here, this applies to the actual FC density.  In a ramification
+coordinate there are at most $K-1\le2s_D-1$ possible negative powers.
+The retained histories do not change any of them.
+
+This is a local statement.  It does not prescribe independent data
+at all critical points of a fiber with one quadratic polynomial,
+and a vanished signed path sum is not the same as a vanished
+individual branch residue.
+
+\subsection{Why linear support tests are insufficient}
+
+Take $f=xy^3+x^3y$ and $z=t-1/2$.  Then
+\[
+ \psi_1=\frac1{16}-\frac z4+z^3-z^4,\qquad
+ \psi_3=\frac1{16}+\frac z4-z^3-z^4,
+\]
+\[
+ A=\frac18-2z^4,\qquad A'=-8z^3.
+\]
+Both support functions have zero $z^2$ coefficient, so
+$\Res_{z=0}(Q\,dz/A')=0$ for every $Q\in V$, despite the nonzero
+principal part of $1/A'$.  The exact quadratic repair is
+\[
+ q=-32(\psi_1-\psi_3)^2,
+ \qquad\frac q{A'}=\frac{(1-4z^2)^2}{z}.
+\]
+It gives $\Res_{z=0}(qE\,dz/A')=E(0)$ for every holomorphic $E$.
+The local algebra is $\mathbb C[z]/(z^3)$; the linear support
+image has only the directions $1,z$, and its products supply $z^2$.
+\section{A global critical-fiber completion in original coefficient directions}
+\label{sec:critical-fiber-completion}
+
+Let $F(x,y)=\sum_{a\in S}c_a x^ay^{D-a}$ be a nonzero homogeneous
+polynomial of degree $D\geq1$, and put
+\[
+ A(t)=F(t,1-t),\qquad d=\deg A\geq2,\qquad
+ B(t)=\sum_{a\in S}a c_a t^a(1-t)^{D-a}.
+\]
+The function $B$ is the projective polynomial of the original
+coefficient direction $x\partial_xF$; it introduces no new
+monomials.  Keep any lower homogeneous layers of $f$ fixed.
+
+\begin{theorem}[Regular completion on a nonzero critical fiber]
+\label{thm:critical-fiber-support-completion}
+Let $\lambda\ne0$ be a critical value of $A$, and define
+\[
+ G_\lambda=\gcd(A-\lambda,A'),\qquad
+ \mu_\lambda=\deg G_\lambda,\qquad
+ J_\lambda=\mathbb C[t]/(G_\lambda),
+\]
+with monic gcd.  This algebra contains all critical points over the
+specified value, with their full critical nilpotents: if $c$ has local degree $K_c$,
+then its factor has length $K_c-1$.
+
+There are exact identities in $J_\lambda$,
+\begin{equation}\label{eq:critical-fiber-euler-coordinate}
+ [A]=\lambda[1],\qquad [B]=D\lambda[t],\qquad
+ [1]=[A]/\lambda,\qquad [t]=[B]/(D\lambda).
+\end{equation}
+Consequently products of at most $\mu_\lambda-1$ functions in the
+original support span, together with the empty product $1$, span
+$J_\lambda$.  In fact the powers of the single direction $B$,
+with scalar coefficients, suffice.
+
+More explicitly, set $r=\mu_\lambda-1$.  For every polynomial
+$p(t)=\sum_{j=0}^r p_jt^j$, its class has the representative
+\begin{equation}\label{eq:homogeneous-critical-fiber-lift}
+ q(t)=\lambda^{-r}\sum_{j=0}^r
+       p_jD^{-j}B(t)^jA(t)^{r-j}.
+\end{equation}
+This is the projective polynomial of one homogeneous insertion
+$Q$ of degree $rD$, in the span of products of exactly $r$
+original degree-$D$ support directions.  The case $r=0$ means
+the constant insertion.  All assertions hold at critical
+endpoints as well as at interior critical points.
+\end{theorem}
+
+\begin{proof}
+Differentiating each Bernstein monomial gives the exact Euler
+identity
+\[
+ B=t(1-t)A'+DtA.
+\]
+Both $A-\lambda$ and $A'$ vanish in $J_\lambda$, proving
+\eqref{eq:critical-fiber-euler-coordinate}.  The standard power
+basis $1,t,\ldots,t^{\mu_\lambda-1}$ is therefore represented by
+the corresponding powers of $B/(D\lambda)$.  Substitution in
+\eqref{eq:homogeneous-critical-fiber-lift}, using $A=\lambda$ in
+the quotient, gives $[q]=[p]$.
+
+Writing $\mathcal B=x\partial_xF$, the homogeneous insertion is
+\[
+ Q(x,y)=\lambda^{-r}\sum_{j=0}^r
+       p_jD^{-j}\mathcal B(x,y)^jF(x,y)^{r-j}.
+\]
+Every factor $F$ or $\mathcal B$ is an original support direction.
+If desired, factor $p$ over the algebraic closure: when its degree
+is $h\leq r$, this writes $Q$ as a scalar times $F^{r-h}$ and
+$h$ factors of the form $\mathcal B/D-\eta F$.  Thus it can also
+be realized by a single product of $r$ coefficient directions.
+All of them lie in the fixed two-dimensional span
+$\operatorname{span}\{F,x\partial_xF\}$ (or its one-dimensional
+degeneration).  Via the insertion identity, the detector is
+therefore one mixed order-$r$ derivative in this fixed plane,
+with the scalar normalization kept explicitly.
+The quotient argument never divides by $t$, $1-t$, or $A'$;
+endpoints are included without a separate regularity assumption.
+\end{proof}
+
+The order $r$ is degree dependent: $0\leq r\leq d-2$.
+No inequality $r\leq s-1$ is asserted.  Unlike a generic
+function-field basis, the lift above is regular on the entire
+specified critical fiber; its only scalar denominator is a power
+of the nonzero number $D\lambda$.
+
+\begin{theorem}[An original-support insertion realizing the FC conjugate pairing]
+\label{thm:critical-fiber-conjugate-insertion}
+Assume that $f$ has algebraic coefficients and that its projective
+leading polynomial $A$ has a nonzero critical value $\lambda$.
+There is a nonzero homogeneous insertion $Q$ of degree $rD$,
+$r=\mu_\lambda-1\leq d-2$, made from exactly $r$ original
+degree-$D$ coefficient directions as above, such that its actual
+factorial transform $\widehat G_Q$ is not rational.
+
+More precisely, put $K=\max_{A(c)=\lambda}K_c$ and write
+\[
+ A(c+z)=\lambda+a_cz^{K_c}+O(z^{K_c+1}).
+\]
+The insertion can be chosen so that its weighted negative
+inverse-branch coefficient at exponent $-1/K$ is
+\begin{equation}\label{eq:inserted-conjugate-coefficient}
+ \gamma_i=E(c_i)\overline{\beta_i},\qquad
+ \beta=\bigl[(w-\lambda)^{1/K-1}\bigr]
+        \left(\frac1{A'(t_i(w))}\right)_i\in U_d^{\mathbb C},
+\end{equation}
+where $E(t)=\exp(A_1(t)/(DA(t)))$ and the zero entries of $\beta$
+occur at points of smaller local degree.  Consequently
+\begin{equation}\label{eq:global-positive-residue}
+ \langle\gamma,\beta\rangle
+ =\sum_{\substack{A(c)=\lambda\\K_c=K}}
+       \frac{|a_c|^{-2/K}}K
+       \exp\!\left(\frac{A_1(c)}{D\lambda}\right)\ne0.
+\end{equation}
+Thus some actual continued genuine leaf has a nonzero negative
+principal part.  The statement is also valid for homogeneous
+$f$ with arbitrary complex coefficients, since then $E=1$ and
+the sum is strictly positive without arithmetic input.
+The corresponding frozen mixed coefficient derivative is also
+nonrational: its $r$ derivatives in $w$ preserve the nonzero
+fractional singularity detected above.
+\end{theorem}
+
+\begin{proof}
+The Chinese remainder theorem supplies the unique polynomial
+$p$ of degree less than $\mu_\lambda$ with the following local
+classes.  At a point of local degree $K$, prescribe
+\begin{equation}\label{eq:conjugate-hermite-data}
+ p(t)\equiv
+    \kappa_c(t-c)^{K-2}\pmod{(t-c)^{K-1}},
+ \qquad
+ \kappa_c=a_c|a_c|^{-2/K}
+          =a_c(a_c\overline{a_c})^{-1/K},
+\end{equation}
+where the positive real $K$th root is used.  At every point
+of smaller local degree $K_c$, prescribe
+$p\equiv0\pmod{(t-c)^{K_c-1}}$.  The data are algebraic when
+$f$ is algebraic, and at least one class is nonzero.  Apply
+Theorem~\ref{thm:critical-fiber-support-completion} to obtain
+the homogeneous lift $q=Q(t,1-t)$ with these same classes.
+All these data are chosen at the fixed base polynomial $f$ and
+then frozen when $Q$ is treated as a coefficient insertion.
+The coefficient-jet identity differentiates in the resulting
+constant directions; it does not differentiate the dependence
+of $p$, $\lambda$, $A$, or $B$ used to select those directions.
+
+At a degree-$K$ point choose a local root parameter
+$\tau=(w-\lambda)^{1/K}$.  Its inverse branches are
+\[
+ t_i(w)=c+b_c\zeta_i\tau+O(\tau^2),\qquad
+ b_c^K=a_c^{-1},\qquad \zeta_i^K=1.
+\]
+Their leading unweighted inverse-derivative coefficients are
+$\beta_i=b_c\zeta_i/K$.  By
+\eqref{eq:conjugate-hermite-data},
+\[
+ \frac{q(t_i(w))}{A'(t_i(w))}
+ =\frac{\kappa_cb_c^{K-1}\zeta_i^{K-1}}K\tau^{-1}+O(1).
+\]
+The normalization is exact:
+\[
+ \kappa_cb_c^{K-1}
+ =a_c|b_c|^2b_c^{K-1}=\overline{b_c},\qquad
+ \zeta_i^{K-1}=\overline{\zeta_i}.
+\]
+Thus the entire negative principal part is
+$\overline{\beta_i}\tau^{-1}$.  At every smaller-degree point
+the prescribed class makes $q/A'$ holomorphic.  Multiplication
+by $E(t_i(w))=E(c_i)+O(\tau)$ proves
+\eqref{eq:inserted-conjugate-coefficient}; no derivative of $E$
+contributes at that exponent.
+
+The inverse-derivative trace lemma in the FC argument puts
+$\beta$ in the top rational path component $U_d^{\mathbb C}$.
+At each degree-$K$ point, summing over its $K$ branches gives
+\[
+ \sum_i|\beta_i|^2=|b_c|^2/K=|a_c|^{-2/K}/K.
+\]
+This proves the equality in
+\eqref{eq:global-positive-residue}.  Its exponents are algebraic;
+after grouping equal exponents, every coefficient is a positive
+real algebraic number.  Lindemann--Weierstrass makes the sum
+nonzero.  In the homogeneous complex case it is already a sum
+of positive real numbers.
+
+By the polynomial path-module input used by FC, the module of
+the actual endpoint path contains $U_d$.  The zero-leaf relation
+expresses its vector in terms of the nonzero-leaf vectors.
+Consequently the nonzero pairing with $\beta$ implies that the
+coefficient functional $\gamma$ is nonzero on some monodromy
+translate of an actual nonzero-leaf vector.  The inserted
+full-history transport theorem identifies this with a negative
+coefficient of the corresponding continued leaf.  All histories
+remain present but have no negative terminal coefficients.
+Rationality of $\widehat G_Q$ would make every such full leaf
+zero, a contradiction.
+The nonzero coefficient has fractional exponent $-1/K$,
+$K\geq2$.  By full local singular extraction it gives a
+fractional singularity in a continued branch difference of the
+transform.  Its $r$th derivative has the nonzero coefficient
+$\prod_{j=0}^{r-1}(-1/K-j)$ at exponent $-1/K-r$.
+The coefficient-insertion identity therefore also gives a
+nonrational mixed coefficient derivative, with the previously
+selected directions held fixed.
+\end{proof}
+
+The same normalization has a direct full-principal-parts interpretation:
+\[
+ \sum_{A(c)=\lambda}\operatorname{Res}_{t=c}
+       \left(\frac{q(t)E(t)}{A'(t)}\,dt\right)
+ =\sum_{\substack{A(c)=\lambda\\K_c=K}}
+       \frac{|a_c|^{-2/K}}K E(c).
+\]
+This follows because $q/A'$ has the prescribed simple pole at a
+degree-$K$ point and is holomorphic at all other points of that
+critical fiber.  Equivalently, the finite-map trace turns this
+residue into the pairing of the two inverse-branch coefficient
+vectors in~\eqref{eq:inserted-conjugate-coefficient}.
+
+This construction completes the global conjugate compatibility
+at a degree-dependent coefficient-insertion order.  It supplies
+an actual nonzero transported coefficient for an inserted
+factorial transform.  It does not infer its vanishing or its
+nonvanishing index from a prescribed finite zero window of
+scalar moments.  A support-sized Strong Factorial theorem still
+requires that finite-window transfer, or an independent argument
+that bounds the canonical scalar contact by the original support.
+\begin{corollary}[A detector for arbitrary complex coefficients]
+\label{cor:complex-weight-cancelled-detector}
+Let $f\in\mathbb C[x,y]$ have total degree $D$, and suppose its
+projective leading polynomial $A$ has a nonzero critical value
+$\lambda$.  Put
+\[
+ r=\deg\gcd(A-\lambda,A')-1\leq\deg A-2.
+\]
+There is a nonzero homogeneous insertion $Q$ of degree $rD$,
+which is a scalar times a product of $r$ fixed directions in
+$\operatorname{span}_{\mathbb C}\{f_D,x\partial_xf_D\}$,
+whose actual factorial transform $\widehat G_Q$ is nonrational.
+The corresponding frozen mixed order-$r$ coefficient derivative
+is nonrational as well.  The constant insertion convention applies
+when $r=0$.
+
+No arithmetic assumption on $f$ is needed.  The selected
+directions can have transcendental coefficients even when $f$
+is algebraic.
+\end{corollary}
+
+\begin{proof}
+Use the notation and construction of
+Theorem~\ref{thm:critical-fiber-conjugate-insertion}, but replace
+the Hermite data at each maximal-degree point by
+\[
+ p(t)\equiv
+ \frac{a_c|a_c|^{-2/K}}{E(c)}(t-c)^{K-2}
+       \pmod{(t-c)^{K-1}},
+ \qquad E(c)=\exp\!\left(\frac{A_1(c)}{D\lambda}\right).
+\]
+The denominator is nonzero because $\lambda\ne0$.
+At smaller-degree critical points prescribe zero class as before.
+The Chinese remainder theorem, homogeneous lift, and factorization
+are unchanged.  Choose all data at the base polynomial and then
+freeze the resulting coefficient directions.
+
+At a degree-$K$ point the unweighted inserted negative coefficient
+is now $\overline{\beta_i}/E(c_i)$ at exponent $-1/K$.
+Since $E(t_i(w))=E(c_i)+O((w-\lambda)^{1/K})$, the entire
+weighted negative coefficient is exactly
+\[
+ \gamma_i=\overline{\beta_i}.
+\]
+All smaller-degree points contribute no negative powers.
+Consequently
+\[
+ \langle\gamma,\beta\rangle
+   =\sum_i|\beta_i|^2>0.
+\]
+The inverse-derivative trace lemma and the actual path-module
+theorem now give a nonzero transported genuine-leaf coefficient,
+using precisely the full retained-history insertion theorem.
+Thus $\widehat G_Q$ is not rational.  Its detected exponent
+$-1/K$ stays fractional and nonzero after $r$ derivatives in
+$w$, which gives the mixed coefficient-derivative conclusion.
+\end{proof}
+
+The preceding algebraic-coefficient construction remains useful
+when the insertion directions must themselves be algebraic: its
+positive exponential sum is certified by Lindemann--Weierstrass.
+The present cancellation instead allows arbitrary complex
+directions.  Neither construction turns the vanishing of a
+finite block of scalar moment values at one coefficient point
+into the vanishing of transverse coefficient derivatives.
+\subsection{A polynomial realization of the top trace projector}
+\label{sec:polynomial-trace-projector}
+
+This construction concerns the unweighted inverse-derivative module.
+Its endpoint-period consequence is stated only for homogeneous
+projective moments; arbitrary lower homogeneous layers are not
+silently discarded.
+
+Let $A\in\mathbb C[t]$ have degree $d\geq2$.  Number its inverse
+branches at a regular base value so that the monodromy at infinity is
+the full cycle.  For each monodromy-invariant periodic block system
+$V_k$, $k\mid d$, $k<d$, choose one polynomial decomposition
+\[
+ A=P_k\circ R_k,\qquad \deg P_k=k,\qquad r_k=\deg R_k=d/k.
+\]
+In particular, include $k=1$, with $R_1=A$, $P_1$ the identity, and
+$r_1=d$.  Thus the one-block projection, which removes the constant
+branch vector, is included.  There are finitely many chosen block
+systems; affine changes of a right factor do not change the operator
+below.
+
+\begin{proposition}[Polynomial trace projection]
+\label{prop:polynomial-trace-projector}
+For a chosen right factor $R$ of degree $r\geq2$, put
+\[
+ T_R(q)(\xi)=\sum_{R(c)=\xi}\frac{q(c)}{R'(c)},\qquad
+ \mathcal P_R(q)(t)=\frac{R'(t)}r T_R(q)(R(t)),
+\]
+initially at regular $\xi$.  Then $T_R(q)$ is a polynomial,
+$\mathcal P_R$ is idempotent and $\mathbb C[A]$-linear, and
+$\deg\mathcal P_R(q)\leq\deg q$ for every nonzero output.
+The finitely many operators $\mathcal P_{R_k}$ commute.  Consequently
+\[
+ \Pi_A=\prod_{k<d}(I-\mathcal P_{R_k})
+\]
+is a degree-nonincreasing $\mathbb C[A]$-linear projection with the
+following exact meaning: at every regular value $w$,
+\[
+ \left(\frac{(\Pi_Aq)(t_i(w))}{A'(t_i(w))}\right)_{i=1}^d
+ =\operatorname{proj}_{U_d}
+   \left(\frac{q(t_i(w))}{A'(t_i(w))}\right)_{i=1}^d.
+\]
+Here $U_d=\bigcap_{k<d}V_k^\perp$ and the projection is with respect
+to the standard bilinear coordinate pairing.  In particular
+$\Pi_A1=1$ and $\Pi_A h(A)=h(A)$ for every polynomial $h$.
+
+There are polynomials $H_k$ such that
+\begin{equation}\label{eq:projector-composition-correction}
+ q-\Pi_Aq=\sum_{k<d}R_k' H_k(R_k).
+\end{equation}
+For each integer $m\geq0$, this gives the homogeneous moment
+identity
+\begin{equation}\label{eq:homogeneous-projector-endpoints}
+ \int_0^1(q-\Pi_Aq)A^m\,dt
+ =\sum_{k<d}\int_{R_k(0)}^{R_k(1)}H_k(u)P_k(u)^m\,du.
+\end{equation}
+Each term on the right is the difference of values of a polynomial
+primitive at the displayed endpoints.
+\end{proposition}
+
+\begin{proof}
+The partial fractions of $q(t)/(R(t)-\xi)$ show that $T_R(q)(\xi)$
+is the coefficient of $t^{-1}$ in its Laurent expansion at infinity.
+If $M=\deg q$, that coefficient is a polynomial in $\xi$ of degree
+at most $\lfloor(M-r+1)/r\rfloor$ when $M\geq r-1$, and is zero
+when $M<r-1$.  Multiplication by $R'$ proves the degree assertion.
+
+For $A=P\circ R$, and a block $R(t_i(w))=\xi$ with $P(\xi)=w$,
+\[
+ \frac{(\mathcal P_Rq)(t_i(w))}{A'(t_i(w))}
+ =\frac1{rP'(\xi)}T_R(q)(\xi)
+ =\frac1r\sum_{j\text{ in the same block}}
+       \frac{q(t_j(w))}{A'(t_j(w))}.
+\]
+This is precisely the coordinate average over that block.  It proves
+idempotence.  Moreover $T_R(Aq)(\xi)=P(\xi)T_R(q)(\xi)$, which
+proves $\mathbb C[A]$-linearity.
+
+In the infinity-cycle numbering, block averaging for $V_k$ is
+averaging over the cyclic subgroup generated by the step $k$.
+Such averaging operators commute; their product for $k,\ell$ is
+the averaging operator for the step $\gcd(k,\ell)$.  Thus all the
+displayed coordinate projectors commute.  Equality on every regular
+fiber implies the corresponding polynomial operators commute.
+Their complementary product is the projection onto the intersection
+of their kernels, which is $U_d$.  Since $T_R(1)=0$ for $r\geq2$,
+this projection fixes $1$ and, by linearity over $\mathbb C[A]$,
+every polynomial in $A$.
+
+Expand $I-\prod_k(I-\mathcal P_{R_k})$ by a finite telescoping sum.
+Every term lies in the image of some $\mathcal P_{R_k}$, and that
+image consists of polynomials $R_k'H(R_k)$.  This proves
+\eqref{eq:projector-composition-correction}.  Substituting
+$u=R_k(t)$ in each polynomial differential proves
+\eqref{eq:homogeneous-projector-endpoints} without any assumption
+that the real interval maps injectively: a polynomial primitive
+makes the endpoint identity path independent.
+\end{proof}
+
+The projection need not preserve the original monomial support or
+its quadratic product space.  It realizes a precise trace-compatible
+completion of insertion numerators, rather than a new coefficient
+direction identity.  Nor does it make an arbitrary weighted vector
+trace-free: multiplying by $\exp(A_1/(DA))$ need not commute with
+the block averages.  For a nonhomogeneous $f$, the lower layers can
+also fail to factor through $R_k$, so the endpoint formula
+\eqref{eq:homogeneous-projector-endpoints} is not asserted for its
+full factorial insertion moments.  Finally, the proposition alone
+does not show that projected quadratic support tests contain the
+specific conjugate coefficient vector used in the FC arithmetic
+pairing.  That global compatibility is separate from the local
+residue-detection theorem.
+% Intermediate proof fragment. No support-sized SFC conclusion is asserted.
+\section{A finite adjoint certificate from a hypothetical zero window}
+
+Let $\mathbb K$ be a field of characteristic zero.  Write
+$\mathcal L(x^a y^b)=a!b!$ and extend $\mathcal L$ linearly over $\mathbb K$.
+For distinct monomials $m_1,\ldots,m_s$, put
+$\mathcal V=\operatorname{span}_{\mathbb K}\{m_1,\ldots,m_s\}$.
+
+\begin{proposition}[Support-dependent adjoint polynomial]
+\label{prop:support-adjoint}
+Suppose $0\ne f=\sum_{i=1}^s c_i m_i\in \mathcal V$, $n\ge1$, and
+\[
+ \mathcal L(f^n)=\mathcal L(f^{n+1})=\cdots=
+ \mathcal L(f^{n+s-1})=0.
+\]
+There exists a nonzero polynomial $P\in\mathbb K[T]$, with
+$\deg P\le s-1$, such that
+\[
+ \mathcal L\bigl(h f^{n-1}P(f)\bigr)=0
+ \qquad(h\in \mathcal V).
+ \tag{A1}
+\]
+Define $H\in\mathbb K[T]$ by $H(0)=0$ and
+$H'(T)=T^{n-1}P(T)$.  Then
+\[
+ \mathcal L(H(f))=\mathcal L(xH(f))=
+ \mathcal L(yH(f))=0.                              \tag{A2}
+\]
+In particular, with $H$ held fixed, $c=(c_1,\ldots,c_s)$ is a critical
+point of the polynomial
+$c'\mapsto\mathcal L\bigl(H(\sum_i c_i'm_i)\bigr)$.
+\end{proposition}
+
+\begin{proof}
+Use row indices $j=0,\ldots,s-1$ and column indices $i=1,\ldots,s$ to
+form the square matrix
+\[
+ A_{ji}=\mathcal L(m_i f^{n+j-1}).
+\]
+Its product with the nonzero coefficient column $c$ is
+\[
+ (Ac)_j=\mathcal L(f^{n+j})=0.
+\]
+Thus $A$ is singular over $\mathbb K$ and has a nonzero left kernel
+vector $\alpha=(\alpha_0,\ldots,\alpha_{s-1})$.
+Taking $P(T)=\sum_{j=0}^{s-1}\alpha_jT^j$ proves (A1).
+Furthermore
+\[
+ H(T)=\sum_{j=0}^{s-1}\frac{\alpha_j}{n+j}T^{n+j},
+\]
+so the original zero window gives $\mathcal L(H(f))=0$.
+The polynomials $x f_x$ and $y f_y$ remain in $\mathcal V$, hence (A1) implies
+\[
+ \mathcal L\bigl(x\partial_xH(f)\bigr)=
+ \mathcal L\bigl(y\partial_yH(f)\bigr)=0.
+\]
+On every monomial, and therefore on every polynomial $g$,
+\[
+ \mathcal L(x\partial_x g)=\mathcal L((x-1)g),\qquad
+ \mathcal L(y\partial_y g)=\mathcal L((y-1)g).       \tag{A3}
+\]
+For example, the first identity reads
+$a\,a!b!=((a+1)!-a!)b!$ on $g=x^a y^b$.
+Applying (A3) to $H(f)$ proves (A2).  Finally the coefficient derivative
+in direction $h\in \mathcal V$ equals $\mathcal L(H'(f)h)$, which vanishes
+by (A1).
+\end{proof}
+
+\begin{proposition}[Quadratic Euler insertion identities]
+\label{prop:euler-quadratic-insertions}
+Under the hypotheses and choices of Proposition~\ref{prop:support-adjoint},
+for every $h\in \mathcal V$ one has
+\[
+ \mathcal L\bigl(H''(f)(xf_x)h\bigr)
+   =\mathcal L\bigl(xH'(f)h\bigr),\qquad
+ \mathcal L\bigl(H''(f)(yf_y)h\bigr)
+   =\mathcal L\bigl(yH'(f)h\bigr).                 \tag{A4a}
+\]
+In particular,
+\begin{align*}
+ \mathcal L\bigl(H''(f)(xf_x)^2\bigr)
+   &=\mathcal L(x^2H(f)),\\
+ \mathcal L\bigl(H''(f)(xf_x)(yf_y)\bigr)
+   &=\mathcal L(xyH(f)),\\
+ \mathcal L\bigl(H''(f)(yf_y)^2\bigr)
+   &=\mathcal L(y^2H(f)).                           \tag{A4}
+\end{align*}
+Equivalently, for arbitrary $a,b\in\mathbb K$,
+\[
+ \mathcal L\bigl(H''(f)(a xf_x+b yf_y)^2\bigr)
+ =\mathcal L\bigl((ax+by)^2H(f)\bigr).             \tag{A5}
+\]
+These are identities of bilinear moments; neither side is asserted to
+vanish or to define a positive form.
+\end{proposition}
+
+\begin{proof}
+Set $E_x=x\partial_x$, $E_y=y\partial_y$.  The weighted form of (A3) is
+\[
+ \mathcal L(hE_xg)
+ =\mathcal L\bigl(((x-1)h-E_xh)g\bigr),
+\]
+and similarly for $y$.  Consequently
+\[
+ \mathcal L(E_x^2g)=\mathcal L((x^2-3x+1)g),\quad
+ \mathcal L(E_xE_yg)=\mathcal L((x-1)(y-1)g).
+ \tag{A6}
+\]
+For (A4a), apply (A3) to $H'(f)h$.  The term
+$\mathcal L(H'(f)E_xh)$ vanishes because $E_xh\in \mathcal V$, and
+$\mathcal L(H'(f)h)=0$ by (A1).  The remaining terms give the first
+identity; the second is identical with $y$.
+The chain rules are
+\[
+ E_x^2H(f)=H''(f)(E_xf)^2+H'(f)E_x^2f,
+\]
+\[
+ E_xE_yH(f)=H''(f)(E_xf)(E_yf)+H'(f)E_xE_yf.
+\]
+Since $E_x^2f,E_xE_yf,E_y^2f\in \mathcal V$, their $H'(f)$ insertions
+vanish by (A1).  Formula (A6), followed by (A2), gives (A4).
+Polarization in $a,b$ gives (A5).
+\end{proof}
+
+\paragraph{Coordinate faces and lower layers.}
+All preceding identities hold for the full polynomial $f$, without dropping
+lower homogeneous layers or excluding a flat projective top.  Over
+$\mathbb C$, in the integral realization
+$\mathcal L(g)=\int_0^\infty\int_0^\infty
+e^{-x-y}g(x,y)\,dx\,dy$, Euler integration by parts has zero coordinate-face
+terms because its $x$ or $y$ prefactor vanishes on the respective face.
+The corresponding ordinary derivative formulas do have face terms.
+Define
+\[
+ B_x(g)=\mathcal L_y(g(0,y)),\qquad
+ B_y(g)=\mathcal L_x(g(x,0)).
+\]
+Exact monomial identities give
+\begin{align*}
+ \mathcal L(\partial_xg)&=\mathcal L(g)-B_x(g),\\
+ \mathcal L(\partial_x^2g)&=\mathcal L(g)-B_x(g)-B_x(\partial_xg),\\
+ \mathcal L(\partial_x\partial_yg)
+   &=\mathcal L(g)-B_x(g)-B_y(g)+g(0,0).             \tag{A7}
+\end{align*}
+Hence the same $H$ satisfies
+\begin{align*}
+ \mathcal L(H''(f)f_x^2)
+   &=-B_x(H(f))-B_x(H'(f)f_x)-\mathcal L(H'(f)f_{xx}),\\
+ \mathcal L(H''(f)f_xf_y)
+   &=-B_x(H(f))-B_y(H(f))+H(f(0,0))
+     -\mathcal L(H'(f)f_{xy}),                     \tag{A8}
+\end{align*}
+with the symmetric $y$ formula as well.  In general $f_{xx}$ and $f_{xy}$
+need not lie in $\mathcal V$, so their last terms cannot be discarded.
+
+\paragraph{What the finite certificate does and does not establish.}
+Proposition~\ref{prop:support-adjoint} gives one polynomial combination
+$P$, of degree at most $s-1$, annihilating every original support direction.
+It does not annihilate those insertions separately at each exponent.
+The quadratic identities provide additional explicit transport constraints,
+not zero values for arbitrary ambient coefficient Hessians.  The original
+equations $\mathcal L(f^n)=\cdots=\mathcal L(f^{n+s-1})=0$ must be retained:
+(A1)--(A8) are necessary consequences, not an equivalent replacement.
+
+Indeed there are genuine nonflat canonical solutions of (A1)--(A8) which
+do not have the original zero window.  Put $r=x^2+y^2$ and
+\[
+ p(r)=r^2-\frac{188}{5}r+\frac{472}{5},\qquad
+ h(r)=\frac{r^3}{3}-\frac{94}{5}r^2+\frac{472}{5}r.
+\]
+The exact moments are $\mathcal L(r)=4$, $\mathcal L(r^2)=56$ and
+$\mathcal L(r^3)=1728$.  Thus
+\[
+ \mathcal L(p(r))=\mathcal L(rp(r))=0,
+ \qquad \mathcal L(h(r))=-\frac{496}{5}.
+\]
+By symmetry $p(r)$ annihilates $1,x^2,y^2$ separately.
+Choose any complex root $z$ of
+\[
+ 5z^3-282z^2+1416z+1488=0,
+\]
+and set $a=-z$, $f=a+r$, $P(T)=p(T-a)$,
+$H(T)=h(T-a)-h(-a)$.  Then $H(0)=0$, $H'=P$ and
+$\mathcal L(H(f))=0$.  Consequently all of (A1)--(A8) hold with $n=1$,
+$s=3$.  The polynomial has nonflat projective top
+$t^2+(1-t)^2$, yet $\mathcal L(f)=4-z\ne0$, because the displayed
+cubic takes the value $2960$ at $z=4$.
+
+Relative exact weighted periods, coefficient-space curvature, and this
+canonical example all prevent an unrestricted insertion-nonvanishing claim.
+A finite-window extension must use the adjoint identities jointly with the
+entire original moment window.
+
+\paragraph{An all-history cyclic consequence of FC.}
+Assume FC(2).  For every nonconstant $f\in\mathbb C[x,y]$, every nonzero
+$P\in\mathbb C[T]$, and every $N\ge0$, some $k\ge N$ satisfies
+\[
+ \mathcal L(f^kP(f))\ne0.                         \tag{A9}
+\]
+To prove this, suppose all such weighted moments vanish and increase $N$
+to at least one if necessary.  Put $g=f^NP(f)$.  For every $m\ge1$,
+\[
+ g^m=P(f)f^{Nm}P(f)^{m-1}
+\]
+is a linear combination of $P(f)f^k$ with $k\ge N$.  Thus
+$\mathcal L(g^m)=0$ for every $m\ge1$, and FC gives $g=0$.
+Since the polynomial ring is a domain and substitution $T\mapsto f$
+is injective for nonconstant $f$, this contradicts $P\ne0$.
+Equivalently, the cyclic pairing
+$(P,Q)\mapsto\mathcal L(P(f)Q(f))$ on $\mathbb C[T]$ is nondegenerate,
+and the raw moment sequence has no eventual linear recurrence with constant
+coefficients.  This is an algebraic consequence of FC, not a new finite
+window bound: for a fixed degree bound on $P$, finitely many moment tests
+separate the polynomial space, but their indices need not be consecutive or
+bounded by the original support size.
+
+\subsection{A common contour weight for all original directions}
+
+The adjoint polynomial also has an exact expression in the insertion
+transport.  Work over $\mathbb C$, let
+$P(T)=\sum_{j=0}^{s-1}\alpha_jT^j$ be the polynomial from
+Proposition~\ref{prop:support-adjoint}, and put
+\[
+ R_{n,P}(w)=\sum_{j=0}^{s-1}
+       \alpha_j\Gamma(D(n+j)+2)w^j.
+\]
+It is nonzero and has degree less than $s$.  Use the same
+normalization index $\sigma=D$ for every original monomial $m_i$,
+including those of smaller degree.  For a large positively oriented
+circle $\Gamma$, the coefficient identity is
+\begin{equation}\label{eq:finite-adjoint-contour}
+ \frac1{2\pi i}\int_\Gamma
+   w^{n-1}R_{n,P}(w)\widehat G_{m_i;D}(w)\,dw
+ =\mathcal L\bigl(m_i f^{n-1}P(f)\bigr)=0
+ \quad(1\le i\le s).
+\end{equation}
+Indeed, the coefficient of $w^{-1}$ comes from index $n+j-1$,
+whose denominator is exactly $\Gamma(D(n+j)+2)$.
+The same polynomial weight therefore annihilates every original
+coefficient direction in the graded family.  Deforming the contour
+expresses these equations in the complete leaf jumps, with the
+contribution at zero retained.  They are period equations; they do
+not assert that any individual leaf germ vanishes.
+
+\section{What the original FC argument already strengthens}
+
+\begin{theorem}[Nonrationality of the normalized nonflat transform]
+\label{thm:nonflat-nonrational}
+Using the nonflat kernel, path-module, and arithmetic results of
+\cite{FC2}, every complex polynomial $f$ with nonconstant projective
+top $A$ has a nonrational transform $\widehat G_f$.
+Equivalently, its gamma-normalized moments admit no eventual
+constant-coefficient linear recurrence.
+\end{theorem}
+
+\begin{proof}
+For algebraic coefficients the revised argument starts from
+rationality throughout.  Rationality annihilates every nonzero full
+leaf, hence every negative coefficient functional on the actual
+path module, which contains $U_d$.
+At a nonzero critical value choose the largest local degree $K$ and
+let $\beta\in U_d\otimes\mathbb C$ be the nonzero coefficient of
+$(w-\lambda)^{1/K-1}$ in $(1/A'(t_i(w)))_i$.
+The weighted coefficient has entries
+$\beta_i\exp(A_1(c_i)/(D\lambda))$.
+Pairing with $\overline\beta$ would give
+\[
+ \sum_i|\beta_i|^2\exp(A_1(c_i)/(D\lambda))=0.
+\]
+After equal exponents are grouped, every coefficient is positive
+and algebraic.  Lindemann--Weierstrass excludes this equality.
+Thus all critical values would have to be zero, and $A=a(t-c)^d$.
+The nonzero endpoint logarithmic coefficient then contradicts
+rationality.  If the endpoint values coincide, equality of their
+coefficients would first force equal algebraic exponents by
+Hermite--Lindemann, and then $A'(0)=A'(1)$, impossible for that
+pure power.  Degree one is included in the endpoint argument.
+
+For a supposed complex counterexample put
+$C_f(z)=\sum_{k\ge0}\mu_kz^k=P(z)/Q(z)$ with $Q(0)=1$ and fixed
+finite degree bounds.  Introduce all coefficients of $f,P,Q$ as
+variables.  The coefficient equations $QC_f=P$ are polynomial over
+$\mathbb Q$ after denominators are cleared.  Invert a nonzero
+coefficient of the nonconstant part of $A$ and one maintaining the
+total degree $D$.  A complex solution gives a proper ideal in this
+finitely generated algebra.  A maximal ideal over
+$\overline{\mathbb Q}$ supplies an algebraic solution preserving
+these nonvanishing conditions, contradicting the algebraic case.
+Noetherianity justifies the same conclusion if the coefficient
+equations are initially written as an infinite list.
+\end{proof}
+
+The nonflat hypothesis is necessary: for $f=c(x+y)^D$,
+$\mu_k=c^k$ and $\widehat G_f=1/(w-c)$.
+This theorem is a strengthened consequence of the existing FC
+mechanism, not a finite-window theorem.
+
+\section{The remaining compatibility problem}
+
+The proved extensions retain three distinct kinds of data: the
+original scalar window, its finite adjoint and Euler insertion
+constraints, and the complete continued leaves of the corresponding
+inserted transforms.  A solution of the contact problem must use
+them together.  The support-dependent local duality and the global
+critical-fiber realization make the required local tests concrete;
+they do not yet show that the scalar window annihilates those tests.
+
+\subsection{Two exact losses of information}
+
+First, for $D\ge2$ the constant translation $f\mapsto f+u$ changes
+neither $A$ nor $A_1$.  The negative critical principal parts used
+by the original FC proof are therefore independent of $u$, as
+proved in Corollary~\ref{cor:translation-invisible-negative-part}.
+The positive Puiseux and logarithmic history data, and their global
+periods, must participate in any argument about $u$-contact.
+
+Second, for any prescribed finite block, adding
+\[
+ R(w)=\sum_{k=n}^{n+r-1}b_kw^{-k-1}
+\]
+to a continued transform changes no nonzero-leaf singularity or
+monodromy jump, but can change all coefficients of that block.
+The added function is single-valued and has its only finite pole
+at zero.  Such a modified function need not be the canonical
+factorial transform of a polynomial with the specified support.
+That realizability restriction is precisely the additional
+information needed; it cannot be recovered from nonzero-leaf
+principal parts alone.
+
+\subsection{Why the coefficient identities cannot be freely differentiated}
+
+Vanishing of a moment value at a coefficient point does not imply
+vanishing of its transverse derivatives.  Even along a curve of
+zeros, a second derivative has the form
+\[
+ k(k-1)\mathcal L(h_v^2f^{k-2})
+       +k\mathcal L(h_{\rm acc}f^{k-1})=0,
+\]
+where $h_{\rm acc}$ is the acceleration of the coefficient curve.
+The second term cannot be removed.  An isolated projective solution
+of the window equations might have only the radial tangent
+direction.  In the local critical algebra $A\equiv\lambda$, so
+radial powers act by scalars and supply no missing nilpotent jets.
+The adjoint construction is a legitimate finite consequence because
+it uses a matrix kernel, not such an invalid differentiation.
+Its explicit counterexample above also shows why it cannot replace
+the original moment equations.
+
+\subsection{Two useful tests for any stronger proposal}
+
+An extension over arbitrary coefficient Artin rings cannot demand
+literal next-moment closure.  For $f=a+bx^2$, put
+$M_k=\mathcal L(f^k)$ and $I=(M_3,M_4)\subset\mathbb Q[a,b]$.
+An exact Groebner calculation gives
+\[
+ M_5\equiv-\frac{25712640}{61}b^5\pmod I,\qquad b^5\notin I.
+\]
+The reduced zero locus is only the origin, but the next moment is
+not zero in the Artin quotient.  Radical consequences and literal
+ideal consequences must be distinguished.
+
+Nor is a nonzero positive polynomial weight sufficient for
+exponential-period nonvanishing.  Let
+\[
+ w(t)=t^2(1-t)^2,\quad q(t)=4it,\quad
+ r(t)=\tfrac14w'(t)-iw(t).
+\]
+Then $r(0)=r(1)=0$ and
+\[
+ (re^q)'=p(t)e^{4it},\qquad
+ p(t)=\tfrac14w''(t)+4w(t)
+       =(t-\tfrac12)^2+4(t-\tfrac12)^4.
+\]
+Thus $p\ge0$ on $[0,1]$, $p\ne0$, yet
+$\int_0^1p(t)e^{4it}\,dt=0$ exactly.
+This does not concern the unweighted EIT I statement in the revised
+source.  It shows that an inserted-period argument must retain
+relative exact forms and endpoint data.
+
+\subsection{A concrete next theorem}
+
+The next step is a compatibility theorem for the canonical inserted
+periods: starting from \eqref{eq:zero-window}, use its single
+degree-$<s$ adjoint polynomial, the Euler and face identities, and
+the full continued insertion kernels to force a forbidden
+trace-conjugate relation.  Such a theorem must retain the contour
+contribution at zero and the original normalization at infinity.
+It must also treat flat tops separately or through the graded
+calculus, since there is no nonzero critical fiber of $A$ there.
+Nonflat pure-power tops $A=a(t-c)^d$, including $d=1$, likewise
+have no nonzero critical fiber.  Their regular-endpoint logarithms
+and finite endpoint compatibility must remain a separate route,
+with any lower homogeneous layers retained.
+
+For projective cubics, a nonzero critical fiber has
+$\mu_\lambda\le2$, so the global conjugate construction requires
+coefficient insertion order at most one.  The remaining cubic
+candidate-index problem therefore concerns finite canonical period
+and endpoint compatibility, not a shortage of local critical test
+directions.  No exclusion of those remaining candidate indices is
+claimed in this note.
+
+The bound \eqref{eq:desired-contact} remains the objective, rather
+than a conclusion.  The results here supply an extension of the
+FC(2) transport machinery with exact support and coefficient data
+on which that objective can now be tested.
+
+\section*{Verification and scope}
+
+The kernel extension and the sparse local theorem were independently
+cross-checked.  The finite adjoint, Euler, and coordinate-face
+identities were checked independently from their monomial formulas.
+The attached exact-arithmetic checks verify representative sparse
+Wronskians, the sharp ramification family, the failure of linear
+residue detection and its quadratic repair, coefficient-normalization
+identities, and the displayed counterexamples.  The trace checks use
+the incomparable decompositions $T_6=T_2\circ T_3=T_3\circ T_2$.
+These computations verify formulas and adversarial examples;
+analytic continuation and universal assertions are justified by
+the proofs, not by numerical sampling.
+
+\begin{thebibliography}{9}
+\bibitem{FC2}
+C. D. Long, revised FC(2) manuscript, supplied source
+\texttt{fc2\_revised.tex}, 7 October 2026.
+The complete-history, actual-path, trace, and arithmetic arguments
+are the starting inputs for this extension; the flat case retains
+the stated EIT I dependency.
+
+\bibitem{PM}
+F. Pakovich and M. Muzychuk,
+\emph{Solution of the polynomial moment problem},
+Proc. London Math. Soc. (3) \textbf{99} (2009), 633--657.
+\url{https://arxiv.org/abs/0710.4085}.
+
+\bibitem{Edo}
+E. Edo and A. van den Essen,
+\emph{The Strong Factorial Conjecture},
+arXiv:1304.3956v2 (2013).
+\url{https://arxiv.org/html/1304.3956v2}.
+\end{thebibliography}
+\end{document}

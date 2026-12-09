@@ -78,3 +78,5 @@ CI runs `make check` with read-only repository permissions and uploads the built
 - `.github/workflows/latex.yml`, `Makefile`, and `requirements.txt` define CI and the local build.
 
 `CITATION.cff` supplies citation metadata. The manuscript and mathematical exposition are licensed under **CC BY 4.0**; code and build tooling are under the **MIT License**. See [LICENSE.md](LICENSE.md).
+
+[October 2026 research sources and verification code](research/2026-10/README.md).
