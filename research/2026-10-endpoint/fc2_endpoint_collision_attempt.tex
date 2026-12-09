@@ -1,0 +1,674 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Endpoint Detection and Collision Equations for FC(2)},pdfauthor={Christopher D. Long}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}\newcommand{\Qb}{\overline{\mathbb Q}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}
+\newcommand{\Lfac}{\mathcal L}\newcommand{\HH}{\widehat G}\newcommand{\CC}{\mathcal C}
+\newcommand{\dd}{\,d}\DeclareMathOperator{\Jac}{Jac}
+\title{Endpoint Detection and Collision Equations for FC(2):\\
+The Cubic Projective Stratum and a Remaining Global Obstruction}
+\author{Christopher D. Long}
+\date{6 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Starting from the exact radial Mittag--Leffler kernel, we separate the
+integer logarithmic contributions of the actual interval endpoints from
+the fractional contributions of interior ramification vertices. This gives
+an endpoint obstruction that survives arbitrary critical-value collisions.
+Together with a direct affine-line asymptotic argument and isolated-critical
+value detection, it excludes every nonflat projective leading polynomial
+of degree at most three, with unrestricted lower homogeneous layers.
+Using EIT I for the flat stratum, this yields FC(2) in total degree at most
+three and, more generally, whenever the projective leading degree is at
+most three. We also derive the full triangular local collision equations,
+including the first three half-integer orders, and prove a rational
+exactness obstruction for the twisted Petrov operator. The all-order
+local equations alone do not imply compositional descent: an explicit
+exact-differential example shows the remaining issue. Unrestricted FC(2)
+is not proved.
+\end{abstract}
+\paragraph{Status and inputs.}
+This is a research proof developed in the present pass, not an independent
+referee report or a kernel-checked formalization. The analytic normalization
+is expanded below from the preceding repair note \cite{Repair}; its discarded
+artificial-arm argument is not an input. The only nonclassical arithmetic
+input is the single-integral corollary of EIT I \cite{EIT}, used solely for
+the flat stratum. The nonflat argument uses Lindemann--Weierstrass.
+The EIT repository input remains commit \texttt{d5ae8f9}; ongoing work on
+Paper V in another context is not presumed proved or incorporated.
+No historical priority claim or repository change is made.
+
+\section{Setup, algebraic reduction, and the kernel}
+For $f\in\C[x,y]$ of exact total degree $D\ge1$, write
+\[
+ P(t,r)=f(rt,r(1-t))=\sum_{j=0}^{D}A_j(t)r^{D-j},
+ \qquad A=A_0,\qquad \deg A_j\le D-j.
+\]
+The factorial functional and normalized transform are
+\begin{align}
+ \Lfac(x^ay^b)&=a!b!,&
+ M_n&=\frac{\Lfac(f^n)}{\Gamma(Dn+2)},\\
+ G(s)&=\sum_{n\ge0}M_ns^n,&
+ \HH(w)&=w^{-1}G(w^{-1}).\label{eq:normalization}
+\end{align}
+Since $dx\,dy=r\,dr\,dt$ on the positive quadrant,
+\begin{equation}\label{eq:radial}
+ \Lfac(f^n)=\int_0^1\int_0^\infty e^{-r}rP(t,r)^n\dd r\dd t.
+\end{equation}
+Thus all positive moments vanishing means exactly $\HH(w)=1/w$ near
+infinity. Put
+\begin{equation}\label{eq:kernel}
+ \CC(w,t)=\frac1w\int_0^\infty e^{-r}r
+ E_{D,2}\!\left(\frac{P(t,r)}w\right)\dd r,
+ \qquad E_{D,2}(z)=\sum_{n\ge0}\frac{z^n}{\Gamma(Dn+2)}.
+\end{equation}
+For sufficiently large $w$, normal convergence gives
+$\HH(w)=\int_0^1\CC(w,t)\,dt$.
+
+\begin{lemma}[Algebraic reduction with projective-degree constraints]\label{lem:specialize}
+A nonzero complex counterexample of exact degree $D$ and exact projective
+leading degree $d=\deg A$ would give a counterexample over $\Qb$ with the
+same two degrees. The same holds with the normalized flat top $A=1$ imposed.
+\end{lemma}
+\begin{proof}
+The equations $\Lfac(f^n)=0$ are polynomial equations over $\Q$ in the
+finitely many coefficients of $f$. The conditions on $A$ are linear
+coefficient equations, together with the nonvanishing of its specified
+leading coefficient. Normalize that coefficient to $1$, which preserves
+moment vanishing, or add a variable inverting it. The resulting ideal over
+$\Qb$ is proper because it has the assumed complex zero. The weak
+Nullstellensatz gives an algebraic zero of the entire ideal. Exact degree
+is retained by the fixed nonzero top coefficient. This is the usual
+algebraic reduction of \cite[Remark 4.5]{FC}, with the additional linear
+constraints retained.
+\end{proof}
+
+\begin{lemma}[Local kernel and continuation]\label{lem:kernel}
+Near $w=A(t)\ne0$, on a slit neighborhood,
+\begin{equation}\label{eq:local}
+ \CC(w,t)=\frac{E(t)}{w-A(t)}
+       +B(w,t)\log(w-A(t))+H(w,t),
+ \qquad E(t)=\exp\!\left(\frac{A_1(t)}{DA(t)}\right),
+\end{equation}
+where $B,H$ are jointly holomorphic. The residue is $E(t)$ on continued
+branches. For fixed $t$, continuation is possible away from $0,A(t)$,
+locally uniformly where $A\ne0$. Near a zero of $A$, the original kernel
+converges normally for $w$ on compact subsets away from zero.
+\end{lemma}
+\begin{proof}
+The root-of-unity identity is
+\[
+ E_{D,2}(X^D)=\frac1{DX}\sum_{k=0}^{D-1}\omega^{-k}e^{\omega^kX}
+             -C_{D,1}(X),\qquad \omega=e^{2\pi i/D},
+\]
+where $C_{D,1}=0$ for $D\ge2$ and $C_{1,1}=X^{-1}$. Split the radial
+integral at a large $R$ before applying it. The compact piece stays in its
+entire Mittag--Leffler form. On the tail use
+\[
+ \Phi_t(r)=\left(P(t,r)/A(t)\right)^{1/D}
+ =r+p_1(t)+O(r^{-1}),\qquad p_1=\frac{A_1}{DA},
+\]
+and its convergent exterior inverse $\chi(t,Y)=Y-p_1(t)+O(Y^{-1})$.
+With $\lambda=(A(t)/w)^{1/D}$ near $1$, the only potentially singular
+root summand is
+\[
+ \frac{\lambda^{D-1}}{DA(t)}\int e^{-(1-\lambda)Y}
+ F(t,Y)\dd Y,
+ \qquad F=e^{Y-\chi}\frac{\chi}{Y}\partial_Y\chi.
+\]
+Here $F=E(t)+O(Y^{-1})$ has a convergent Laurent expansion, uniformly on a
+small complex $t$-neighborhood. An exterior-ray deformation changes the
+integral by a function holomorphic in $\lambda$. Termwise Laplace
+transformation gives
+\[
+ \int e^{-\eta Y}F(t,Y)\dd Y
+ =\frac{E(t)}\eta+\widetilde B(t,\eta)\log\eta
+                          +\widetilde H(t,\eta),\qquad \eta=1-\lambda.
+\]
+As $\eta=(w-A)/(DA)+O((w-A)^2)$, the residue in \eqref{eq:local} is
+exactly $E(t)$.
+
+This calculation provides continuation rather than only asymptotics.
+Choose the start of the common ray beyond the convergence radius of the
+Laurent series. The Laplace transforms of $Y^{-m}$, $m\ge1$, have logarithmic
+coefficients $(-1)^m\eta^{m-1}/(m-1)!$; the remaining terms are entire.
+The integration-by-parts recurrence bounds their sum on compact
+$\eta$-sets by a geometric series and a factorially convergent series.
+Thus they continue normally on the universal cover of $\eta\ne0$.
+The root summands have exceptional values $\lambda=\omega^{-k}$, which
+all correspond to $w=A(t)$, in addition to $w=0$. Permutation of root
+summands and logarithmic changes add no pole at the diagonal.
+
+Finally, close to a zero of $A$ and with $w$ away from zero,
+\[
+ |P(t,r)/w|^{1/D}\le |A(t)/w|^{1/D}r+C(1+r)^{1-1/D}
+\]
+for $D>1$, with a bounded second term for $D=1$. Make the first coefficient
+less than $1/2$. The factor $e^{-r}$ dominates the remaining sublinear
+exponential growth of the Mittag--Leffler function. This gives the claimed
+normal convergence, including along any fixed compact continuation path
+in $w$ away from zero once $t$ is sufficiently close to the zero of $A$.
+\end{proof}
+
+\paragraph{Actual tree, not artificial-arm isolation.}
+Choose a star $T$ joining a regular center to all critical values of $A$,
+$A(0),A(1)$, and $0$, with these marked values as leaves. Its full inverse
+image is a tree, and its unique simple path $\mu$ from $0$ to $1$ is the
+polynomial inverse-tree construction of \cite[Section 2.1]{PM}.
+For initially large $w$, deform the interval to $\mu$. Edgewise change of
+variables gives
+\begin{equation}\label{eq:tree}
+ \HH(w)=\sum_e\int_e\sum_i n_{e,i}
+ \frac{\CC(w,t_i(u))}{A'(t_i(u))}\dd u,
+ \qquad n_{e,i}\in\{0,1,-1\}.
+\end{equation}
+Lemma~\ref{lem:kernel} continues this expression to the complement of $T$.
+At a genuine nonzero leaf $v$, edges away from $v$ are holomorphic in a
+neighborhood of $v$ on the chosen continuation. On the edge incident to
+$v$, every branch over $v$ is retained. No equality of independently
+transported holomorphic arm branches is inferred at the regular center.
+
+\section{The full local collision equations}
+Set $z=w-v$ and $x=u-v$ on a short straight terminal edge at a nonzero
+leaf. Include orientations in the coefficients and write the pushed-forward
+pole and logarithmic densities as
+\begin{align}
+ a(x)&=\sum_i n_i\frac{E(t_i(v+x))}{A'(t_i(v+x))}
+       =\sum_{\alpha>-1}a_\alpha x^\alpha,\\
+ b(z,x)&=\sum_i n_i\frac{B(v+z,t_i(v+x))}{A'(t_i(v+x))}
+       =\sum_{p\ge0,\,\beta>-1}b_{p,\beta}z^p x^\beta.
+\end{align}
+These are convergent Puiseux series with a common bounded denominator.
+Define the singular germs, modulo functions holomorphic at $0$, by
+\[
+ S_\alpha(z)=
+ \begin{cases}
+ \displaystyle\frac{\pi(-z)^\alpha}{\sin(\pi\alpha)},&\alpha\notin\mathbb Z,\\[2mm]
+ z^\alpha\log(-z),&\alpha\in\mathbb Z_{\ge0}.
+ \end{cases}
+\]
+\begin{proposition}[All-order triangular formula]\label{prop:allorder}
+The complete nonmeromorphic part of the leaf integral is
+\begin{equation}\label{eq:allorder}
+ \sum_{\alpha>-1}\rho_\alpha S_\alpha(z),\qquad
+ \boxed{\displaystyle
+ \rho_\alpha=a_\alpha+
+ \sum_{\substack{p\ge0,\,\beta>-1\\p+\beta+1=\alpha}}
+ \frac{b_{p,\beta}}{\beta+1}.}
+\end{equation}
+Consequently rationality of the full transform forces every $\rho_\alpha=0$.
+For half-integer sectors the first three equations are
+\begin{align}
+ \rho_{-1/2}&=a_{-1/2},\label{eq:half1}\\
+ \rho_{1/2}&=a_{1/2}+2b_{0,-1/2},\label{eq:half2}\\
+ \rho_{3/2}&=a_{3/2}+\tfrac23b_{0,1/2}+2b_{1,-1/2}.\label{eq:half3}
+\end{align}
+For the first integer orders, $\rho_0=a_0$,
+$\rho_1=a_1+b_{0,0}$, and $\rho_2=a_2+\tfrac12b_{0,1}+b_{1,0}$.
+\end{proposition}
+\begin{proof}
+Direct integration or analytic continuation of the beta integral gives
+\[
+ \int_0^\epsilon\frac{x^\alpha}{z-x}\dd x\equiv S_\alpha(z).
+\]
+Differentiation in $z$ then gives
+\[
+ \int_0^\epsilon x^\beta\log(z-x)\dd x
+       \equiv \frac{S_{\beta+1}(z)}{\beta+1}.
+\]
+Here and below $\equiv$ means equality modulo a holomorphic germ; the
+integration constant is holomorphic. Also
+$z^p S_\gamma(z)=S_{\gamma+p}(z)$. Summation gives \eqref{eq:allorder}.
+Normal convergence on smaller disks follows from the convergent density
+series; alternatively the same argument to each finite order, with a
+bounded remainder, establishes every coefficient separately. Holomorphic
+kernel terms integrate to holomorphic germs, since all density exponents
+are greater than $-1$. The fractional powers and integer logarithms are
+independent modulo meromorphic germs, so rationality forces all displayed
+coefficients to vanish.
+\end{proof}
+
+\subsection{Explicit second coefficient at a Morse vertex}
+Write locally, using $s=t-c$,
+\[
+ A(c+s)=v+a s^2+b s^3+c_4s^4+\cdots,\qquad a\ne0,
+ \qquad R(t)=\frac{A_1(t)}{DA(t)}.
+\]
+Choose a square root of $a$ and set
+\[
+ u_1=a^{-1/2},\qquad u_2=-\frac{b}{2a^2},\qquad
+ u_3=\frac{5b^2-4ac_4}{8a^{7/2}}.
+\]
+The inverse branches are $c\pm u_1x^{1/2}+u_2x\pm u_3x^{3/2}+\cdots$.
+For an interior visit, let $\sigma=\pm1$ be its orientation. Put
+$R_j=R^{(j)}(c)$ and
+\[
+ p_2(c)=\frac{A_2(c)}{Dv}-\frac{D-1}{2}R_0^2.
+\]
+Expansion of a primitive of $e^{R(t)}dt$ gives
+\begin{align}
+ a_{-1/2}&=\sigma e^{R_0}u_1,\\
+ a_{1/2}&=\sigma e^{R_0}
+ \left(3u_3+3R_1u_1u_2+\tfrac12(R_2+R_1^2)u_1^3\right).
+\end{align}
+Radial reversion gives the diagonal logarithmic coefficient
+\[
+ B(A(t),t)=-\frac{e^{R(t)}}{DA(t)}\bigl(p_2(t)-R(t)\bigr),
+\]
+so
+\begin{equation}\label{eq:morse2}
+ \boxed{\displaystyle
+ \rho_{1/2}=\sigma e^{R_0}
+ \left(3u_3+3R_1u_1u_2+\tfrac12(R_2+R_1^2)u_1^3
+       -\frac{2u_1}{Dv}(p_2(c)-R_0)\right).}
+\end{equation}
+For a packet, sum these expressions over all active vertices at the value
+$v$. Equation \eqref{eq:half3} gives the next order without suppressing its
+$w$-derivative contribution. In particular $A_2(c)$ enters
+\eqref{eq:morse2} with nonzero coefficient
+$-2\sigma e^{R_0}/(D^2v^2\sqrt a)$: the second equation is not an equality
+of the $A_1$-jets alone.
+
+\section{Endpoint detection despite interior critical collisions}
+\begin{lemma}[Interior vertices have no integer logarithmic sector]\label{lem:integer}
+The contribution from an interior ramification vertex of $\mu$ has no
+integer-power logarithmic terms at its nonzero critical value, regardless
+of its ramification index or other vertices over that value.
+\end{lemma}
+\begin{proof}
+Choose an analytic local coordinate $\tau$ with $A(t)=v+\tau^k$ and write
+$t=\psi(\tau)$. For any jointly holomorphic amplitude $Q(w,t)$, a primitive
+of $Q(w,\psi(\tau))\psi'(\tau)d\tau$ has the convergent expansion
+$\sum_{n\ge1}q_n(w)\tau^n$. The pushed-forward density on branch $\zeta$
+is therefore
+\[
+ \sum_{n\ge1}\frac nk q_n(w)\zeta^n x^{n/k-1}.
+\]
+At an interior vertex the simple path uses two distinct incident branches
+with opposite signs. The coefficient becomes a multiple of
+$\zeta_i^n-\zeta_j^n$, which vanishes whenever $k$ divides $n$.
+Thus no integral exponent of $x$ occurs. Apply this both to $Q=E$ and to
+$Q=B$. Formula \eqref{eq:allorder} preserves fractional parts of exponents,
+so neither density produces an integer-power logarithm. The holomorphic
+remainder produces none either. Summing over different interior vertices
+does not change this conclusion.
+\end{proof}
+
+\begin{theorem}[The actual-endpoint logarithm]\label{thm:endpoint}
+Let $v\ne0$ and suppose every actual endpoint $p\in\{0,1\}$ with $A(p)=v$
+is unramified. Then the coefficient of $\log(w-v)$ with power $(w-v)^0$
+in the complete transform is
+\begin{equation}\label{eq:endlog}
+ \boxed{\displaystyle
+ L_v=\sum_{\substack{p\in\{0,1\}\\A(p)=v}}
+ \epsilon_p\frac{\exp(A_1(p)/(Dv))}{A'(p)},
+ \qquad \epsilon_0=1,\quad\epsilon_1=-1.}
+\end{equation}
+Interior critical-value collisions cannot alter this coefficient.
+\end{theorem}
+\begin{proof}
+At a regular endpoint, the constant term of the pole density is
+$\epsilon_p E(p)/A'(p)$. The logarithmic remainder begins at order
+$(w-v)\log(w-v)$. Lemma~\ref{lem:integer} excludes all interior contributions
+to the integer logarithmic sector. Edges away from $v$ are holomorphic on
+the chosen continuation. This proves \eqref{eq:endlog} for the full
+transform, not just the Cauchy part.
+\end{proof}
+
+\begin{corollary}\label{cor:endpoint}
+A counterexample cannot have a regular endpoint $p$ with $A(p)\ne0$ and
+$A(p)\ne A(1-p)$. Over $\Qb$, if both endpoints are regular and
+$A(0)=A(1)=v\ne0$, a counterexample must satisfy
+\begin{equation}\label{eq:endconditions}
+ A'(0)=A'(1),\qquad A_1(0)=A_1(1).
+\end{equation}
+\end{corollary}
+\begin{proof}
+In the first case \eqref{eq:endlog} has just one nonzero summand. In the
+second, its vanishing is an algebraic linear relation between two
+exponentials of algebraic numbers. Lindemann--Weierstrass forces the
+exponents equal; their algebraic coefficients must then be equal as well.
+\end{proof}
+
+With $p_2(t)=A_2(t)/(DA(t))-(D-1)R(t)^2/2$ for $D\ge2$
+(and $p_2=0$ for $D=1$), the next regular-endpoint logarithmic coefficient
+is the oriented value
+\[
+ e^{R(p)}\left[\frac{R'(p)}{A'(p)^2}-\frac{A''(p)}{A'(p)^3}
+     -\frac{p_2(p)-R(p)}{DvA'(p)}\right].
+\]
+Consequently, under \eqref{eq:endconditions}, writing $d_0=A'(0)=A'(1)$
+and $\Delta Q=Q(0)-Q(1)$, its cancellation requires
+\begin{equation}\label{eq:endsecond}
+ d_0^2\Delta A_2=Dv\,d_0\Delta A_1'-D^2v^2\Delta A''.
+\end{equation}
+This illustrates again that later conditions mix different homogeneous
+layers rather than forcing separate equality of all their jets.
+
+\section{Direct nonvanishing for an affine-line projective image}
+\begin{lemma}[Uniform radial limit and bound]\label{lem:radiallimit}
+On compact sets where $A\ne0$,
+\[
+ T_n(t):=\frac1{\Gamma(Dn+2)}\int_0^\infty e^{-r}rP(t,r)^n\dd r
+ =A(t)^n\bigl(e^{A_1(t)/(DA(t))}+o(1)\bigr),
+\]
+with uniform error in the parenthesis. If $|A|\le R_*>0$ and
+$|A_j|\le M_j$, then
+\[
+ |T_n(t)|\le R_*^n\exp\!\left(\sum_{j=1}^DM_j/R_*\right).
+\]
+\end{lemma}
+\begin{proof}
+Put $K=\sum k_j$ and $J=\sum jk_j$. In the exact multinomial expansion,
+the coefficient multiplying $A^{n-K}\prod_j(A_j^{k_j}/k_j!)$ is
+\[
+ C_{n,\boldsymbol k}=
+ \frac{n!}{(n-K)!}\frac{\Gamma(Dn-J+2)}{\Gamma(Dn+2)},\qquad K\le n.
+\]
+It is at most $1$: the $J$ descending factors in the reciprocal gamma
+quotient include $K$ factors dominating $n,n-1,\ldots,n-K+1$, and all
+remaining factors are at least $1$. For fixed $\boldsymbol k$,
+$C_{n,\boldsymbol k}\sim D^{-J}n^{K-J}$. Only $k_2=\cdots=k_D=0$
+survive in the limit after division by $A^n$. The summable majorant
+$\prod (M_j/\min|A|)^{k_j}/k_j!$ gives uniform dominated convergence,
+with limiting exponential. The same bound before division, replacing
+$|A|$ by $R_*$, gives the second assertion.
+\end{proof}
+
+\begin{theorem}[Affine-line projective image over $\Qb$]\label{thm:line}
+Let $f\in\Qb[x,y]$, with nonconstant $A$. If $A([0,1])$ lies in an affine
+line in $\C$, then two consecutive sufficiently large factorial moments
+cannot both vanish.
+\end{theorem}
+\begin{proof}
+Write $A=b+aH$ with $a\ne0$, $a,b\in\Qb$, and
+$H\in(\Qb\cap\R)[t]$ nonconstant. This representation follows by dividing
+the nonconstant coefficients of $A$ by any one nonzero such coefficient;
+the line hypothesis makes all ratios real. Let $h_-,h_+$ be the two
+extreme values of $H$ on $[0,1]$ and $M=\max|A|>0$. Strict convexity of
+$h\mapsto|b+ah|^2$ shows that every maximum-modulus value of $A$ is one of
+$c_\pm=b+ah_\pm$.
+
+There are finitely many maximum points $t_j$, all algebraic. At one of
+them write, in an inward coordinate at an endpoint,
+\[
+ H(t)=h_\pm+\varepsilon_\pm u_j|t-t_j|^{k_j}
+                       +O(|t-t_j|^{k_j+1}),\qquad u_j>0.
+\]
+Here $u_j$ is algebraic, and an interior $k_j$ is even. For a fixed dominant
+value $c$, this becomes $A(t)/c=1-\gamma_c u_j|t-t_j|^{k_j}+\cdots$,
+where $\Re\gamma_c>0$ and the same $\gamma_c$ applies at all its points.
+The strict inequality follows because the derivative of the strictly
+convex modulus square into the interval at a maximal endpoint is negative.
+
+Let $k$ be the largest $k_j$. Lemma~\ref{lem:radiallimit}, ordinary Laplace
+scaling at these finitely many points, and its exponentially smaller bound
+away from them give
+\[
+ M_n=\Gamma(1+1/k)n^{-1/k}\sum_{c\in\mathcal C}C_c c^n
+                      +o(M^n n^{-1/k}),
+\]
+where $\mathcal C$ contains one or two distinct values of modulus $M$ and
+\[
+ C_c=\gamma_c^{-1/k}\sum_{j:\,A(t_j)=c,\,k_j=k}
+ \nu_j u_j^{-1/k}\exp\!\left(\frac{A_1(t_j)}{Dc}\right).
+\]
+The multiplicity $\nu_j$ is $1$ for an endpoint and $2$ for an interior
+point. Uniform relative error in Lemma~\ref{lem:radiallimit} is sufficient:
+its integral is bounded by $o(1)$ times the usual absolute Laplace estimate.
+
+All exponents here are algebraic. After equal exponents are grouped,
+the coefficients inside the sum are positive real algebraic numbers.
+Lindemann--Weierstrass therefore gives $C_c\ne0$. If there are two terms,
+the matrix with rows $(1,1)$ and $(c_-/M,c_+/M)$ is invertible. Applied to
+two consecutive normalized expressions, it gives a uniform positive lower
+bound for at least one, contradicting simultaneous zeros once the error
+is small. The one-term case is immediate.
+\end{proof}
+
+\section{Closing the cubic projective stratum}
+We record the local critical-point detection used here, including its
+scope, rather than invoke the failed global nonflat theorem.
+\begin{lemma}[A single active critical point over a nonzero value]\label{lem:isolated}
+If the inverse-tree path $\mu$ uses a critical point $c$, $v=A(c)\ne0$,
+and no other critical point over $v$, then $\HH$ is not rational.
+\end{lemma}
+\begin{proof}
+Write $A(c+s)=v+a s^k+\cdots$. On branch $\zeta$, the leading inverse
+density is
+\[
+ E(c)a^{-1/k}\zeta x^{1/k-1}/k.
+\]
+An interior visit takes the
+difference of two distinct roots of unity, hence has nonzero coefficient;
+an actual endpoint uses a single nonzero coefficient. The resulting
+nonzero fractional power has exponent $1/k-1<0$. Logarithmic remainders
+start one power later, and regular endpoints contribute at most logarithms.
+No other active critical point at $v$ can cancel the fractional term.
+\end{proof}
+
+\begin{corollary}[Separated nonzero critical values]\label{cor:separated}
+If all critical values of $A$ are nonzero and different critical points
+have different values, then $\HH$ is not rational, with arbitrary lower
+layers.
+\end{corollary}
+\begin{proof}
+If $\mu$ meets a critical point, apply Lemma~\ref{lem:isolated}. Otherwise
+it stays in one lifted star. Its distinct endpoints then lie over distinct
+leaves and are regular. At least one endpoint value is nonzero, so
+Corollary~\ref{cor:endpoint} applies. This reestablishes the separated
+case of \cite{Repair} using genuine leaves only.
+\end{proof}
+
+\begin{theorem}[Nonflat projective degree at most three]\label{thm:cubic}
+Let $0\ne f\in\C[x,y]$ have exact degree $D$. If
+\[
+ 1\le \deg\bigl(f_D(t,1-t)\bigr)\le3,
+\]
+then $\Lfac(f^n)\ne0$ for some $n\ge1$. There is no restriction on any
+lower homogeneous layer.
+\end{theorem}
+\begin{proof}
+Assume a counterexample and use Lemma~\ref{lem:specialize} to work over
+$\Qb$, preserving the projective degree. All uses of
+Corollary~\ref{cor:endpoint} and Theorem~\ref{thm:line} below are therefore
+arithmetic applications with algebraic data.
+
+\emph{Degree one.} The image of an affine polynomial on the real interval
+is an affine line, so Theorem~\ref{thm:line} applies.
+
+\emph{Degree two.} There is one critical point. If its value is nonzero,
+Corollary~\ref{cor:separated} applies. Otherwise $A=a(t-c)^2$.
+If its two endpoint values differ, at least one is nonzero and regular;
+Corollary~\ref{cor:endpoint} excludes it. If the values agree, they are
+nonzero and regular, but $A'(1)-A'(0)=2a\ne0$, again a contradiction.
+
+\emph{Degree three.} For distinct critical points $c_1,c_2$ and leading
+coefficient $a$,
+\[
+ A(c_2)-A(c_1)=-\frac a2(c_2-c_1)^3\ne0.
+\]
+Thus two distinct critical points never have the same value. If no
+critical value is zero, Corollary~\ref{cor:separated} applies, including
+the possible single critical point of ramification three.
+
+Suppose a critical value is zero. If an actual endpoint has a nonzero
+critical value, it is the sole critical point over that value and
+Lemma~\ref{lem:isolated} applies. We may therefore assume all nonzero
+endpoint values occur at regular endpoints. If $A(0)\ne A(1)$, a nonzero
+regular endpoint has a value different from the other endpoint, contrary
+to Corollary~\ref{cor:endpoint}.
+
+If $A(0)=A(1)=0$, a cubic with a repeated root and with roots $0,1$ must
+be $a t^2(t-1)$ or $a t(t-1)^2$. Both have affine-line image, so
+Theorem~\ref{thm:line} applies. If instead $A(0)=A(1)=v\ne0$, both
+endpoints are regular. Their derivatives must agree by
+\eqref{eq:endconditions}. Writing $A=a t^3+b t^2+c t+v$, these two
+equalities give
+\[
+ b=-\frac32a,\qquad c=\frac12a,
+ \qquad A(t)=v+a\left(t^3-\frac32t^2+\frac12t\right).
+\]
+Its image is an affine line, so Theorem~\ref{thm:line} gives the final
+contradiction. All cases have been covered.
+\end{proof}
+
+\begin{corollary}[Adding the flat stratum via EIT I]\label{cor:final}
+Using the EIT I single-integral theorem, FC(2) holds for every nonzero
+$f$ with
+\[
+ \deg\bigl(f_D(t,1-t)\bigr)\le3.
+\]
+In particular, it holds in total degree at most three. For $D\ge3$ it
+holds whenever
+\[
+ f_D=(x+y)^{D-3}H_3(x,y)
+\]
+for a nonzero homogeneous cubic $H_3$.
+\end{corollary}
+\begin{proof}
+The nonflat cases are Theorem~\ref{thm:cubic}; a nonzero constant $f$ is
+immediate. If $A$ is constant, scale to $A=1$ and specialize algebraically
+while retaining this top. Lemma~\ref{lem:radiallimit} gives
+\[
+ \lim_{n\to\infty}M_n=\int_0^1e^{A_1(t)/D}\dd t.
+\]
+If $A_1$ is constant this is a nonzero exponential. Otherwise it is nonzero
+by the EIT I corollary for polynomial exponent, endpoints $0,1$, and
+parameter $1$. Thus all moments cannot vanish. Finally,
+$\deg A=D-\operatorname{ord}_{x+y}(f_D)$, by dehomogenizing in the
+chart $x+y=1$, which gives the stated homogeneous-factor formulation.
+\end{proof}
+
+\section{Why these equations do not yet close the unrestricted problem}
+\subsection{An exact all-order cancellation, without zero densities}
+For $g(x)=\sqrt x$, the identity
+\begin{equation}\label{eq:exacttoy}
+ -\frac{\sqrt x}{z-x}+\frac1{2\sqrt x}\log(z-x)
+       =\frac{d}{dx}\bigl(\sqrt x\log(z-x)\bigr)
+\end{equation}
+gives
+\[
+ \int_0^\epsilon\left[-\frac{\sqrt x}{z-x}
+       +\frac1{2\sqrt x}\log(z-x)\right]\dd x
+       =\sqrt\epsilon\log(z-\epsilon).
+\]
+The right side is holomorphic near $z=0$. Both densities are nonzero,
+but every nonmeromorphic coefficient vanishes. In particular,
+$\rho_{1/2}=-1+2(1/2)=0$ exactly. The same construction works with any
+convergent Puiseux $g$ vanishing at $0$.
+
+This is not asserted to come from a factorial counterexample. It proves
+that the abstract inference ``all local collision coefficients vanish,
+therefore the branch densities agree or descend through one polynomial''
+is false without additional structure. Actual exact-differential and
+boundary relations must be quotiented first. Neither extra terms of the
+same calculation nor an abstract orbit theorem remove this issue.
+
+\subsection{A global algebraic obstruction to rational exactness}
+There is nonetheless a useful constraint on a possible global exactness
+mechanism. Put
+\[
+ V=\partial_x-\partial_y,\qquad
+ \mathcal D_f u=\Jac(u,f)+uVf,
+ \qquad \Jac(u,f)=u_xf_y-u_yf_x.
+\]
+\begin{proposition}[Rational exactness forces a pure-power top]\label{prop:exactness}
+Let $D\ge2$ and $A$ be nonconstant. If a rational function $u\in\C(x,y)$
+satisfies $\mathcal D_f u=1$, then
+\[
+ A(t)=a(t-c)^d\quad(a\ne0,\ d\ge1).
+\]
+In particular, if $A$ has a nonzero critical value, no such rational
+primitive exists, irrespective of the lower layers.
+\end{proposition}
+\begin{proof}
+Let $h$ be an irreducible pole divisor of $u$. If $h$ did not divide
+$\Jac(h,f)$, the Hamiltonian derivative $\Jac(u,f)$ would have pole
+order one greater than $uVf$, contrary to the equation. Hence the curve
+$h=0$ is invariant under the Hamiltonian derivation. If its induced
+derivation on the curve is nonzero, its constants are $\C$, and the
+restriction of $f$ is constant. If the derivation is zero on the curve,
+both partial derivatives of $f$ vanish there, so the restriction of $df$
+is zero and again $f$ is constant. Thus $h$ divides some $f-c_h$.
+
+Choose a nonzero polynomial $Q$ such that $U=Q(f)u$ is polynomial.
+Since $\mathcal D_f(Q(f)u)=Q(f)\mathcal D_fu$, we have
+$\mathcal D_fU=Q(f)$. Let $m=\deg U$ and $k=\deg Q$. The nonflat condition
+means $Vf_D\ne0$. The top degree of $\mathcal D_fU$ is therefore
+$m+D-1$, supplied by $U_mVf_D$; its Jacobian term has degree at most
+$m+D-2$. Since $D\ge2$, $k\ge1$, and comparison of leading forms gives
+\[
+ U_mVf_D=q_kf_D^k.
+\]
+In radial-projective coordinates, $Vf_D=r^{D-1}A'(t)$, hence
+\[
+ U_m(t,1-t)A'(t)=q_kA(t)^k.
+\]
+Therefore $A'$ divides a power of $A$. All roots of $A'$ are roots of $A$.
+If $A$ had $s$ distinct roots, their multiplicities in $A'$ would sum to
+$d-s$, whereas $\deg A'=d-1$. Thus $s=1$, proving the assertion.
+\end{proof}
+
+The proposition is not a proof of FC(2). Vanishing of the single selected
+period has not been shown to imply rational exactness. It is possible for
+a nonzero cohomology class to pair to zero with one cycle or a proper
+monodromy subspace. Paper V's rooted-orbit argument requires the actual
+relative representation and verified observability. These have not been
+established universally for the radial cover $z^D=f(x,y)$ with its
+exponential twist and boundary/infinity data.
+
+\paragraph{The remaining precise problem.}
+For projective degree at least four, prove that an identically vanishing
+factorial period cannot lie in a proper unobserved relative subspace whose
+local packets are killed by exact-differential relations; or classify such
+subspaces and give a descent that retains both the measure and the actual
+chain. Plain polynomial substitution is not enough: if $u=R(t)$, then
+$dt=du/R'(t)$, the image path changes, and new algebraic weights appear.
+Those weighted problems are not automatically instances of unweighted
+FC(2). The equations \eqref{eq:allorder}, endpoint constraints, and
+Proposition~\ref{prop:exactness} constrain this task but do not prove the
+required universal bridge.
+
+\paragraph{Verification record.}
+The accompanying SymPy script verifies the cubic coefficient equations,
+the difference of cubic critical values, the Morse inverse-branch
+normalization, the explicit second-layer coefficient, the exact cancellation
+\eqref{eq:exacttoy}, and twelve radial/factorial identities. These are exact
+algebraic checks, not formal verification of analytic continuation or EIT.
+The note was compiled and its PDF rendered for layout inspection. The
+unrestricted theorem remains unproved in this attempt.
+
+\begin{thebibliography}{9}
+\bibitem{FC} A. van den Essen, D. Wright and W. Zhao,
+\emph{On the Image Conjecture}, J. Algebra \textbf{340} (2011), 211--224.
+\href{https://arxiv.org/abs/1008.3962}{arXiv:1008.3962v2}, especially
+Remark 4.5 and Propositions 4.7--4.8.
+\bibitem{PM} F. Pakovich and M. Muzychuk,
+\emph{Solution of the polynomial moment problem}, Proc. London Math. Soc.
+(3) \textbf{99} (2009), 633--657.
+\href{https://arxiv.org/abs/0710.4085}{arXiv:0710.4085v2}, Section 2.1.
+\bibitem{Repair} C. D. Long,
+\emph{A Partial Repair of the Nonflat Factorial Argument: Leading Poles,
+Genuine Leaf Variations, and Common-Kernel Descent}, research note,
+6 October 2026, preceding version in this conversation.
+\bibitem{EIT} C. D. Long and A.-A. Le Blanc,
+\emph{Algebraic Exponential Integrals: Transcendence and Linear Relations},
+EIT Paper I, repository source at commit \texttt{d5ae8f9};
+Corollary ``A single algebraic exponential integral.''
+\bibitem{V} C. D. Long and A.-A. Le Blanc,
+\emph{Relative Exponential Periods on Polynomial Flags: Polynomial Boundary
+Systems and an Elliptic Comparison Theorem}, EIT Paper V, source at
+commit \texttt{d5ae8f9}. Used for the scope of the prospective global
+observability step, not as a proof that its hypotheses hold here.
+\end{thebibliography}
+\end{document}
