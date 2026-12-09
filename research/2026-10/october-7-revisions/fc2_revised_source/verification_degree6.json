@@ -1,0 +1,62 @@
+{
+  "arithmetic": "Exact rational arithmetic in Q(sqrt(3)); pairs mean a+b sqrt(3)",
+  "polynomial_coefficients_ascending": [
+    "0",
+    "-72",
+    "840",
+    "-3584",
+    "6912",
+    "-6144",
+    "2048"
+  ],
+  "nonzero_critical_value": "-2",
+  "critical_points": [
+    [
+      "1/2",
+      "-1/4"
+    ],
+    [
+      "1/2",
+      "0"
+    ],
+    [
+      "1/2",
+      "1/4"
+    ]
+  ],
+  "local_quadratic_coefficients": [
+    "288",
+    "72",
+    "288"
+  ],
+  "positive_critical_point_weights": [
+    "1/576",
+    "1/144",
+    "1/576"
+  ],
+  "weight_ratio": [
+    1,
+    4,
+    1
+  ],
+  "passed_checks": [
+    "T6 = T2 composed with T3",
+    "T6 = T3 composed with T2",
+    "A+2 = 2 R3^2",
+    "A(0)=A(1)=0",
+    "A prime at endpoints = -72,+72",
+    "A(c1)=-2",
+    "A prime(c1)=0",
+    "A double-prime(c1)/2=288",
+    "A(c2)=-2",
+    "A prime(c2)=0",
+    "A double-prime(c2)/2=72",
+    "A(c3)=-2",
+    "A prime(c3)=0",
+    "A double-prime(c3)/2=288",
+    "critical-point weights have ratio 1:4:1",
+    "other critical point 1/4 maps to zero",
+    "other critical point 3/4 maps to zero"
+  ],
+  "check_count": 17
+}

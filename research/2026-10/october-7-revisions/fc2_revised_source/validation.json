@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-07",
+  "pdf_pages": 17,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error fc2_revised.tex",
+  "build_success": true,
+  "labels": 60,
+  "duplicate_labels": 0,
+  "unresolved_labels": [],
+  "unresolved_citations": [],
+  "overfull_boxes": 0,
+  "underfull_boxes": 1,
+  "nonblocking_typography_note": "One underfull bibliography paragraph; no overfull boxes or unresolved references.",
+  "visual_review": "All 17 pages rendered at 130 dpi and visually inspected; selected mathematical pages also inspected at full rendered size.",
+  "check_results": {
+    "degree6": 17,
+    "identities": 405,
+    "total": 422
+  },
+  "formal_verification": false,
+  "independent_referee_report": false,
+  "external_repository_mutations": false
+}

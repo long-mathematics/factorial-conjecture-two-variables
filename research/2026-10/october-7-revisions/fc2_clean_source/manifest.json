@@ -1,0 +1,21 @@
+{
+  "title": "Factorial Moments in Two Variables: Exact Leaf Transport and Trace Orthogonality",
+  "author": "Christopher D. Long",
+  "date": "2026-10-07",
+  "status": "Unrefereed research manuscript; full FC(2) corollary uses the stated EIT I theorem",
+  "pdf_pages": 17,
+  "exact_checks": 422,
+  "files": {
+    "Makefile": "baee536493065378c933ef3e71264a2a02068b83a88d3c453fd049e2095acedf",
+    "README.md": "90e321d2e1b5b9b6dded7c6806968da38a76a7e72ccbd0b2dad29530555e0c6b",
+    "factorial_conjecture_two_variables.pdf": "37422af62c9dcd51d5e4c3b945813f73773bb2088f40de5fc2be37e60b8332b3",
+    "factorial_conjecture_two_variables.tex": "c33209445f0af4689087cc5c96f91d9b500325b9bf99bfcc3e487798964222a0",
+    "source_references.json": "201a08a373a4895abee2e816254d916107f25abe2926ff68cc325984822fd98e",
+    "validation.json": "cff85e3481bfd3920da9e83b8156df178649a9eb8feb98207402a3652c600ef8",
+    "verification_degree6.json": "ec282851a622d2a271cdcfaaa816d5f113f42acf321e28dec306ea742b35d8a6",
+    "verification_identities.json": "4fb234c3cc23fa445d65580d03b312bf76e4c09172d2ffbbb08f4b0182f7d727",
+    "verify_degree6.py": "5e560c4ce9496bf8f3805f0c44364de617c65394d1a2e5bc92fa2cefdf1c1814",
+    "verify_identities.py": "5cce571b9382ba9de79acb195701f89b0e609d92a386b6fe29543e20e4e1e657",
+    "verify_manifest.py": "efc5ab8e378510a068fc7009cf1cbb3516a710b2368e10635ebe252e79c0511a"
+  }
+}
