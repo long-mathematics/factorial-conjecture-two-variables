@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-07",
+  "pdf_pages": 17,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error factorial_conjecture_two_variables.tex",
+  "build_success": true,
+  "labels": 60,
+  "duplicate_labels": 0,
+  "unresolved_labels": [],
+  "unresolved_citations": [],
+  "overfull_boxes": 0,
+  "underfull_boxes": 1,
+  "nonblocking_typography_note": "One underfull bibliography paragraph; no overfull boxes or unresolved references.",
+  "visual_review": "All 17 pages rendered. Pages 1, 2, and 16 were visually inspected after the editorial cleanup; all remaining pages passed pixel-regression comparison with no differences.",
+  "check_results": {
+    "degree6": 17,
+    "identities": 405,
+    "total": 422
+  },
+  "formal_verification": false,
+  "independent_referee_report": false,
+  "external_repository_mutations": false
+}

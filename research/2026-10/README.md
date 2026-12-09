@@ -8,3 +8,5 @@ Recovered research sources and associated verification programs. Each entry link
 - [Arithmetic obstructions to vanishing factorial moments — revision 2](fc_arithmetic_revision2_2026-10-08/) — replayed `checks/audit_checks.py`, `checks/revision_checks.py`.
 - [All-dimensional Factorial-Conjecture families from EIT Paper V](fcn_paper_v_all_dimensions/) — replayed `fcn_paper_v_certificate.py`.
 - [october coefficients](october-coefficients/) — replayed `fc2_nonflat_checks.py`, `supplementary_audit_checks.py`.
+
+- [Two October 7 manuscript revisions](october-7-revisions/) with original PDFs, TeX, verifier outputs and distribution manifests.
