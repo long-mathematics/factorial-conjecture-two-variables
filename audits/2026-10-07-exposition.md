@@ -37,7 +37,7 @@ The root PDF and fingerprint manifest are refreshed together. CI validates their
 ## Follow-up: product-exponential Integral/Mathieu consequence
 
 A short corollary was added after FC(2). For the product-exponential measure
-$e^{-x-y}\,dx\,dy$ on $(0,\infty)^2$, its zero-integral polynomial space is
+$`e^{-x-y}\,dx\,dy`$ on $(0,\infty)^2$, its zero-integral polynomial space is
 exactly $\ker\mathcal L$. The proof records the stronger tail statement:
 if $\mathcal L(f^m)=0$ for every sufficiently large $m$, then applying FC(2)
 to $f^N$ for a suitable $N$ gives $f=0$. The Mathieu--Zhao conclusion is then
