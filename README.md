@@ -18,15 +18,15 @@ $$
 \left(\mathcal{L}(f^n)=0\text{ for every }n\ge1\right)\Longrightarrow f=0.
 $$
 
-The remaining flat case has $f_D=c(x+y)^D$. After normalization and algebraic specialization, its proof reduces to the nonvanishing of $\int_0^1\exp(A_1(t)/D)\,dt$. When $\deg A_1\le1$, including total degree $D\le2$, this last step is elementary apart from Hermite–Lindemann and does not require EIT I.
+The remaining flat case has $f_D=c(x+y)^D$. After normalization and algebraic specialization, its proof reduces to the nonvanishing of $`\int_0^1\exp(A_1(t)/D)\,dt`$. When $\deg A_1\le1$, including total degree $D\le2$, this last step is elementary apart from Hermite–Lindemann and does not require EIT I.
 
 As a formal consequence, the manuscript also settles the two-dimensional product-exponential case of van den Essen's Integral Conjecture. For
 
-$$
+```math
 M=\lbrace h\in\mathbb{C}[x,y]:
 \int_0^\infty\!\int_0^\infty h(x,y)e^{-x-y}\,dx\,dy=0\rbrace
 =\ker\mathcal{L},
-$$
+```
 
 the paper proves that $M$ is a Mathieu–Zhao subspace; more strongly,
 
